@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بوكس عثمان | المصحف المظلل بالاسم</title>
+</head>
+<body style="margin: 0;">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    margin: 0;
+    padding: 0;
+  }
+
+  .bo-page,
+  .bo-page *,
+  .bo-page *::before,
+  .bo-page *::after {
+    box-sizing: border-box;
+  }
+
+  .bo-page {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: relative;
+    overflow: hidden !important;
+    background: #FFFFFF;
+    color: #111009;
+    font-family: 'Cairo', Arial, sans-serif;
+    direction: rtl;
+    text-align: right;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .bo-container {
+    width: 100%;
+    max-width: 1180px;
+    margin-right: 0;
+    margin-left: auto;
+    padding: 0 24px;
+  }
+
+  @media (max-width: 860px) {
+    .bo-container {
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+  }
+
+  /* الشريط المتحرك العلوي */
+  .bo-ticker {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    height: 44px;
+    background: #111009;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+  }
+  .bo-ticker .trk {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    will-change: transform;
+    animation: boTickerAnim 35s linear infinite;
+  }
+  .bo-ticker .trk span {
+    color: #D4AF37;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0 16px;
+  }
+  .bo-ticker .trk .sep {
+    color: rgba(212, 175, 55, 0.4);
+    padding: 0 4px;
+  }
+  @keyframes boTickerAnim {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(50%, 0, 0); }
+  }
+
+  /* السلايدر وقسم المنتج الرئيسي */
+  .bo-hero {
+    width: 100%;
+    background: #FEFEFE;
+    padding: 40px 0 50px;
+  }
+  .bo-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: center;
+    width: 100%;
+  }
+  .bo-gallery {
+    width: 100%;
+    min-width: 0;
+  }
+  .bo-car-wrap {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    height: 440px;
+    background: #F7F4EE;
+    border-radius: 16px;
+    border: 1px solid #EAE5DC;
+  }
+  .bo-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+  .bo-slide.on {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .bo-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #F7F4EE;
+    display: block;
+  }
+  .bo-thumbs {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 12px 2px 4px;
+    scrollbar-width: thin;
+    scrollbar-color: #D4AF37 #F7F4EE;
+  }
+  .bo-thumbs::-webkit-scrollbar {
+    height: 5px;
+  }
+  .bo-thumbs::-webkit-scrollbar-thumb {
+    background: #D4AF37;
+    border-radius: 999px;
+  }
+  .bo-thumb {
+    width: 64px;
+    height: 64px;
+    min-width: 64px;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid #E0DDD7;
+    background: #F7F4EE;
+    flex-shrink: 0;
+    transition: border-color 0.2s ease;
+  }
+  .bo-thumb.active {
+    border-color: #D4AF37;
+  }
+  .bo-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .bo-info {
+    min-width: 0;
+    width: 100%;
+    text-align: right;
+  }
+  .bo-info h1 {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: #111009;
+    margin: 0 0 16px;
+    line-height: 1.45;
+  }
+  .bo-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .bo-tags span {
+    background: #FBF6E6;
+    border: 1px solid #E6CFA0;
+    color: #6E5314;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+  .bo-stars {
+    color: #D4AF37;
+    font-size: 1.05rem;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .bo-stars .sc {
+    color: #111009;
+    font-weight: 800;
+    font-size: 0.95rem;
+  }
+  .bo-stars small {
+    color: #7A725F;
+    font-size: 0.85rem;
+  }
+
+  .bo-pbox {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .bo-pn {
+    font-size: 2.35rem;
+    font-weight: 900;
+    color: #111009;
+    line-height: 1;
+  }
+  .bo-pold {
+    font-size: 1.15rem;
+    color: #8C8474;
+    text-decoration: line-through;
+    font-weight: 700;
+  }
+  .bo-ship-badge {
+    background: #F7F4EE;
+    border: 1px solid #DFD8CA;
+    color: #4A4437;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: all 0.25s ease;
+  }
+
+  /* كروت الباقات والعروض التفاعلية */
+  .bo-bundles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 14px 0 18px;
+    width: 100%;
+  }
+  .bo-bundle {
+    position: relative;
+    background: #FFFFFF;
+    border: 2px solid #E5DFD5;
+    border-radius: 14px;
+    padding: 14px 8px 10px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.22s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 106px;
+    user-select: none;
+  }
+  .bo-bundle:hover {
+    border-color: #D4AF37;
+    background: #FDFCF8;
+  }
+  .bo-bundle.active {
+    border-color: #D4AF37;
+    background: #FFFDF7;
+    box-shadow: 0 4px 16px rgba(212, 175, 55, 0.22);
+  }
+  .bo-bundle.best.active {
+    border-color: #2E7D32;
+    background: #F8FCF8;
+    box-shadow: 0 4px 16px rgba(46, 125, 50, 0.18);
+  }
+  .bo-b-badge {
+    position: absolute;
+    top: -11px;
+    right: 50%;
+    transform: translateX(50%);
+    background: #111009;
+    color: #D4AF37;
+    border: 1px solid #D4AF37;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+    line-height: 1.2;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  }
+  .bo-b-badge.green {
+    background: #2E7D32;
+    color: #FFFFFF;
+    border-color: #2E7D32;
+  }
+  .bo-b-head {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    margin-bottom: 4px;
+  }
+  .bo-b-radio {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid #C4BCAC;
+    display: inline-block;
+    flex-shrink: 0;
+    position: relative;
+    transition: all 0.2s ease;
+  }
+  .bo-bundle.active .bo-b-radio {
+    border-color: #D4AF37;
+    background: #D4AF37;
+    box-shadow: inset 0 0 0 2.5px #FFFFFF;
+  }
+  .bo-bundle.best.active .bo-b-radio {
+    border-color: #2E7D32;
+    background: #2E7D32;
+    box-shadow: inset 0 0 0 2.5px #FFFFFF;
+  }
+  .bo-b-title {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #111009;
+  }
+  .bo-b-price-box {
+    margin: 4px 0 2px;
+  }
+  .bo-b-price {
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: #111009;
+    display: block;
+    line-height: 1.2;
+  }
+  .bo-bundle.active .bo-b-price {
+    color: #B58A2A;
+  }
+  .bo-bundle.best.active .bo-b-price {
+    color: #2E7D32;
+  }
+  .bo-b-old {
+    font-size: 0.72rem;
+    color: #9C9484;
+    text-decoration: line-through;
+    display: block;
+  }
+  .bo-b-ship {
+    font-size: 0.72rem;
+    color: #6E6656;
+    font-weight: 700;
+  }
+  .bo-b-ship.free {
+    color: #2E7D32;
+    font-weight: 800;
+  }
+  @media (max-width: 600px) {
+    .bo-bundles {
+      gap: 6px;
+      margin: 12px 0 16px;
+    }
+    .bo-bundle {
+      padding: 12px 4px 8px;
+      min-height: 98px;
+    }
+    .bo-b-title {
+      font-size: 0.78rem;
+    }
+    .bo-b-price {
+      font-size: 0.94rem;
+    }
+    .bo-b-badge {
+      font-size: 0.65rem;
+      padding: 1px 6px;
+      top: -10px;
+    }
+  }
+
+  .bo-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+  }
+  .bo-qwrap {
+    display: flex;
+    align-items: center;
+    background: #F7F4EE;
+    border: 1.5px solid #DFD8CA;
+    border-radius: 12px;
+    height: 54px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .bo-qbtn {
+    width: 42px;
+    height: 100%;
+    background: transparent;
+    border: none;
+    color: #111009;
+    font-size: 1.25rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .bo-qnum {
+    width: 36px;
+    text-align: center;
+    color: #111009;
+    font-weight: 800;
+    font-size: 1.05rem;
+  }
+  .bo-btn-order {
+    flex: 1;
+    min-width: 0;
+    height: 54px;
+    padding: 0 20px;
+    background: #D4AF37;
+    color: #111009;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.02rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: background 0.2s ease;
+  }
+  .bo-btn-order:hover {
+    background: #C59B27;
+  }
+
+  /* زر الطلب التبادلي */
+  .bo-cta-rotator {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 28px;
+    min-width: 175px;
+    width: 100%;
+    overflow: hidden;
+    vertical-align: middle;
+    pointer-events: none;
+  }
+  .bo-rot-1, .bo-rot-2 {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    text-align: center;
+    will-change: opacity, transform;
+  }
+  .bo-rot-1 {
+    animation: boCtaRot1 4.5s ease-in-out infinite;
+  }
+  .bo-rot-2 {
+    animation: boCtaRot2 4.5s ease-in-out infinite;
+  }
+  @keyframes boCtaRot1 {
+    0%, 42% { opacity: 1; transform: translateY(0); }
+    48%, 94% { opacity: 0; transform: translateY(-10px); }
+    98%, 100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes boCtaRot2 {
+    0%, 44% { opacity: 0; transform: translateY(10px); }
+    50%, 92% { opacity: 1; transform: translateY(0); }
+    98%, 100% { opacity: 0; transform: translateY(10px); }
+  }
+
+  @media (max-width: 860px) {
+    .bo-hero {
+      padding: 0 0 28px;
+    }
+    .bo-hero-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+    .bo-car-wrap {
+      height: 390px;
+      border-radius: 0;
+      border-left: none;
+      border-right: none;
+    }
+    .bo-thumbs {
+      padding: 10px 14px;
+      border-bottom: 1px solid #EAE5DC;
+    }
+    .bo-thumb {
+      width: 62px;
+      height: 62px;
+      min-width: 62px;
+    }
+    .bo-info {
+      padding: 0 16px;
+    }
+    .bo-info h1 {
+      font-size: 1.35rem;
+    }
+    .bo-pn {
+      font-size: 2.05rem;
+    }
+    .bo-hero .bo-container {
+      padding: 0;
+    }
+  }
+
+  /* التخطيط المزدوج للأقسام */
+  .bo-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 40px;
+    align-items: center;
+    width: 100%;
+  }
+  .bo-split-rev {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: 40px;
+    align-items: center;
+    width: 100%;
+  }
+  .bo-split > div,
+  .bo-split-rev > div {
+    min-width: 0;
+    width: 100%;
+  }
+  .bo-split-media {
+    width: 100%;
+    min-width: 0;
+    text-align: right;
+  }
+  .bo-split-media img {
+    width: 100%;
+    max-width: 100%;
+    max-height: 430px;
+    border-radius: 16px;
+    object-fit: cover;
+    display: block;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+  }
+  .bo-split-media.contain img {
+    object-fit: contain;
+    background: #FFFFFF;
+    padding: 12px;
+  }
+
+  @media (max-width: 860px) {
+    .bo-split,
+    .bo-split-rev {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+    .bo-split-rev .bo-split-media {
+      order: -1;
+    }
+    .bo-split-media img {
+      max-height: 360px;
+    }
+  }
+
+  /* قصة التسمية */
+  .bo-story {
+    width: 100%;
+    background: #111009;
+    padding: 44px 0;
+    text-align: center;
+    border-top: 1px solid rgba(212, 175, 55, 0.25);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+  }
+  .bo-story-box {
+    background: rgba(212, 175, 55, 0.06);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 18px;
+    padding: 28px 24px;
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .bo-story-intro {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #D4AF37;
+    margin: 0 0 6px;
+    display: block;
+  }
+  .bo-story-name {
+    font-size: 1.85rem;
+    font-weight: 900;
+    color: #FEFEFE;
+    margin: 0 0 8px;
+    line-height: 1.35;
+    text-shadow: 0 2px 12px rgba(212, 175, 55, 0.2);
+  }
+  .bo-story-desc {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0;
+    line-height: 1.6;
+  }
+  @media (max-width: 768px) {
+    .bo-story {
+      padding: 32px 0;
+    }
+    .bo-story-box {
+      padding: 22px 18px;
+    }
+    .bo-story-name {
+      font-size: 1.45rem;
+    }
+    .bo-story-intro,
+    .bo-story-desc {
+      font-size: 0.95rem;
+    }
+  }
+
+  /* قسم المشكلة */
+  .bo-problem {
+    width: 100%;
+    background: #F7F4EE;
+    padding: 56px 0;
+    text-align: right;
+  }
+  .bo-tag-light {
+    display: inline-block;
+    background: #FFFFFF;
+    color: #6E6656;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    border: 1px solid #E0D9CE;
+  }
+  .bo-problem h2 {
+    font-size: 1.58rem;
+    font-weight: 800;
+    color: #111009;
+    margin: 0 0 12px;
+    line-height: 1.4;
+  }
+  .bo-problem .body {
+    color: #5E5749;
+    font-size: 0.96rem;
+    line-height: 1.85;
+    margin: 0 0 22px;
+  }
+  .bo-pts {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .bo-pt {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #FFFFFF;
+    border-radius: 14px;
+    padding: 14px 16px;
+    border: 1px solid #E8E0D3;
+  }
+  .bo-pt .pi {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .bo-pt .ptx {
+    font-size: 0.92rem;
+    color: #3D382E;
+    line-height: 1.65;
+  }
+  @media (max-width: 768px) {
+    .bo-problem {
+      padding: 36px 0;
+    }
+    .bo-problem h2 {
+      font-size: 1.32rem;
+    }
+  }
+
+  /* قسم الحل وطريقة الاستخدام (مدمج) */
+  .bo-solution {
+    width: 100%;
+    background: #111009;
+    padding: 56px 0;
+    text-align: right;
+  }
+  .bo-tag-gold {
+    display: inline-block;
+    background: rgba(212, 175, 55, 0.14);
+    color: #D4AF37;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+  }
+  .bo-solution h2 {
+    font-size: 1.58rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    margin: 0 0 12px;
+    line-height: 1.4;
+  }
+  .bo-solution .body {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.96rem;
+    line-height: 1.85;
+    margin: 0 0 22px;
+  }
+  .bo-step-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .bo-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 14px;
+    padding: 16px 16px;
+    border: 1px solid rgba(212, 175, 55, 0.22);
+  }
+  .bo-num {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    background: #D4AF37;
+    color: #111009;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 0.98rem;
+    flex-shrink: 0;
+  }
+  .bo-st {
+    font-weight: 800;
+    color: #FEFEFE;
+    font-size: 0.98rem;
+    margin: 0 0 4px;
+  }
+  .bo-sd {
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.75);
+    margin: 0;
+    line-height: 1.65;
+  }
+  .bo-tip {
+    margin: 18px 0 0;
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 0.88rem;
+    color: #F5E6B3;
+    line-height: 1.65;
+  }
+  @media (max-width: 768px) {
+    .bo-solution {
+      padding: 38px 0;
+    }
+    .bo-solution h2 {
+      font-size: 1.32rem;
+    }
+  }
+
+  /* بانر الطلب الأوسط */
+  .bo-cta-banner {
+    width: 100%;
+    background: linear-gradient(135deg, #D4AF37 0%, #C39B27 100%);
+    padding: 38px 0;
+  }
+  .bo-cta-flex {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .bo-cta-text {
+    text-align: right;
+  }
+  .bo-cta-banner h3 {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #111009;
+    margin: 0 0 6px;
+  }
+  .bo-cta-banner .sub {
+    font-size: 0.95rem;
+    color: #111009;
+    margin: 0;
+    font-weight: 600;
+  }
+  .bo-cta-action {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .bo-cta-price {
+    text-align: right;
+  }
+  .bo-cta-banner .pn {
+    font-size: 1.95rem;
+    font-weight: 900;
+    color: #111009;
+    display: block;
+    line-height: 1.15;
+  }
+  .bo-cta-banner .sh {
+    font-size: 0.85rem;
+    color: #292312;
+    display: block;
+    font-weight: 700;
+    margin-top: 3px;
+  }
+  .bo-cta-banner .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #111009;
+    color: #D4AF37;
+    border: none;
+    border-radius: 12px;
+    padding: 16px 30px;
+    font-size: 1.02rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  @media (max-width: 860px) {
+    .bo-cta-flex {
+      flex-direction: column;
+      text-align: center;
+      justify-content: center;
+    }
+    .bo-cta-text,
+    .bo-cta-price {
+      text-align: center;
+    }
+    .bo-cta-action {
+      flex-direction: column;
+      width: 100%;
+    }
+    .bo-cta-banner .btn {
+      width: 100%;
+      max-width: 380px;
+    }
+  }
+
+
+
+  /* محتويات البوكس (6 قطع) */
+  .bo-contents {
+    width: 100%;
+    background: #F7F4EE;
+    padding: 60px 0;
+  }
+  .bo-contents h2 {
+    text-align: right;
+    font-size: 1.62rem;
+    font-weight: 800;
+    color: #111009;
+    margin: 0 0 8px;
+  }
+  .bo-contents .sub {
+    text-align: right;
+    font-size: 0.95rem;
+    color: #6E6656;
+    margin: 0 0 32px;
+  }
+  @media (max-width: 860px) {
+    .bo-contents h2,
+    .bo-contents .sub {
+      text-align: center;
+    }
+  }
+  .bo-contents-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 36px;
+    align-items: center;
+    width: 100%;
+  }
+  .bo-contents-layout > div {
+    min-width: 0;
+    width: 100%;
+  }
+  .bo-contents-hero {
+    text-align: right;
+  }
+  .bo-contents-hero img {
+    width: 100%;
+    max-width: 100%;
+    max-height: 460px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 1px solid #DFD8CA;
+    background: #FFFFFF;
+    display: block;
+  }
+  .bo-cgrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+  }
+  .bo-citem {
+    min-width: 0;
+    background: #FFFFFF;
+    border-radius: 14px;
+    padding: 18px 14px;
+    text-align: right;
+    border: 1px solid #E0DDD7;
+  }
+  @media (max-width: 860px) {
+    .bo-citem {
+      text-align: center;
+    }
+  }
+  .bo-cicon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    background: #FBF6E6;
+    border: 1px solid #E6CFA0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.55rem;
+    margin: 0 0 10px;
+  }
+  @media (max-width: 860px) {
+    .bo-cicon {
+      margin: 0 auto 10px;
+    }
+  }
+  .bo-cname {
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: #111009;
+    margin: 0 0 4px;
+  }
+  .bo-cdesc {
+    font-size: 0.82rem;
+    color: #6E6656;
+    margin: 0;
+    line-height: 1.55;
+  }
+  .bo-cval {
+    margin: 20px 0 0;
+    text-align: right;
+    background: #FBF6E6;
+    border: 1px solid #E6CFA0;
+    border-radius: 12px;
+    padding: 15px 18px;
+  }
+  @media (max-width: 860px) {
+    .bo-cval {
+      text-align: center;
+    }
+  }
+  .bo-cval p {
+    font-size: 0.92rem;
+    color: #5C4510;
+    font-weight: 700;
+    margin: 0;
+  }
+  @media (max-width: 860px) {
+    .bo-contents {
+      padding: 40px 0;
+    }
+    .bo-contents h2 {
+      font-size: 1.32rem;
+    }
+    .bo-contents-layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+    .bo-contents-hero img {
+      max-height: 360px;
+    }
+  }
+
+
+
+  /* الأسئلة الشائعة والضمان */
+  .bo-faq {
+    width: 100%;
+    background: #FEFEFE;
+    padding: 60px 0;
+  }
+  .bo-faq h2 {
+    text-align: right;
+    font-size: 1.62rem;
+    font-weight: 800;
+    color: #111009;
+    margin: 0 0 28px;
+  }
+  @media (max-width: 860px) {
+    .bo-faq h2 {
+      text-align: center;
+    }
+  }
+  .bo-faq-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+    gap: 36px;
+    align-items: start;
+    width: 100%;
+  }
+  .bo-faq-list {
+    border-top: 1px solid #DFD8CA;
+    width: 100%;
+    min-width: 0;
+  }
+  .bo-faq details {
+    border-bottom: 1px solid #DFD8CA;
+  }
+  .bo-faq summary {
+    padding: 17px 0;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #111009;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    text-align: right;
+  }
+  .bo-faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .bo-faq summary .plus {
+    color: #D4AF37;
+    font-size: 1.2rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .bo-faq .ans {
+    padding: 0 0 17px;
+    font-size: 0.9rem;
+    color: #5E5749;
+    margin: 0;
+    line-height: 1.75;
+    text-align: right;
+  }
+  .bo-guarantee {
+    background: #FBF6E6;
+    border: 1px solid #E6CFA0;
+    border-radius: 16px;
+    padding: 28px 22px;
+    text-align: right;
+    width: 100%;
+    min-width: 0;
+  }
+  @media (max-width: 860px) {
+    .bo-guarantee {
+      text-align: center;
+    }
+  }
+  .bo-guarantee .gi {
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
+  .bo-guarantee h3 {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: #111009;
+    margin: 0 0 8px;
+    line-height: 1.5;
+  }
+  .bo-guarantee p {
+    font-size: 0.9rem;
+    color: #5C4510;
+    margin: 0;
+    line-height: 1.7;
+  }
+  @media (max-width: 860px) {
+    .bo-faq {
+      padding: 40px 0;
+    }
+    .bo-faq h2 {
+      font-size: 1.32rem;
+    }
+    .bo-faq-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+    .bo-faq summary {
+      font-size: 0.93rem;
+    }
+  }
+
+  /* قسم الطلب النهائي */
+  .bo-final {
+    width: 100%;
+    background: linear-gradient(135deg, #111009 0%, #1F1B10 100%);
+    padding: 64px 0 72px;
+    text-align: center;
+  }
+  .bo-final-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .bo-final-badge {
+    display: inline-block;
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    color: #E5C358;
+    padding: 6px 18px;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .bo-final h2 {
+    font-size: 1.85rem;
+    font-weight: 900;
+    color: #FEFEFE;
+    margin: 0 0 10px;
+    line-height: 1.38;
+  }
+  .bo-final .sub {
+    font-size: 1rem;
+    color: #D9D4C8;
+    margin: 0 auto 22px;
+    max-width: 620px;
+    line-height: 1.65;
+  }
+  .bo-final-price-tag {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #E5C358;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .bo-final-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .bo-final .pcard {
+    background: #FEFEFE;
+    border-radius: 16px;
+    padding: 18px 28px;
+    text-align: center;
+    min-width: 200px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+  .bo-final .pnew {
+    font-size: 2.1rem;
+    font-weight: 900;
+    color: #111009;
+    margin-bottom: 2px;
+    line-height: 1.15;
+  }
+  .bo-final .pship {
+    font-size: 0.85rem;
+    color: #6E5314;
+    font-weight: 700;
+  }
+  .bo-final .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #D4AF37;
+    color: #111009;
+    border: none;
+    border-radius: 14px;
+    padding: 18px 36px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .bo-final .btn:hover {
+    background: #C59B27;
+    transform: translateY(-2px);
+  }
+  .bo-final-perks {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+  .bo-final-perks span {
+    font-size: 0.85rem;
+    color: #C7C1B3;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .bo-final-perks span b {
+    color: #D4AF37;
+  }
+  @media (max-width: 860px) {
+    .bo-final {
+      padding: 44px 0 52px;
+    }
+    .bo-final h2 {
+      font-size: 1.45rem;
+    }
+    .bo-final .sub {
+      font-size: 0.92rem;
+      padding: 0 10px;
+    }
+    .bo-final-box {
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .bo-final .pcard {
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+    }
+    .bo-final .btn {
+      width: 100%;
+      max-width: 340px;
+    }
+    .bo-final-perks {
+      gap: 12px;
+      font-size: 0.8rem;
+    }
+  }
+
+  /* تمييز فورم الشراء عند الضغط على زر الطلب */
+  .bo-checkout-pulse {
+    box-shadow: 0 0 0 3px #D4AF37, 0 12px 28px rgba(212, 175, 55, 0.25) !important;
+    transition: box-shadow 0.35s ease;
+  }
+</style>
+
+<div class="bo-page">
+
+  <!-- الشريط المتحرك العلوي -->
+  <div class="bo-ticker">
+    <div class="trk">
+      <span>📖 المصحف المظلل الأصلي</span><span class="sep">✦</span>
+      <span>✍️ حفر الاسم مجاناً على البوكس</span><span class="sep">✦</span>
+      <span>🎁 عروض خاصة: قطعة بـ 809 ج | ٢ بوكس بـ 1549 ج</span><span class="sep">✦</span>
+      <span>🚚 اطلب 3 بوكس والشحن مجاناً</span><span class="sep">✦</span>
+      <span>💵 الدفع عند الاستلام بعد المعاينة</span><span class="sep">✦</span>
+      <span>🛡️ ضمان 14 يوم</span><span class="sep">✦</span>
+      <span>📖 المصحف المظلل الأصلي</span><span class="sep">✦</span>
+      <span>✍️ حفر الاسم مجاناً على البوكس</span><span class="sep">✦</span>
+      <span>🎁 عروض خاصة: قطعة بـ 809 ج | ٢ بوكس بـ 1549 ج</span><span class="sep">✦</span>
+      <span>🚚 اطلب 3 بوكس والشحن مجاناً</span><span class="sep">✦</span>
+      <span>💵 الدفع عند الاستلام بعد المعاينة</span><span class="sep">✦</span>
+      <span>🛡️ ضمان 14 يوم</span><span class="sep">✦</span>
+    </div>
+  </div>
+
+  <!-- قسم المنتج الرئيسي والسلايدر -->
+  <section class="bo-hero">
+    <div class="bo-container">
+      <div class="bo-hero-grid">
+        <div class="bo-gallery">
+          <div class="bo-car-wrap" id="boCarWrap">
+            <div class="bo-slide on"><img src="https://files.easy-orders.net/1794833891153161369.webp" alt="بوكس عثمان المصحف المظلل"></div>
+            <div class="bo-slide"><img src="https://files.easy-orders.net/1794840149147232779.webp" alt="بوكس عثمان المصحف المظلل ومحتوياته"></div>
+            <div class="bo-slide"><img src="https://files.easy-orders.net/1794834783339881786.webp" alt="محتويات بوكس عثمان 6 قطع"></div>
+            <div class="bo-slide"><img src="https://files.easy-orders.net/1794833891358237901.webp" alt="بوكس عثمان مغلق بالواجهة الذهبية"></div>
+            <div class="bo-slide"><img src="https://files.easy-orders.net/1794833891473161339.webp" alt="بوكس عثمان مفتوح بزاوية أمامية"></div>
+            <div class="bo-slide"><img src="https://files.easy-orders.net/1794834782440858182.webp" alt="بوكس عثمان والغطاء الهندسي المفرغ"></div>
+            <div class="bo-slide"><img src="https://files.easy-orders.net/1794833889703097976.webp" alt="المصحف المظلل بغلافه الأسود والمذهب"></div>
+            <div class="bo-slide"><img src="https://files.easy-orders.net/1794833890698442663.webp" alt="صفحات المصحف المظلل من الداخل"></div>
+          </div>
+
+          <div class="bo-thumbs" id="boThumbs">
+            <div class="bo-thumb active"><img src="https://files.easy-orders.net/1794833891153161369.webp" alt=""></div>
+            <div class="bo-thumb"><img src="https://files.easy-orders.net/1794840149147232779.webp" alt=""></div>
+            <div class="bo-thumb"><img src="https://files.easy-orders.net/1794834783339881786.webp" alt=""></div>
+            <div class="bo-thumb"><img src="https://files.easy-orders.net/1794833891358237901.webp" alt=""></div>
+            <div class="bo-thumb"><img src="https://files.easy-orders.net/1794833891473161339.webp" alt=""></div>
+            <div class="bo-thumb"><img src="https://files.easy-orders.net/1794834782440858182.webp" alt=""></div>
+            <div class="bo-thumb"><img src="https://files.easy-orders.net/1794833889703097976.webp" alt=""></div>
+            <div class="bo-thumb"><img src="https://files.easy-orders.net/1794833890698442663.webp" alt=""></div>
+          </div>
+        </div>
+
+        <div class="bo-info">
+          <h1>بوكس عثمان: مصحف مظلل + 2 قلم وفاصل ذهبي ومسك وسبحة (نسختك الخاصة بالاسم)</h1>
+
+          <div class="bo-tags">
+            <span>✍️ حفر الاسم مجاناً على البوكس</span>
+            <span>📖 مصحف مظلل للحفظ بالكتابة</span>
+            <span>🎁 2 قلم + فاصل ذهبي + مسك + سبحة</span>
+            <span>💵 دفع عند الاستلام</span>
+          </div>
+
+          <div class="bo-stars">
+            ★★★★★ <span class="sc">4.8</span> <small>(184 تقييم)</small>
+          </div>
+
+          <div class="bo-pbox">
+            <span class="bo-pn" id="boDisplayPrice">809 جنيه</span>
+            <span class="bo-pold" id="boDisplayOld">بدلاً من 1,200 جنيه</span>
+            <span class="bo-ship-badge" id="boDisplayShip">+ 60 جنيه شحن لجميع المحافظات</span>
+          </div>
+
+          <!-- كروت اختيار الباقات والعروض التفاعلية -->
+          <div class="bo-bundles" id="boBundles">
+            <div class="bo-bundle active" data-qty="1" data-price="809" data-old="1,200" data-ship="+ 60 جنيه شحن لجميع المحافظات">
+              <div class="bo-b-head">
+                <span class="bo-b-radio"></span>
+                <span class="bo-b-title">1 بوكس عثمان</span>
+              </div>
+              <div class="bo-b-price-box">
+                <span class="bo-b-price">809 ج.م</span>
+                <span class="bo-b-old">1,200 ج.م</span>
+              </div>
+              <span class="bo-b-ship">+ 60 ج شحن</span>
+            </div>
+
+            <div class="bo-bundle" data-qty="2" data-price="1,549" data-old="2,400" data-ship="+ 60 جنيه شحن لجميع المحافظات">
+              <span class="bo-b-badge">الأكثر طلباً 🔥</span>
+              <div class="bo-b-head">
+                <span class="bo-b-radio"></span>
+                <span class="bo-b-title">٢ بوكس عثمان</span>
+              </div>
+              <div class="bo-b-price-box">
+                <span class="bo-b-price">1,549 ج.م</span>
+                <span class="bo-b-old">2,400 ج.م</span>
+              </div>
+              <span class="bo-b-ship">+ 60 ج شحن</span>
+            </div>
+
+            <div class="bo-bundle best" data-qty="3" data-price="2,289" data-old="3,600" data-ship="🎉 شحن مجاناً لجميع المحافظات">
+              <span class="bo-b-badge green">شحن مجاني 🚚</span>
+              <div class="bo-b-head">
+                <span class="bo-b-radio"></span>
+                <span class="bo-b-title">3 بوكس عثمان</span>
+              </div>
+              <div class="bo-b-price-box">
+                <span class="bo-b-price">2,289 ج.م</span>
+                <span class="bo-b-old">3,600 ج.م</span>
+              </div>
+              <span class="bo-b-ship free">الشحن مجاناً</span>
+            </div>
+          </div>
+
+          <div class="bo-actions">
+            <div class="bo-qwrap">
+              <button type="button" class="bo-qbtn" id="boQtyMinus">−</button>
+              <span class="bo-qnum" id="boQtyVal">1</span>
+              <button type="button" class="bo-qbtn" id="boQtyPlus">+</button>
+            </div>
+            <button type="button" class="bo-btn-order" data-order-btn onclick="boGoToCheckout(event)">
+              <span class="bo-cta-rotator">
+                <span class="bo-rot-1">اطلب نسختك الآن</span>
+                <span class="bo-rot-2">الدفع عند الاستلام</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم قصة التسمية -->
+  <section class="bo-story">
+    <div class="bo-container">
+      <div class="bo-story-box">
+        <span class="bo-story-intro">نسبة إلى</span>
+        <h2 class="bo-story-name">سيدنا عثمان بن عفان رضي الله عنه</h2>
+        <p class="bo-story-desc">أول من جمع المسلمين على مصحف واحد مكتوب</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم المشكلة -->
+  <section class="bo-problem">
+    <div class="bo-container">
+      <div class="bo-split-rev">
+        <div class="bo-split-media">
+          <img src="https://files.easy-orders.net/1794834782440858182.webp" alt="بوكس عثمان المصحف المظلل">
+        </div>
+        <div>
+          <h2>بتحفظ السورة — وبعد أسبوع بتنساها!</h2>
+          <p class="body">الحفظ بالقراءة فقط بيعتمد على الذاكرة البصرية والسمعية، وده بيخلي تثبيت الآيات يحتاج تكرار طويل، ومع التوقف لفترة قصيرة بتبدأ الآيات تتداخل وتتنسي.</p>
+          <div class="bo-pts">
+            <div class="bo-pt">
+              <span class="pi">😓</span>
+              <span class="ptx">بتحفظ الصفحة النهاردة وبعد أيام بتحتاج تعيدها من البداية</span>
+            </div>
+            <div class="bo-pt">
+              <span class="pi">📖</span>
+              <span class="ptx">القراءة النظرية لوحدها بتخلي الذهن يسرح أثناء المراجعة</span>
+            </div>
+            <div class="bo-pt">
+              <span class="pi">⏰</span>
+              <span class="ptx">وقت طويل في التكرار بدون تثبيت عملي لمواضع الآيات</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم الحل وطريقة الاستخدام (مختصر وبدون حشو) -->
+  <section class="bo-solution">
+    <div class="bo-container">
+      <div class="bo-split">
+        <div>
+          <h2>الحفظ بالكتابة في 3 خطوات بسيطة</h2>
+          <p class="body">الكتابة اليدوية فوق الآيات بتثبّت موضع الآية وشكلها في ذهنك أسرع بكتير من مجرد القراءة.</p>
+          <div class="bo-step-list">
+            <div class="bo-step">
+              <div class="bo-num">1</div>
+              <div>
+                <p class="bo-st">اكتب فوق الحروف المظللة</p>
+                <p class="bo-sd">تتبّع رسم الكلمات والتشكيل بيدك بالقلم المرفق لربط حركة اليد مع النظر.</p>
+              </div>
+            </div>
+            <div class="bo-step">
+              <div class="bo-num">2</div>
+              <div>
+                <p class="bo-st">امسح وكرر بدون أي أثر</p>
+                <p class="bo-sd">القلم يمسح بنظافة تامة بدون ما يسيب علامات أو يتلف ورق المصحف.</p>
+              </div>
+            </div>
+            <div class="bo-step">
+              <div class="bo-num">3</div>
+              <div>
+                <p class="bo-st">سمّع غيباً حتى تمام الحفظ</p>
+                <p class="bo-sd">كرر الكتابة ثم سمّع غيباً للتأكد من ثبات الآيات في ذاكرتك بدون نسيان.</p>
+              </div>
+            </div>
+          </div>
+          <p class="bo-tip">💡 نصيحة عملية: اكتب كل آية من 5 إلى 7 مرات بصوت مسموع لتثبيتها في ذهنك نهائياً</p>
+        </div>
+        <div class="bo-split-media">
+          <img src="https://files.easy-orders.net/1794840149147232779.webp" alt="بوكس عثمان المصحف المظلل وأدوات الحفظ">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- بانر الطلب الأوسط -->
+  <section class="bo-cta-banner">
+    <div class="bo-container">
+      <div class="bo-cta-flex">
+        <div class="bo-cta-text">
+          <h3>اطلب بوكس عثمان باسمك أو باسم من تحب</h3>
+          <p class="sub">6 قطع متكاملة + حفر الاسم مجاناً على الواجهة الذهبية للبوكس</p>
+        </div>
+        <div class="bo-cta-action">
+          <div class="bo-cta-price">
+            <span class="pn">809 جنيه</span>
+            <span class="sh">عرض خاص: وفر حتى 1,311 ج والشحن مجاناً عند طلب 3 قطع</span>
+          </div>
+          <button type="button" class="btn" data-order-btn onclick="boGoToCheckout(event)">
+            <span class="bo-cta-rotator">
+              <span class="bo-rot-1">اطلب نسختك الآن</span>
+              <span class="bo-rot-2">الدفع عند الاستلام</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- محتويات البوكس (6 قطع) -->
+  <section class="bo-contents">
+    <div class="bo-container">
+      <h2>محتويات بوكس عثمان (6 قطع)</h2>
+      <p class="sub">كل ما تحتاجه للحفظ أو الإهداء في بوكس واحد جاهز</p>
+      <div class="bo-contents-layout">
+        <div class="bo-contents-hero">
+          <img src="https://files.easy-orders.net/1794834783339881786.webp" alt="محتويات بوكس عثمان كاملة">
+        </div>
+        <div>
+          <div class="bo-cgrid">
+            <div class="bo-citem">
+              <div class="bo-cicon">🎁</div>
+              <p class="bo-cname">1. بوكس عثمان الخشبي</p>
+              <p class="bo-cdesc">خشب أسود بغطاء مفرغ، مبطن بالإسفنج المضغوط (مقاس 25 سم × 30 سم)</p>
+            </div>
+            <div class="bo-citem">
+              <div class="bo-cicon">📖</div>
+              <p class="bo-cname">2. المصحف المظلل</p>
+              <p class="bo-cdesc">غلاف أسود مطبوع بالذهبي وحروف مظللة للكتابة</p>
+            </div>
+            <div class="bo-citem">
+              <div class="bo-cicon">🖊️</div>
+              <p class="bo-cname">3. قلم ممحي + قلم هدية</p>
+              <p class="bo-cdesc">مخصص للكتابة والمسح المتكرر بنظافة تامة</p>
+            </div>
+            <div class="bo-citem">
+              <div class="bo-cicon">🔖</div>
+              <p class="bo-cname">4. فاصل مصحف ذهبي</p>
+              <p class="bo-cdesc">فاصل معدني محفور مزود بشرابة ذهبية</p>
+            </div>
+            <div class="bo-citem">
+              <div class="bo-cicon">🧴</div>
+              <p class="bo-cname">5. عبوة مسك</p>
+              <p class="bo-cdesc">عبوة مسك داخل تجويف مخصص في البوكس</p>
+            </div>
+            <div class="bo-citem">
+              <div class="bo-cicon">📿</div>
+              <p class="bo-cname">6. سبحة</p>
+              <p class="bo-cdesc">سبحة بتصميم متناسق مع ألوان البوكس</p>
+            </div>
+          </div>
+          <div class="bo-cval">
+            <p>✍️ يشمل حفر الاسم المطلوب مجاناً على الواجهة الذهبية للبوكس بدون أي تكلفة إضافية</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- الأسئلة الشائعة والضمان -->
+  <section class="bo-faq">
+    <div class="bo-container">
+      <h2>أسئلة بتتسأل كتير</h2>
+      <div class="bo-faq-grid">
+        <div class="bo-faq-list">
+          <details>
+            <summary>هل المصحف كامل؟<span class="plus">＋</span></summary>
+            <p class="ans">أيوه، من سورة الفاتحة لسورة الناس ، ومطابق للمصحف المطبوع.</p>
+          </details>
+          <details>
+            <summary>خطي مش حلو، ينفع أستخدمه؟<span class="plus">＋</span></summary>
+            <p class="ans">أيوه، الآيات مطبوعة بلون فاتح وإنت بتمشي فوقها بس. ومع الوقت خطك نفسه بيتحسن.</p>
+          </details>
+          <details>
+            <summary>القلم بيمسح من غير ما يأثر على الورق؟<span class="plus">＋</span></summary>
+            <p class="ans">نعم، القلمين المرفقين مخصصان للكتابة على ورق المصحف المظلل ويمسحان الحبر بنظافة تامة بدون أي تلف أو أثر على الصفحة.</p>
+          </details>
+          <details>
+            <summary>مناسب لكل الأعمار؟<span class="plus">＋</span></summary>
+            <p class="ans">مناسب للأطفال من عمر 8 سنوات وللكبار؛ حجم الخط المظلل مريح للعين ويساعد على تحسين الخط وتثبيت الحفظ.</p>
+          </details>
+          <details>
+            <summary>تكلفة الشحن والتوصيل للمحافظات قد إيه؟<span class="plus">＋</span></summary>
+            <p class="ans">تكلفة الشحن 60 جنيه موحدة لكل محافظات مصر، والدفع عند الاستلام نقداً لمندوب الشحن.</p>
+          </details>
+          <details>
+            <summary>إيه سياسة الضمان والاستبدال؟<span class="plus">＋</span></summary>
+            <p class="ans">ضمان 14 يوم للاستبدال أو الاسترداد في حالة وجود أي عيب صناعة في البوكس أو محتوياته أو خطأ في تنفيذ الاسم المحفور.</p>
+          </details>
+        </div>
+
+        <div class="bo-guarantee">
+          <div class="gi">🛡️</div>
+          <h3>ضمان 14 يوم على جودة البوكس ومحتوياته</h3>
+          <p>في حالة وجود أي عيب صناعة أو خطأ في تنفيذ الاسم، يتم الاستبدال أو استرداد المبلغ بالكامل خلال 14 يوم.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم الطلب النهائي -->
+  <section class="bo-final" id="order-cta">
+    <div class="bo-container">
+      <div class="bo-final-wrap">
+        <span class="bo-final-badge">✨ هدية تدوم وأجر لا ينقطع</span>
+        <h2>امتلك نسختك الخاصة من بوكس عثمان.. محفورة باسمك بالذهب</h2>
+        <p class="sub">خير ما تقتنيه لتثبيت حفظ كتاب الله، أو تهديه لمن تحب كأعظم أثر — 6 قطع متكاملة مع حفر الاسم مجاناً والدفع عند الاستلام بعد المعاينة</p>
+
+        <div class="bo-final-price-tag">
+          <span>⚡ سعر العرض الحصري اليوم لفترة محدودة</span>
+        </div>
+
+        <div class="bo-final-box">
+          <div class="pcard">
+            <div class="pnew">809 جنيه</div>
+            <div class="pship">+ 60 جنيه شحن — والشحن مجاناً عند طلب 3 قطع</div>
+          </div>
+          <button type="button" class="btn" data-order-btn onclick="boGoToCheckout(event)">
+            <span class="bo-cta-rotator">
+              <span class="bo-rot-1">اطلب نسختك الآن</span>
+              <span class="bo-rot-2">الدفع عند الاستلام</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="bo-final-perks">
+          <span><b>✓</b> حفر الاسم مجاناً بالذهب</span>
+          <span><b>✓</b> الدفع عند الاستلام</span>
+          <span><b>✓</b> المعاينة قبل الاستلام</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+var wrap=document.getElementById('boCarWrap');
+var thumbsCont=document.getElementById('boThumbs');
+if(wrap&&thumbsCont){
+var slides=wrap.querySelectorAll('.bo-slide');
+var thumbs=thumbsCont.querySelectorAll('.bo-thumb');
+var curr=0,startX=0;
+function goTo(n){
+if(!slides.length)return;
+slides[curr].classList.remove('on');
+thumbs[curr].classList.remove('active');
+curr=Math.max(0,Math.min(n,slides.length-1));
+slides[curr].classList.add('on');
+thumbs[curr].classList.add('active');
+}
+thumbs.forEach(function(t,i){t.addEventListener('click',function(){goTo(i);});});
+wrap.addEventListener('touchstart',function(e){startX=e.touches[0].clientX;},{passive:true});
+wrap.addEventListener('touchend',function(e){
+var dx=e.changedTouches[0].clientX-startX;
+if(Math.abs(dx)>40){goTo(dx<0?curr+1:curr-1);}
+},{passive:true});
+}
+
+function getCustomNameInput(){
+var varName=document.querySelector('.variation_name');
+if(varName){
+var parent=varName.closest('form')||varName.closest('.lg\\:col-span-5')||varName.parentElement||varName.closest('div');
+if(parent){
+var inp=parent.querySelector('input:not([type="hidden"]):not([disabled])');
+if(inp)return inp;
+}
+}
+return null;
+}
+
+function getCheckout(){
+var customInput=getCustomNameInput();
+if(customInput)return customInput.closest('.mx-auto')||customInput.closest('form')||customInput;
+return document.querySelector('.variation_name')||
+document.querySelector('#checkout-section')||
+document.querySelector('.product_form_checkout')||
+document.querySelector('.checkout_container')||
+document.querySelector('input[name="full_name"]')||
+document.querySelector('form')||
+document.querySelector('.form_checkout_btn');
+}
+
+function findEasyOrdersCards(){
+var cards=[];
+var radios=document.querySelectorAll('.radio_container');
+radios.forEach(function(r){
+var card=r.closest('.cursor-pointer')||r.closest('[class*="cursor-pointer"]');
+if(!card){
+var p=r.parentElement;
+while(p&&p!==document.body){
+if(p.classList&&p.classList.contains('cursor-pointer')){card=p;break;}
+if(p.getAttribute('class')&&p.getAttribute('class').indexOf('cursor-pointer')!==-1){card=p;break;}
+p=p.parentElement;
+}
+}
+if(card&&cards.indexOf(card)===-1){
+cards.push(card);
+}
+});
+if(cards.length===0){
+var all=document.querySelectorAll('div.cursor-pointer, div[class*="cursor-pointer"]');
+all.forEach(function(el){
+var txt=el.textContent||'';
+if((txt.indexOf('809')!==-1||txt.indexOf('1549')!==-1||txt.indexOf('2289')!==-1)&&
+   (txt.indexOf('بوكس')!==-1||txt.indexOf('بدل')!==-1)){
+if(cards.indexOf(el)===-1)cards.push(el);
+}
+});
+}
+return cards;
+}
+
+function getCardForQty(q){
+var cards=findEasyOrdersCards();
+if(!cards||cards.length===0)return null;
+
+for(var i=0;i<cards.length;i++){
+var txt=(cards[i].textContent||'').replace(/\s+/g,' ');
+if(q===1&&(txt.indexOf('809')!==-1||txt.indexOf('1200')!==-1||txt.indexOf('القطعة رقم 1')!==-1)){
+return cards[i];
+}
+if(q===2&&(txt.indexOf('1549')!==-1||txt.indexOf('2400')!==-1||txt.indexOf('٢')!==-1||txt.indexOf('القطعة رقم 2')!==-1)){
+return cards[i];
+}
+if(q===3&&(txt.indexOf('2289')!==-1||txt.indexOf('3600')!==-1||txt.indexOf('3 بوكس')!==-1||txt.indexOf('٣')!==-1||txt.indexOf('الـ3 بوكسات')!==-1)){
+return cards[i];
+}
+}
+
+var idx=q-1;
+if(cards[idx])return cards[idx];
+return null;
+}
+
+function isCardActive(card){
+if(!card)return false;
+if(card.classList.contains('border-skin-primary'))return true;
+var radio=card.querySelector('.radio_container');
+if(radio&&radio.classList.contains('border-skin-primary'))return true;
+var circle=card.querySelector('.radio_circle');
+if(circle&&(circle.classList.contains('bg-skin-primary')||(circle.className&&circle.className.indexOf('bg-skin-primary')!==-1)))return true;
+if(card.className&&card.className.indexOf('border-skin-primary')!==-1)return true;
+return false;
+}
+
+function triggerCardClick(card){
+if(!card)return false;
+var radio=card.querySelector('.radio_container')||card;
+var pText=card.querySelector('p')||card;
+var evOpts={bubbles:true,cancelable:true,view:window};
+
+try{card.click();}catch(e){}
+try{if(radio&&radio!==card)radio.click();}catch(e){}
+try{if(pText&&pText!==card&&pText!==radio)pText.click();}catch(e){}
+
+[card,radio].forEach(function(target){
+if(!target)return;
+try{
+if(window.PointerEvent){
+target.dispatchEvent(new PointerEvent('pointerdown',evOpts));
+target.dispatchEvent(new PointerEvent('pointerup',evOpts));
+}
+}catch(e){}
+try{target.dispatchEvent(new MouseEvent('mousedown',evOpts));}catch(e){}
+try{target.dispatchEvent(new MouseEvent('mouseup',evOpts));}catch(e){}
+try{target.dispatchEvent(new MouseEvent('click',evOpts));}catch(e){}
+});
+return true;
+}
+
+function findQtyElements(){
+var wrap=document.querySelector('.in-product-quantity-counter')||
+         document.querySelector('.quantity_container')||
+         document.querySelector('[class*="quantity_container"]')||
+         document.querySelector('[class*="quantity-counter"]');
+if(!wrap)return null;
+
+var countEl=wrap.querySelector('p, span.text-center, [class*="w-6"]');
+var btns=wrap.querySelectorAll('button');
+if(btns.length<2)return null;
+
+var plus=null,minus=null;
+btns.forEach(function(b){
+var h=b.innerHTML||'';
+if(h.indexOf('12 3.75')!==-1||h.indexOf('v6.75')!==-1||h.indexOf('M12')!==-1){
+plus=b;
+}else if(h.indexOf('M3.75')!==-1||h.indexOf('h15')!==-1){
+minus=b;
+}
+});
+if(!plus||!minus){
+plus=btns[0];
+minus=btns[1];
+}
+return {wrap:wrap,countEl:countEl,plus:plus,minus:minus};
+}
+
+function triggerBtn(btn){
+if(!btn||btn.disabled)return false;
+var evOpts={bubbles:true,cancelable:true,view:window};
+try{
+if(window.PointerEvent){
+btn.dispatchEvent(new PointerEvent('pointerdown',evOpts));
+btn.dispatchEvent(new PointerEvent('pointerup',evOpts));
+}
+}catch(e){}
+try{btn.dispatchEvent(new MouseEvent('mousedown',evOpts));}catch(e){}
+try{btn.dispatchEvent(new MouseEvent('mouseup',evOpts));}catch(e){}
+try{
+btn.click();
+}catch(e){
+try{btn.dispatchEvent(new MouseEvent('click',evOpts));}catch(e2){}
+}
+return true;
+}
+
+var qtySyncTimer=null;
+function syncQty(target){
+if(!target||target<1)target=1;
+if(qtySyncTimer)clearInterval(qtySyncTimer);
+
+function doStep(){
+var cards=findEasyOrdersCards();
+if(cards&&cards.length>0){
+var targetCard=getCardForQty(target);
+if(targetCard){
+if(isCardActive(targetCard)){
+return true;
+}
+triggerCardClick(targetCard);
+return isCardActive(targetCard);
+}
+}
+
+var els=findQtyElements();
+if(els&&els.countEl){
+var curText=(els.countEl.textContent||'').trim();
+var cur=parseInt(curText,10)||1;
+if(cur===target)return true;
+if(cur<target){
+triggerBtn(els.plus);
+}else if(cur>target){
+triggerBtn(els.minus);
+}
+return false;
+}
+
+var inputQty=document.querySelector('input[name="quantity"], input#quantity');
+if(inputQty&&parseInt(inputQty.value,10)!==target){
+inputQty.value=target;
+try{inputQty.dispatchEvent(new Event('input',{bubbles:true}));}catch(e){}
+try{inputQty.dispatchEvent(new Event('change',{bubbles:true}));}catch(e){}
+}
+return false;
+}
+
+if(doStep())return;
+
+var attempts=0;
+qtySyncTimer=setInterval(function(){
+attempts++;
+if(doStep()||attempts>45){
+clearInterval(qtySyncTimer);
+}
+},80);
+}
+
+var mBtn=document.getElementById('boQtyMinus');
+var pBtn=document.getElementById('boQtyPlus');
+var qVal=document.getElementById('boQtyVal');
+var bundles=document.querySelectorAll('.bo-bundle');
+var dispPrice=document.getElementById('boDisplayPrice');
+var dispOld=document.getElementById('boDisplayOld');
+var dispShip=document.getElementById('boDisplayShip');
+
+function selectBundle(qty,doSync){
+bundles.forEach(function(b){
+var bQty=parseInt(b.getAttribute('data-qty'),10);
+if(bQty===qty){
+b.classList.add('active');
+if(dispPrice)dispPrice.textContent=b.getAttribute('data-price')+' جنيه';
+if(dispOld)dispOld.textContent='بدلاً من '+b.getAttribute('data-old')+' جنيه';
+if(dispShip){
+dispShip.textContent=b.getAttribute('data-ship');
+if(qty===3){
+dispShip.style.background='#E8F5E9';
+dispShip.style.color='#2E7D32';
+dispShip.style.borderColor='#A5D6A7';
+}else{
+dispShip.style.background='#F7F4EE';
+dispShip.style.color='#4A4437';
+dispShip.style.borderColor='#DFD8CA';
+}
+}
+}else{
+b.classList.remove('active');
+}
+});
+if(qVal)qVal.textContent=qty;
+if(doSync!==false){syncQty(qty);}
+}
+
+bundles.forEach(function(b){
+b.addEventListener('click',function(e){
+var q=parseInt(b.getAttribute('data-qty'),10)||1;
+selectBundle(q,true);
+});
+});
+
+if(mBtn&&pBtn&&qVal){
+mBtn.addEventListener('click',function(){
+var n=parseInt(qVal.textContent||'1',10);
+if(n>1){
+n=n-1;
+qVal.textContent=n;
+selectBundle(Math.min(3,Math.max(1,n)),true);
+}
+});
+pBtn.addEventListener('click',function(){
+var n=parseInt(qVal.textContent||'1',10);
+n=n+1;
+qVal.textContent=n;
+selectBundle(Math.min(3,Math.max(1,n)),true);
+});
+}
+
+window.boGoToCheckout=function(e,forcedQty){
+if(e&&e.preventDefault)e.preventDefault();
+var activeBundle=document.querySelector('.bo-bundle.active');
+var bundleQty=activeBundle?parseInt(activeBundle.getAttribute('data-qty'),10):1;
+var q=forcedQty||(qVal?parseInt(qVal.textContent||'1',10)||bundleQty:bundleQty);
+syncQty(q);
+
+var targetCard=getCardForQty(q);
+var customInput=getCustomNameInput();
+var varName=document.querySelector('.variation_name');
+var fullNameInput=document.querySelector('input[name="full_name"]');
+var target=getCheckout();
+
+var scrollEl=targetCard||varName||customInput||target||fullNameInput;
+
+if(scrollEl){
+var box=target?(target.closest('.product_form_checkout, .checkout_container, form, .mx-auto')||target):scrollEl;
+var rect=scrollEl.getBoundingClientRect();
+var scr=window.pageYOffset||document.documentElement.scrollTop||document.body.scrollTop||0;
+var top=Math.max(0,rect.top+scr-75);
+
+try{window.scrollTo({top:top,behavior:'smooth'});}catch(err){window.scrollTo(0,top);}
+try{scrollEl.scrollIntoView({behavior:'smooth',block:'start'});}catch(err){try{scrollEl.scrollIntoView(true);}catch(e2){}}
+
+setTimeout(function(){
+window.scrollTo(0,top);
+if(document.documentElement)document.documentElement.scrollTop=top;
+if(document.body)document.body.scrollTop=top;
+},350);
+
+if(targetCard){targetCard.classList.add('bo-checkout-pulse');setTimeout(function(){targetCard.classList.remove('bo-checkout-pulse');},2000);}
+else if(box){box.classList.add('bo-checkout-pulse');setTimeout(function(){box.classList.remove('bo-checkout-pulse');},2000);}
+}else{
+var page=document.querySelector('.bo-page');
+var bTop=page?(page.offsetTop+page.offsetHeight):document.body.scrollHeight;
+try{window.scrollTo({top:bTop,behavior:'smooth'});}catch(err){window.scrollTo(0,bTop);}
+setTimeout(function(){
+window.scrollTo(0,bTop);
+if(document.documentElement)document.documentElement.scrollTop=bTop;
+if(document.body)document.body.scrollTop=bTop;
+},300);
+}
+};
+
+document.addEventListener('click',function(e){
+var b=e.target.closest('[data-order-btn],.bo-btn-order');
+if(b)window.boGoToCheckout(e);
+
+var card=e.target.closest('.radio_container, .cursor-pointer');
+if(card&&!card.closest('.bo-page')){
+var fullCard=card.closest('.cursor-pointer')||card;
+var txt=(fullCard.textContent||'').replace(/\s+/g,' ');
+if(txt.indexOf('1549')!==-1||txt.indexOf('٢')!==-1){
+selectBundle(2,false);
+}else if(txt.indexOf('2289')!==-1||txt.indexOf('3 بوكس')!==-1||txt.indexOf('٣')!==-1){
+selectBundle(3,false);
+}else if(txt.indexOf('809')!==-1||txt.indexOf('1200')!==-1){
+selectBundle(1,false);
+}
+}
+});
+
+if('scrollRestoration' in history){
+try{history.scrollRestoration='manual';}catch(err){}
+}
+if(window.location.hash){
+try{history.replaceState(null,null,window.location.pathname+window.location.search);}catch(e){}
+}
+
+var userTouched=false;
+window.addEventListener('touchstart',function(){userTouched=true;},{passive:true,once:true});
+window.addEventListener('scroll',function(){
+var y=window.pageYOffset||document.documentElement.scrollTop||document.body.scrollTop||0;
+if(y>50)userTouched=true;
+},{passive:true,once:true});
+
+function resetTop(){
+if(userTouched)return;
+window.scrollTo(0,0);
+if(document.documentElement)document.documentElement.scrollTop=0;
+if(document.body)document.body.scrollTop=0;
+if(document.activeElement&&(document.activeElement.tagName==='INPUT'||document.activeElement.tagName==='TEXTAREA')){
+document.activeElement.blur();
+}
+}
+
+resetTop();
+window.addEventListener('load',resetTop);
+window.addEventListener('pageshow',function(e){if(!e.persisted)resetTop();});
+[50,150,350,700,1200].forEach(function(d){setTimeout(resetTop,d);});
+})();
+</script>
+</body>
+</html>

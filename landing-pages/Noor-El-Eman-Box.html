@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بوكس نور الإيمان | هدية رمضان بالاسم</title>
+</head>
+<body style="margin: 0;">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Amiri:wght@700&display=swap">
+
+<div class="nr-wrap" dir="rtl">
+  <style>
+    .nr-wrap, .nr-wrap * {
+      font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+      box-sizing: border-box;
+    }
+
+    .nr-wrap {
+      direction: rtl;
+      text-align: right;
+      color: #0e1e38;
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      line-height: 1.7;
+      background-color: #f7f9fc;
+      /* Intricate Islamic Star-Lattice Geometric Pattern adapted to Night-Sky Blue & Gold */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%2316305a' stroke-opacity='0.075' stroke-width='0.9'%3E%3Cpath d='M60 36 L67 51 L84 53 L71 63 L75 79 L60 70 L45 79 L49 63 L36 53 L53 51 Z'/%3E%3Cpolygon points='60,24 72,48 96,60 72,72 60,96 48,72 24,60 48,48'/%3E%3Cpolygon points='60,38 82,60 60,82 38,60'/%3E%3Cpath d='M0 24 L12 12 L24 0 M96 0 L108 12 L120 24 M120 96 L108 108 L96 120 M24 120 L12 108 L0 96'/%3E%3Cpath d='M0 0 L24 24 L48 12 L60 0 L72 12 L96 24 L120 0 M120 120 L96 96 L72 108 L60 120 L48 108 L24 96 L0 120'/%3E%3Cpath d='M0 60 L12 48 L24 24 M0 60 L12 72 L24 96 M120 60 L108 48 L96 24 M120 60 L108 72 L96 96'/%3E%3Cpath d='M24 24 L48 48 M96 24 L72 48 M24 96 L48 72 M96 96 L72 72'/%3E%3Cpath d='M60 0 L60 24 M60 96 L60 120 M0 60 L24 60 M96 60 L120 60'/%3E%3Cpath d='M36 0 L48 12 L48 36 L24 48 L0 36 M84 0 L72 12 L72 36 L96 48 L120 36 M36 120 L48 108 L48 84 L24 72 L0 84 M84 120 L72 108 L72 84 L96 72 L120 84'/%3E%3C/g%3E%3C/svg%3E");
+      overflow-x: hidden;
+    }
+
+    .nr-wrap img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .nr-inner {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    /* 1. Ramadan Night-Sky Marquee */
+    @keyframes nr-marq {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .nr-marquee {
+      position: relative;
+      width: 100%;
+      height: 44px;
+      overflow: hidden;
+      background: linear-gradient(90deg, #061024 0%, #102852 50%, #061024 100%);
+      border-bottom: 2px solid #e0b34c;
+      direction: ltr;
+    }
+
+    .nr-marquee-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: flex;
+      align-items: center;
+      height: 44px;
+      width: max-content;
+      animation: nr-marq 28s linear infinite;
+    }
+
+    .nr-marquee:hover .nr-marquee-track {
+      animation-play-state: paused;
+    }
+
+    .nr-m-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 18px;
+      color: #f7f9ff;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      direction: rtl;
+    }
+
+    .nr-m-sep {
+      color: #f5d278;
+      padding: 0 4px;
+    }
+
+    /* Sky, Stars & Lantern Animations */
+    @keyframes nrLanternSway {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+
+    @keyframes nrGlowPulse {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes nrTwinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.12); }
+    }
+
+    /* 2. Ramadan Midnight Blue Starry Sky Hero (2 Columns on Desktop) */
+    .nr-hero {
+      position: relative;
+      width: 100%;
+      background-color: #07142b;
+      background-image:
+        radial-gradient(circle at 16% 18%, rgba(74, 134, 232, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 84% 16%, rgba(246, 206, 108, 0.20) 0%, transparent 40%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23f3cd72' stroke-opacity='0.11' stroke-width='0.9'%3E%3Cpath d='M60 36 L67 51 L84 53 L71 63 L75 79 L60 70 L45 79 L49 63 L36 53 L53 51 Z'/%3E%3Cpolygon points='60,24 72,48 96,60 72,72 60,96 48,72 24,60 48,48'/%3E%3Cpolygon points='60,38 82,60 60,82 38,60'/%3E%3Cpath d='M0 24 L12 12 L24 0 M96 0 L108 12 L120 24 M120 96 L108 108 L96 120 M24 120 L12 108 L0 96'/%3E%3Cpath d='M0 0 L24 24 L48 12 L60 0 L72 12 L96 24 L120 0 M120 120 L96 96 L72 108 L60 120 L48 108 L24 96 L0 120'/%3E%3Cpath d='M0 60 L12 48 L24 24 M0 60 L12 72 L24 96 M120 60 L108 48 L96 24 M120 60 L108 72 L96 96'/%3E%3Cpath d='M24 24 L48 48 M96 24 L72 48 M24 96 L48 72 M96 96 L72 72'/%3E%3Cpath d='M60 0 L60 24 M60 96 L60 120 M0 60 L24 60 M96 60 L120 60'/%3E%3Cpath d='M36 0 L48 12 L48 36 L24 48 L0 36 M84 0 L72 12 L72 36 L96 48 L120 36 M36 120 L48 108 L48 84 L24 72 L0 84 M84 120 L72 108 L72 84 L96 72 L120 84'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(160deg, #050f23 0%, #0d234a 48%, #143266 78%, #071630 100%);
+      color: #ffffff;
+      padding: 50px 28px 44px;
+      border-bottom: 4px solid #e0b34c;
+      overflow: hidden;
+    }
+
+    .nr-sky-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .nr-star-twinkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: nrTwinkle 3.2s ease-in-out infinite;
+    }
+
+    .nr-star-twinkle-2 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: nrTwinkle 4.4s ease-in-out infinite 1.2s;
+    }
+
+    .nr-lantern {
+      position: absolute;
+      top: -4px;
+      width: 68px;
+      pointer-events: none;
+      transform-origin: top center;
+      animation: nrLanternSway 4.8s ease-in-out infinite;
+      z-index: 2;
+    }
+
+    .nr-lantern.nr-lantern-right {
+      right: 18px;
+    }
+
+    .nr-lantern.nr-lantern-left {
+      left: 18px;
+      width: 54px;
+      animation-delay: -2.1s;
+    }
+
+    .nr-lantern-glow {
+      animation: nrGlowPulse 3s ease-in-out infinite;
+    }
+
+    .nr-hero-grid {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .nr-hero-text {
+      text-align: right;
+    }
+
+    .nr-prod-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(240, 198, 99, 0.16);
+      border: 1px solid rgba(248, 218, 139, 0.65);
+      color: #fbe098;
+      padding: 5px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .nr-hero-text h1 {
+      font-size: 32px;
+      font-weight: 900;
+      margin: 0 0 12px;
+      line-height: 1.48;
+      color: #ffffff;
+    }
+
+    .nr-hero-name-hl {
+      display: inline-block;
+      font-family: 'Amiri', 'Cairo', serif;
+      font-size: 35px;
+      font-weight: 700;
+      color: #09172e;
+      background: linear-gradient(135deg, #c9962f 0%, #fde396 50%, #c9962f 100%);
+      padding: 0 18px 2px;
+      border-radius: 12px;
+      margin: 0 4px;
+      border: 1px solid #fff3c7;
+      box-shadow: 0 4px 18px rgba(246, 206, 108, 0.36);
+      min-width: 108px;
+      text-align: center;
+      line-height: 1.32;
+      vertical-align: middle;
+    }
+
+    .nr-hero-desc {
+      font-size: 16px;
+      color: #dbe5f5;
+      margin: 0 0 18px;
+      line-height: 1.75;
+    }
+
+    /* Hero Price Row */
+    .nr-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 0 0 18px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px dashed rgba(248, 218, 139, 0.6);
+      border-radius: 14px;
+      padding: 12px 16px;
+    }
+
+    .nr-p-new {
+      font-size: 32px;
+      font-weight: 900;
+      color: #fbe098;
+      line-height: 1.2;
+    }
+
+    .nr-p-old {
+      font-size: 18px;
+      color: #a9bbd8;
+      text-decoration: line-through;
+      font-weight: 700;
+    }
+
+    .nr-p-save {
+      background: #f5d278;
+      color: #09172e;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    /* Hero Colors (Swatches ONLY - NO images) */
+    .nr-hero-colors-wrap {
+      margin: 0 0 18px;
+    }
+
+    .nr-hero-colors-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      color: #fbe098;
+      margin-bottom: 10px;
+    }
+
+    .nr-hero-colors {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nr-hero-color-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nr-hero-color-pill:hover {
+      border-color: #f5d278;
+      background: rgba(245, 210, 120, 0.16);
+    }
+
+    .nr-hero-color-pill.is-active {
+      border-color: #f5d278;
+      background: rgba(245, 210, 120, 0.24);
+      color: #fff9ea;
+      box-shadow: 0 0 0 2px rgba(245, 210, 120, 0.3);
+    }
+
+    .nr-swatch-sq {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* Name Input + CTA in Hero */
+    .nr-hero-order-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(240, 198, 99, 0.45);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .nr-hero-order-box label {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      color: #fbe098;
+      margin-bottom: 8px;
+    }
+
+    .nr-name-input {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: 2px solid #e0b34c;
+      background: #ffffff;
+      color: #0b182e;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .nr-name-input:focus {
+      box-shadow: 0 0 0 3px rgba(245, 210, 120, 0.35);
+    }
+
+    .nr-cta-btn {
+      display: block;
+      width: 100%;
+      background: linear-gradient(90deg, #c9962f 0%, #f7d682 50%, #c9962f 100%);
+      color: #09172e !important;
+      text-decoration: none !important;
+      font-size: 17.5px;
+      font-weight: 900;
+      padding: 14px 28px;
+      border-radius: 50px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(224, 179, 76, 0.38);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    .nr-cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(224, 179, 76, 0.5);
+    }
+
+    .nr-hero-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #dbe5f5;
+    }
+
+    /* Single Hero Open Box Photo */
+    .nr-hero-media {
+      width: 100%;
+    }
+
+    .nr-hero-photo {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2.5px solid rgba(240, 198, 99, 0.78);
+      box-shadow: 0 18px 46px rgba(3, 10, 24, 0.55);
+      background: #0b1933;
+    }
+
+    .nr-hero-photo img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+    }
+
+    /* Full-Width Sections */
+    .nr-sec {
+      width: 100%;
+      padding: 46px 28px;
+    }
+
+    .nr-sec-white {
+      background: rgba(255, 255, 255, 0.86);
+      border-top: 1px solid #e1e8f2;
+      border-bottom: 1px solid #e1e8f2;
+    }
+
+    .nr-sec-dark {
+      background-color: #09172e;
+      background-image:
+        radial-gradient(circle at 80% 20%, rgba(44, 96, 178, 0.24) 0%, transparent 45%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23f3cd72' stroke-opacity='0.11' stroke-width='0.9'%3E%3Cpath d='M60 36 L67 51 L84 53 L71 63 L75 79 L60 70 L45 79 L49 63 L36 53 L53 51 Z'/%3E%3Cpolygon points='60,24 72,48 96,60 72,72 60,96 48,72 24,60 48,48'/%3E%3Cpath d='M0 0 L24 24 L48 12 L60 0 L72 12 L96 24 L120 0 M120 120 L96 96 L72 108 L60 120 L48 108 L24 96 L0 120'/%3E%3Cpath d='M0 60 L12 48 L24 24 M0 60 L12 72 L24 96 M120 60 L108 48 L96 24 M120 60 L108 72 L96 96'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(160deg, #061126 0%, #0f2449 55%, #081730 100%);
+      color: #ffffff;
+    }
+
+    .nr-sec-head {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .nr-sec-pill {
+      display: inline-block;
+      background: #eaf0fa;
+      color: #0e2447;
+      border: 1px solid #c9d8ef;
+      padding: 4px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .nr-sec-dark .nr-sec-pill {
+      background: rgba(245, 210, 120, 0.14);
+      color: #fbe098;
+      border-color: rgba(245, 210, 120, 0.38);
+    }
+
+    .nr-sec-head h2 {
+      font-size: 27px;
+      font-weight: 900;
+      margin: 0 0 8px;
+      color: #0b1c38;
+    }
+
+    .nr-sec-dark .nr-sec-head h2 {
+      color: #fbe098;
+    }
+
+    .nr-sec-head p {
+      font-size: 15.5px;
+      color: #4a5b75;
+      margin: 0;
+    }
+
+    .nr-sec-dark .nr-sec-head p {
+      color: #cfdcf0;
+    }
+
+    /* 3. Box Contents (Right After Hero - Midnight Blue Theme) */
+    .nr-contents-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .nr-contents-photo {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid #e0b34c;
+      box-shadow: 0 14px 34px rgba(3, 10, 24, 0.45);
+    }
+
+    .nr-contents-photo img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+    }
+
+    .nr-contents-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .nr-content-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(240, 198, 99, 0.32);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .nr-content-card .nr-tag {
+      display: inline-block;
+      background: rgba(245, 210, 120, 0.18);
+      color: #fbe098;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .nr-content-card h3 {
+      margin: 0 0 5px;
+      font-size: 16.5px;
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .nr-content-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #d3dff2;
+    }
+
+    /* 4. Unboxing / Why Noor Al-Iman */
+    .nr-unbox-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .nr-unbox-imgs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .nr-unbox-imgs img {
+      width: 100%;
+      border-radius: 14px;
+      border: 1.5px solid #d7e0ee;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+    }
+
+    .nr-unbox-imgs img.nr-span-2 {
+      grid-column: span 2;
+      aspect-ratio: 16 / 10;
+    }
+
+    .nr-feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .nr-feature-list li {
+      background: #ffffff;
+      border-right: 4px solid #d4a238;
+      border-top: 1px solid #dfe7f3;
+      border-left: 1px solid #dfe7f3;
+      border-bottom: 1px solid #dfe7f3;
+      padding: 16px 18px;
+      border-radius: 14px;
+      box-shadow: 0 6px 16px rgba(11, 28, 56, 0.05);
+      font-size: 15px;
+      color: #41526b;
+    }
+
+    .nr-feature-list li strong {
+      color: #0b1c38;
+      display: block;
+      margin-bottom: 4px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    /* 5. Color Carousel Section (After Why Section) */
+    .nr-carousel-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+      background: #ffffff;
+      border: 2px solid #dce4f1;
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(11, 28, 56, 0.06);
+    }
+
+    .nr-carousel-stage {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #eef2f9;
+      aspect-ratio: 1 / 1;
+      max-width: 540px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .nr-carousel-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+      pointer-events: none;
+    }
+
+    .nr-carousel-slide.is-active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .nr-carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .nr-slide-caption {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      left: 14px;
+      background: rgba(8, 21, 44, 0.86);
+      backdrop-filter: blur(4px);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(240, 198, 99, 0.6);
+    }
+
+    .nr-slide-caption strong {
+      color: #fbe098;
+      font-size: 17px;
+      display: block;
+    }
+
+    .nr-slide-caption span {
+      font-size: 13px;
+      color: #dce6f7;
+    }
+
+    .nr-carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(240, 198, 99, 0.78);
+      background: rgba(8, 21, 44, 0.8);
+      color: #fbe098;
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nr-carousel-arrow.prev { right: 12px; }
+    .nr-carousel-arrow.next { left: 12px; }
+
+    .nr-carousel-side h3 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      font-weight: 900;
+      color: #0b1c38;
+    }
+
+    .nr-carousel-side p {
+      margin: 0 0 18px;
+      font-size: 15px;
+      color: #4a5b75;
+    }
+
+    .nr-swatches-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .nr-swatch-btn {
+      background: #f7f9fc;
+      border: 2px solid #d7e1ef;
+      border-radius: 12px;
+      padding: 12px 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      color: #0b1c38;
+      transition: all 0.2s ease;
+    }
+
+    .nr-swatch-btn:hover {
+      border-color: #d4a238;
+      background: #fff9ea;
+    }
+
+    .nr-swatch-btn.is-active {
+      border-color: #c9962f;
+      background: #fff4d6;
+      box-shadow: 0 4px 12px rgba(201, 150, 47, 0.24);
+    }
+
+    .nr-swatch-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid rgba(0, 0, 0, 0.2);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.14);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* 6. Trust Guarantees Grid */
+    .nr-trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .nr-trust-card {
+      background: #ffffff;
+      border: 1.5px solid #dce4f1;
+      border-radius: 16px;
+      padding: 20px 14px;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(11, 28, 56, 0.04);
+    }
+
+    .nr-trust-card span {
+      font-size: 28px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .nr-trust-card h4 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #0b1c38;
+    }
+
+    .nr-trust-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #4a5b75;
+    }
+
+    /* 7. Accordion FAQ + Vodafone Cash / InstaPay Card */
+    .nr-faq-list {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .nr-faq-list details {
+      background: #ffffff;
+      border: 1.5px solid #dce4f1;
+      border-radius: 12px;
+      padding: 14px 18px;
+      box-shadow: 0 4px 12px rgba(11, 28, 56, 0.04);
+    }
+
+    .nr-faq-list summary {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0b1c38;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nr-faq-list summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .nr-faq-list summary::after {
+      content: '＋';
+      color: #c9962f;
+      font-weight: 900;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .nr-faq-list details[open] summary::after {
+      content: '－';
+    }
+
+    .nr-faq-list details > p {
+      margin: 10px 0 0;
+      font-size: 14.5px;
+      color: #43546d;
+      line-height: 1.7;
+    }
+
+    .nr-pay-box {
+      margin-top: 14px;
+      background: #f5f8fd;
+      border: 1.5px solid #d5e0f0;
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .nr-pay-head {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .nr-pay-tag {
+      background: #fff4d6;
+      border: 1px solid #e6c46d;
+      color: #0b1c38;
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .nr-pay-sep {
+      color: #c9962f;
+      font-weight: 800;
+    }
+
+    .nr-pay-num {
+      display: block;
+      text-align: center;
+      direction: ltr;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #0b1c38;
+      margin: 4px 0 12px;
+      line-height: 1.3;
+      -webkit-user-select: all;
+      user-select: all;
+    }
+
+    .nr-copy-btn {
+      display: block;
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #c9962f;
+      background: #fff4d6;
+      color: #0b1c38;
+      border-radius: 10px;
+      font-size: 15.5px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .nr-copy-btn.nr-copied {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #15803d;
+    }
+
+    .nr-pay-hint {
+      margin: 12px 0;
+      font-size: 13.5px;
+      color: #43546d;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .nr-wa-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 16px;
+      background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+      color: #ffffff !important;
+      border-radius: 10px;
+      font-size: 15.5px;
+      font-weight: 800;
+      text-decoration: none !important;
+      box-shadow: 0 4px 12px rgba(18, 140, 126, 0.25);
+    }
+
+    /* 8. Final Ramadan Night-Sky CTA Banner */
+    .nr-bottom-cta {
+      width: 100%;
+      background-color: #07142b;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(246, 206, 108, 0.16) 0%, transparent 55%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23f3cd72' stroke-opacity='0.11' stroke-width='0.9'%3E%3Cpath d='M60 36 L67 51 L84 53 L71 63 L75 79 L60 70 L45 79 L49 63 L36 53 L53 51 Z'/%3E%3Cpolygon points='60,24 72,48 96,60 72,72 60,96 48,72 24,60 48,48'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(160deg, #0c2147 0%, #061024 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 44px 20px;
+      border-top: 3px solid #e0b34c;
+    }
+
+    .nr-bottom-cta h2 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      font-weight: 900;
+      color: #fbe098;
+    }
+
+    .nr-bottom-cta p {
+      margin: 0 0 20px;
+      font-size: 15.5px;
+      color: #dbe5f5;
+    }
+
+    .nr-final-price-card {
+      background: #ffffff;
+      border: 2px solid #e0b34c;
+      border-radius: 16px;
+      padding: 16px 20px;
+      max-width: 310px;
+      margin: 0 auto 20px;
+      color: #0b1c38;
+    }
+
+    .nr-fp-old {
+      font-size: 14px;
+      color: #6b7c96;
+      text-decoration: line-through;
+      font-weight: 700;
+    }
+
+    .nr-fp-new {
+      font-size: 34px;
+      font-weight: 900;
+      color: #0b1c38;
+      line-height: 1.25;
+    }
+
+    .nr-fp-save {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #15803d;
+    }
+
+    .nr-bottom-cta .nr-cta-btn {
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .nr-hero { padding: 38px 16px 32px; }
+      .nr-hero-grid { grid-template-columns: 1fr; gap: 22px; }
+      .nr-hero-media { order: -1; }
+      .nr-hero-text { text-align: right; }
+      .nr-hero-text h1 { font-size: 24px; }
+      .nr-hero-name-hl { font-size: 27px; padding: 0 14px 2px; min-width: 88px; }
+      .nr-lantern.nr-lantern-right { width: 44px; right: 6px; }
+      .nr-lantern.nr-lantern-left { width: 36px; left: 6px; }
+      .nr-sec { padding: 32px 16px; }
+      .nr-sec-head h2 { font-size: 22px; }
+      .nr-carousel-layout { grid-template-columns: 1fr; padding: 16px; }
+      .nr-contents-layout { grid-template-columns: 1fr; }
+      .nr-contents-grid { grid-template-columns: 1fr; }
+      .nr-unbox-grid { grid-template-columns: 1fr; }
+      .nr-trust-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    }
+  </style>
+
+  <!-- 1. الشريط المتحرك -->
+  <div class="nr-marquee">
+    <div class="nr-marquee-track">
+      <span class="nr-m-item">🌙 بوكس نور الإيمان — 688 ج بدلاً من 855 ج</span><span class="nr-m-sep">❖</span>
+      <span class="nr-m-item">✍️ حفر الاسم بالذهبي المرايا على الغطاء</span><span class="nr-m-sep">❖</span>
+      <span class="nr-m-item">🚚 شحن مجاني لجميع محافظات مصر</span><span class="nr-m-sep">❖</span>
+      <span class="nr-m-item">📱 متاح فودافون كاش وإنستا باي</span><span class="nr-m-sep">❖</span>
+      <span class="nr-m-item">🎁 6 قطع متكاملة وتغليف جاهز للإهداء</span><span class="nr-m-sep">❖</span>
+      <span class="nr-m-item">🌙 بوكس نور الإيمان — 688 ج بدلاً من 855 ج</span><span class="nr-m-sep">❖</span>
+      <span class="nr-m-item">✍️ حفر الاسم بالذهبي المرايا على الغطاء</span><span class="nr-m-sep">❖</span>
+      <span class="nr-m-item">🚚 شحن مجاني لجميع محافظات مصر</span><span class="nr-m-sep">❖</span>
+      <span class="nr-m-item">📱 متاح فودافون كاش وإنستا باي</span><span class="nr-m-sep">❖</span>
+      <span class="nr-m-item">🎁 6 قطع متكاملة وتغليف جاهز للإهداء</span><span class="nr-m-sep">❖</span>
+    </div>
+  </div>
+
+  <!-- 2. الهيرو (خلفية سماء ليل زرقاء بنجوم وهلال وفوانيس + عمودين على الديسكتوب) -->
+  <div class="nr-hero">
+    <!-- سماء النجوم وهلال رمضان SVG -->
+    <svg class="nr-sky-layer" viewBox="0 0 1440 680" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <radialGradient id="nrMoonGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FCE49C" stop-opacity="0.45"/>
+          <stop offset="60%" stop-color="#E5B74E" stop-opacity="0.12"/>
+          <stop offset="100%" stop-color="#07142B" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="nrCrescentGold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FFF5CC"/>
+          <stop offset="50%" stop-color="#F6CE6B"/>
+          <stop offset="100%" stop-color="#C9922B"/>
+        </linearGradient>
+      </defs>
+
+      <!-- هالة وهلال رمضان -->
+      <circle cx="152" cy="112" r="95" fill="url(#nrMoonGlow)"/>
+      <path d="M168 62 C136 65 113 92 115 125 C117 158 146 181 178 178 C156 172 141 151 141 124 C141 96 153 74 168 62 Z" fill="url(#nrCrescentGold)"/>
+
+      <!-- نجوم لامعة متفرقة في سماء الليل -->
+      <g fill="#FFF2C2">
+        <path class="nr-star-twinkle" d="M220 82 L223 90 L231 93 L223 96 L220 104 L217 96 L209 93 L217 90 Z"/>
+        <path class="nr-star-twinkle-2" d="M360 54 L362 60 L368 62 L362 64 L360 70 L358 64 L352 62 L358 60 Z"/>
+        <path class="nr-star-twinkle" d="M620 42 L623 50 L631 53 L623 56 L620 64 L617 56 L609 53 L617 50 Z"/>
+        <path class="nr-star-twinkle-2" d="M890 66 L892 72 L898 74 L892 76 L890 82 L888 76 L882 74 L888 72 Z"/>
+        <path class="nr-star-twinkle" d="M1120 48 L1123 56 L1131 59 L1123 62 L1120 70 L1117 62 L1109 59 L1117 56 Z"/>
+        <path class="nr-star-twinkle-2" d="M1285 95 L1288 103 L1296 106 L1288 109 L1285 117 L1282 109 L1274 106 L1282 103 Z"/>
+        <path class="nr-star-twinkle" d="M1340 245 L1342 251 L1348 253 L1342 255 L1340 261 L1338 255 L1332 253 L1338 251 Z"/>
+        <path class="nr-star-twinkle-2" d="M88 265 L90 271 L96 273 L90 275 L88 281 L86 275 L80 273 L86 271 Z"/>
+        <path class="nr-star-twinkle" d="M740 130 L742 135 L747 137 L742 139 L740 144 L738 139 L733 137 L738 135 Z"/>
+      </g>
+
+      <!-- نجوم صغيرة ناعمة -->
+      <g fill="#E6EEFF" fill-opacity="0.65">
+        <circle cx="95" cy="48" r="1.8"/>
+        <circle cx="290" cy="128" r="1.5"/>
+        <circle cx="445" cy="86" r="2"/>
+        <circle cx="530" cy="36" r="1.4"/>
+        <circle cx="705" cy="78" r="1.8"/>
+        <circle cx="815" cy="34" r="1.5"/>
+        <circle cx="980" cy="110" r="2"/>
+        <circle cx="1055" cy="38" r="1.4"/>
+        <circle cx="1210" cy="72" r="1.8"/>
+        <circle cx="1375" cy="155" r="1.6"/>
+        <circle cx="68" cy="420" r="1.6"/>
+        <circle cx="1390" cy="440" r="1.8"/>
+        <circle cx="510" cy="610" r="1.5"/>
+        <circle cx="950" cy="625" r="1.6"/>
+      </g>
+    </svg>
+
+    <!-- فانوس رمضاني معلق SVG يمين -->
+    <svg class="nr-lantern nr-lantern-right" viewBox="0 0 80 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <line x1="40" y1="0" x2="40" y2="54" stroke="#F0C86D" stroke-width="2"/>
+      <circle cx="40" cy="58" r="5" stroke="#F0C86D" stroke-width="2" fill="#0B1B36"/>
+      <path d="M24 80 C24 67 31 62 40 62 C49 62 56 67 56 80 Z" fill="#C9942D" stroke="#FCE08B" stroke-width="1.5"/>
+      <rect x="20" y="80" width="40" height="6" rx="3" fill="#F0C86D"/>
+      <polygon points="24,86 56,86 62,134 18,134" fill="#0E2040" stroke="#F0C86D" stroke-width="2"/>
+      <polygon class="nr-lantern-glow" points="29,91 51,91 55,129 25,129" fill="url(#nrLanternGrad1)"/>
+      <line x1="40" y1="86" x2="40" y2="134" stroke="#C9942D" stroke-width="1.5"/>
+      <path d="M26 108 Q40 98 54 108" stroke="#C9942D" stroke-width="1.2" fill="none"/>
+      <rect x="16" y="134" width="48" height="7" rx="3" fill="#F0C86D"/>
+      <path d="M26 141 L54 141 L46 154 L34 154 Z" fill="#C9942D"/>
+      <circle cx="40" cy="161" r="4" fill="#FCE08B"/>
+      <defs>
+        <radialGradient id="nrLanternGrad1" cx="50%" cy="50%" r="55%">
+          <stop offset="0%" stop-color="#FFF7CE"/>
+          <stop offset="55%" stop-color="#F7C95F"/>
+          <stop offset="100%" stop-color="#BA7D1A"/>
+        </radialGradient>
+      </defs>
+    </svg>
+
+    <!-- فانوس رمضاني معلق SVG شمال -->
+    <svg class="nr-lantern nr-lantern-left" viewBox="0 0 80 155" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <line x1="40" y1="0" x2="40" y2="38" stroke="#F0C86D" stroke-width="2"/>
+      <circle cx="40" cy="42" r="4.5" stroke="#F0C86D" stroke-width="2" fill="#0B1B36"/>
+      <path d="M26 62 C26 51 32 46 40 46 C48 46 54 51 54 62 Z" fill="#C9942D" stroke="#FCE08B" stroke-width="1.5"/>
+      <rect x="22" y="62" width="36" height="5" rx="2.5" fill="#F0C86D"/>
+      <polygon points="25,67 55,67 60,112 20,112" fill="#0E2040" stroke="#F0C86D" stroke-width="2"/>
+      <polygon class="nr-lantern-glow" points="30,72 50,72 54,107 26,107" fill="url(#nrLanternGrad2)"/>
+      <line x1="40" y1="67" x2="40" y2="112" stroke="#C9942D" stroke-width="1.5"/>
+      <rect x="18" y="112" width="44" height="6" rx="3" fill="#F0C86D"/>
+      <path d="M28 118 L52 118 L45 129 L35 129 Z" fill="#C9942D"/>
+      <circle cx="40" cy="135" r="3.5" fill="#FCE08B"/>
+      <defs>
+        <radialGradient id="nrLanternGrad2" cx="50%" cy="50%" r="55%">
+          <stop offset="0%" stop-color="#FFF7CE"/>
+          <stop offset="55%" stop-color="#F7C95F"/>
+          <stop offset="100%" stop-color="#BA7D1A"/>
+        </radialGradient>
+      </defs>
+    </svg>
+
+    <div class="nr-inner">
+      <div class="nr-hero-grid">
+        <!-- عمود النص والسعر والألوان والاسم -->
+        <div class="nr-hero-text">
+          <div class="nr-prod-badge">🌙 بوكس نور الإيمان — عرض شهر رمضان</div>
+          <h1>
+            هدية رمضان بـ اسم
+            <span id="nr-hero-name" class="nr-hero-name-hl">روان</span> 🌙✨
+          </h1>
+          <p class="nr-hero-desc">
+            فرحة رمضان تكمّل بهدية فاخرة تفضل ذكراها سنين — طقم صلاة قطيفة متكامل من 6 قطع جوه بوكس خشبي محفور بالليزر ومكتوب عليه اسم أغلى الناس عندك بالذهبي المرايا.
+          </p>
+
+          <!-- السعر تحت النص -->
+          <div class="nr-price-row">
+            <span class="nr-p-new">688 ج</span>
+            <span class="nr-p-old">855 ج</span>
+            <span class="nr-p-save">وفّر 167 ج + شحن مجاني 🚚</span>
+          </div>
+
+          <!-- الألوان في الهيرو بدون صور (ثابتة لا تتغير تلقائياً) -->
+          <div class="nr-hero-colors-wrap">
+            <span class="nr-hero-colors-label">الألوان المتاحة:</span>
+            <div class="nr-hero-colors" id="nr-hero-colors">
+              <button type="button" class="nr-hero-color-pill" data-index="0" data-color="rgb(0, 0, 0)">
+                <span class="nr-swatch-sq" style="background-color: rgb(0, 0, 0);"></span> اسود
+              </button>
+              <button type="button" class="nr-hero-color-pill" data-index="1" data-color="rgb(135, 27, 36)">
+                <span class="nr-swatch-sq" style="background-color: rgb(135, 27, 36);"></span> نبيتي
+              </button>
+              <button type="button" class="nr-hero-color-pill" data-index="2" data-color="rgb(173, 216, 230)">
+                <span class="nr-swatch-sq" style="background-color: rgb(173, 216, 230);"></span> بيبي بلو
+              </button>
+              <button type="button" class="nr-hero-color-pill" data-index="3" data-color="rgb(240, 107, 129)">
+                <span class="nr-swatch-sq" style="background-color: rgb(240, 107, 129);"></span> بينك
+              </button>
+              <button type="button" class="nr-hero-color-pill" data-index="4" data-color="rgb(242, 240, 239)">
+                <span class="nr-swatch-sq" style="background-color: rgb(242, 240, 239);"></span> اوف وايت
+              </button>
+              <button type="button" class="nr-hero-color-pill" data-index="5" data-color="rgb(223, 215, 206)">
+                <span class="nr-swatch-sq" style="background-color: rgb(223, 215, 206);"></span> بيج
+              </button>
+            </div>
+          </div>
+
+          <!-- خانة كتابة الاسم + زر الطلب -->
+          <div class="nr-hero-order-box">
+            <label for="nr-custom-name-input">✍️ باسم مين تحب نجهزلك البوكس؟</label>
+            <input
+              type="text"
+              id="nr-custom-name-input"
+              class="nr-name-input"
+              placeholder="اكتب الاسم المطلوب على البوكس (مثال: روان، مريم، أحمد...)"
+              maxlength="35"
+            />
+            <a
+              href="javascript:void(0)"
+              class="nr-cta-btn"
+              onclick="var c=document.querySelector('.product_form_checkout') || document.querySelector('form'); if(c){c.scrollIntoView({behavior:'smooth',block:'center'});}else{window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});}"
+            >
+              اطلب البوكس الآن بـ 688 ج — شحن مجاني 🌙
+            </a>
+          </div>
+
+          <div class="nr-hero-trust">
+            <span>🚚 شحن مجاني لكل مصر</span>
+            <span>✍️ حفر الاسم بالذهبي</span>
+            <span>🎁 تغليف جاهز للإهداء</span>
+            <span>📱 فودافون كاش وإنستا باي</span>
+          </div>
+        </div>
+
+        <!-- عمود الصورة الواحدة للبوكس مفتوح -->
+        <div class="nr-hero-media">
+          <div class="nr-hero-photo">
+            <img src="https://files.easy-orders.net/1796817241441616162.webp" alt="بوكس نور الإيمان الرمضاني مفتوح بمحتوياته" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. سيكشن المكونات (مباشرة بعد الهيرو) -->
+  <div class="nr-sec nr-sec-dark">
+    <div class="nr-inner">
+      <div class="nr-sec-head">
+        <span class="nr-sec-pill">باقة متكاملة من 6 قطع</span>
+        <h2>إيه اللي جوه بوكس نور الإيمان؟</h2>
+        <p>كل قطعة مختارة بعناية عشان تكمل أجواء رمضان والسكينة في بيتك</p>
+      </div>
+
+      <div class="nr-contents-layout">
+        <div class="nr-contents-photo">
+          <img src="https://files.easy-orders.net/1796817241454663126.webp" alt="تفاصيل محتويات بوكس نور الإيمان من الداخل" />
+        </div>
+
+        <div class="nr-contents-grid">
+          <div class="nr-content-card">
+            <span class="nr-tag">مقاس 25×31 سم</span>
+            <h3>📦 البوكس الخشبي الفاخر</h3>
+            <p>خشب MDF بزخارف إسلامية متداخلة (أسود وبني وذهبي مرايا) مع اسمك المخصص وعبارة "تهادوا تحابوا".</p>
+          </div>
+          <div class="nr-content-card">
+            <span class="nr-tag">مقاس 65×110 سم</span>
+            <h3>🕌 المصلية القطيفة</h3>
+            <p>خامة قطيفة ناعمة ومريحة جداً للسجود بشراشيب أنيقة تمنحك راحة وخشوعاً في كل صلاة.</p>
+          </div>
+          <div class="nr-content-card">
+            <span class="nr-tag">مقاس 15×20 سم</span>
+            <h3>📖 المصحف الشريف</h3>
+            <p>مصحف بتجليد قطيفة ناعم متطابق تماماً في التصميم واللون مع المصلية لمظهر راقٍ ومتكامل.</p>
+          </div>
+          <div class="nr-content-card">
+            <span class="nr-tag">خشب + طبق معدني</span>
+            <h3>💨 المبخرة + باكت بخور</h3>
+            <p>مبخرة خشبية بتصميم "رمضان كريم" مزودة بطبق معدني علوي آمن للبخور + باكت بخور لتعطير البيت.</p>
+          </div>
+          <div class="nr-content-card">
+            <span class="nr-tag">33 حبة</span>
+            <h3>📿 السبحة الكريستال</h3>
+            <p>سبحة أنيقة من الكريستال الأسود اللامع تضيف لمسة روحانية راقية للطقم.</p>
+          </div>
+          <div class="nr-content-card">
+            <span class="nr-tag">للاستخدام اليومي</span>
+            <h3>🤍 كارت أذكار الصباح والمساء</h3>
+            <p>كارت ملون وأنيق يضم أذكار الصباح والمساء وآية الكرسي والمعوذات لتعزيز الذكر يومياً.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. سيكشن ليه بوكس نور الإيمان؟ -->
+  <div class="nr-sec nr-sec-white">
+    <div class="nr-inner">
+      <div class="nr-sec-head">
+        <span class="nr-sec-pill">ليه بوكس نور الإيمان؟</span>
+        <h2>فخامة بتبان من أول نظرة.. لحد لحظة الفتح</h2>
+        <p>هدية رمضانية بتسيب أثر حلو في القلب وتفضل ذكرى لسنين</p>
+      </div>
+
+      <div class="nr-unbox-grid">
+        <div class="nr-unbox-imgs">
+          <img class="nr-span-2" src="https://files.easy-orders.net/1796817241273660681.webp" alt="بوكس نور الإيمان مقفول بالاسم المخصص" />
+          <img src="https://files.easy-orders.net/1796817237807633277.webp" alt="تفاصيل لوحة تهادوا تحابوا والزخارف الذهبية" />
+          <img src="https://files.easy-orders.net/1796817240106653800.webp" alt="عبارة مبارك عليكم الشهر داخل غطاء البوكس" />
+        </div>
+        <ul class="nr-feature-list">
+          <li>
+            <strong>✍️ الاسم المخصص بالذهبي المرايا</strong>
+            لوحة أكريليك ذهبي مرايا في منتصف الغطاء باسم الشخص اللي بتهاديه عشان تكون هدية معمولة مخصوص ليه.
+          </li>
+          <li>
+            <strong>✨ واجهة محفور عليها "تهادوا تحابوا"</strong>
+            زخارف إسلامية ثلاثية الأبعاد بالأسود والبني والذهبي تدي البوكس حضور وفخامة من أول لحظة.
+          </li>
+          <li>
+            <strong>🌙 مفاجأة "مبارك عليكم الشهر" عند الفتح</strong>
+            أول ما يفتح الغطاء بتستقبله عبارة "مبارك عليكم الشهر" بالخط العربي الذهبي وتحتها باقة الـ 6 قطع مرتبة بأناقة.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. سيكشن اختيار اللون (بعد ليه بوكس نور الإيمان؟ - الصور فقط تتغير تلقائياً كل ثانيتين) -->
+  <div class="nr-sec">
+    <div class="nr-inner">
+      <div class="nr-sec-head">
+        <span class="nr-sec-pill">تشكيلة ألوان وتصاميم رمضان</span>
+        <h2>اختار اللون اللي يناسب ذوقك</h2>
+        <p>6 ألوان وتصاميم مميزة.. كل طقم له رسمته الخاصة ولمسته الراقية</p>
+      </div>
+
+      <div class="nr-carousel-layout" id="nr-color-carousel">
+        <div class="nr-carousel-stage">
+          <button type="button" class="nr-carousel-arrow prev" id="nr-prev-color" aria-label="السابق">‹</button>
+          <button type="button" class="nr-carousel-arrow next" id="nr-next-color" aria-label="التالي">›</button>
+
+          <div class="nr-carousel-slide is-active" data-color="rgb(0, 0, 0)">
+            <img src="https://files.easy-orders.net/1796817838387996562.webp" alt="بوكس نور الإيمان اسود" />
+            <div class="nr-slide-caption">
+              <strong>اسود</strong>
+              <span>فخامة الأسود مع زخارف الفانوس والهلال الذهبي</span>
+            </div>
+          </div>
+
+          <div class="nr-carousel-slide" data-color="rgb(135, 27, 36)">
+            <img src="https://files.easy-orders.net/1796817838748491983.webp" alt="بوكس نور الإيمان نبيتي" />
+            <div class="nr-slide-caption">
+              <strong>نبيتي</strong>
+              <span>لون نبيتي غني بنقوش هندسية ولمسات ذهبية</span>
+            </div>
+          </div>
+
+          <div class="nr-carousel-slide" data-color="rgb(173, 216, 230)">
+            <img src="https://files.easy-orders.net/1796817838733489752.webp" alt="بوكس نور الإيمان بيبي بلو" />
+            <div class="nr-slide-caption">
+              <strong>بيبي بلو</strong>
+              <span>درجات سماوي هادية برسمة المسجد والفوانيس</span>
+            </div>
+          </div>
+
+          <div class="nr-carousel-slide" data-color="rgb(240, 107, 129)">
+            <img src="https://files.easy-orders.net/1796817836409398753.webp" alt="بوكس نور الإيمان بينك" />
+            <div class="nr-slide-caption">
+              <strong>بينك</strong>
+              <span>بينك وموف رقيق بأغصان الأزهار والمحراب</span>
+            </div>
+          </div>
+
+          <div class="nr-carousel-slide" data-color="rgb(242, 240, 239)">
+            <img src="https://files.easy-orders.net/1796817838391545054.webp" alt="بوكس نور الإيمان اوف وايت" />
+            <div class="nr-slide-caption">
+              <strong>اوف وايت</strong>
+              <span>تصميم رخامي أنيق برسمة الكعبة المشرفة</span>
+            </div>
+          </div>
+
+          <div class="nr-carousel-slide" data-color="rgb(223, 215, 206)">
+            <img src="https://files.easy-orders.net/1796820617415421104.webp" alt="بوكس نور الإيمان بيج" />
+            <div class="nr-slide-caption">
+              <strong>بيج</strong>
+              <span>بيج دافئ برسمة قبة الصخرة وإطارات الفسيفساء</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="nr-carousel-side">
+          <h3>كل لون حكاية وذوق مختلف</h3>
+          <p>المصحف والمصلية بيجوا طقم واحد متناسق تماماً في اللون والرسمة وخامة القطيفة الناعمة — اختار اللون المفضل ليك أو للي بتهاديه.</p>
+
+          <div class="nr-swatches-grid" id="nr-carousel-swatches">
+            <button type="button" class="nr-swatch-btn" data-index="0" data-color="rgb(0, 0, 0)">
+              <span class="nr-swatch-dot" style="background-color: rgb(0, 0, 0);"></span> اسود
+            </button>
+            <button type="button" class="nr-swatch-btn" data-index="1" data-color="rgb(135, 27, 36)">
+              <span class="nr-swatch-dot" style="background-color: rgb(135, 27, 36);"></span> نبيتي
+            </button>
+            <button type="button" class="nr-swatch-btn" data-index="2" data-color="rgb(173, 216, 230)">
+              <span class="nr-swatch-dot" style="background-color: rgb(173, 216, 230);"></span> بيبي بلو
+            </button>
+            <button type="button" class="nr-swatch-btn" data-index="3" data-color="rgb(240, 107, 129)">
+              <span class="nr-swatch-dot" style="background-color: rgb(240, 107, 129);"></span> بينك
+            </button>
+            <button type="button" class="nr-swatch-btn" data-index="4" data-color="rgb(242, 240, 239)">
+              <span class="nr-swatch-dot" style="background-color: rgb(242, 240, 239);"></span> اوف وايت
+            </button>
+            <button type="button" class="nr-swatch-btn" data-index="5" data-color="rgb(223, 215, 206)">
+              <span class="nr-swatch-dot" style="background-color: rgb(223, 215, 206);"></span> بيج
+            </button>
+          </div>
+
+          <a
+            href="javascript:void(0)"
+            class="nr-cta-btn"
+            onclick="var c=document.querySelector('.product_form_checkout') || document.querySelector('form'); if(c){c.scrollIntoView({behavior:'smooth',block:'center'});}else{window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});}"
+          >
+            اطلب اللون ده الآن 👇
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. شريط الـ 4 مزايا -->
+  <div class="nr-sec" style="padding-top: 8px;">
+    <div class="nr-inner">
+      <div class="nr-trust-grid">
+        <div class="nr-trust-card">
+          <span>🚚</span>
+          <h4>شحن مجاني لكل مصر</h4>
+          <p>توصيل سريع ومجاني لجميع المحافظات</p>
+        </div>
+        <div class="nr-trust-card">
+          <span>✍️</span>
+          <h4>تخصيص بالاسم</h4>
+          <p>بنحفر الاسم اللي تختاره على غطاء البوكس</p>
+        </div>
+        <div class="nr-trust-card">
+          <span>🎁</span>
+          <h4>تغليف فاخر وآمن</h4>
+          <p>بيوصل جاهز للإهداء بحالة مثالية</p>
+        </div>
+        <div class="nr-trust-card">
+          <span>📱</span>
+          <h4>دفع مريح وآمن</h4>
+          <p>متاح التحويل عبر فودافون كاش أو إنستا باي</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. الأسئلة الشائعة (كل سؤال يفتح ويقفل + كارت فودافون كاش وإنستا باي) -->
+  <div class="nr-sec nr-sec-white">
+    <div class="nr-inner">
+      <div class="nr-sec-head">
+        <span class="nr-sec-pill">كل اللي محتاج تعرفه</span>
+        <h2>أسئلة بتتسأل كتير</h2>
+      </div>
+
+      <div class="nr-faq-list">
+        <details>
+          <summary>إيه طرق الدفع المتاحة؟</summary>
+          <p>متاح الدفع بسهولة بالتحويل عبر فودافون كاش أو إنستا باي على الرقم التالي:</p>
+          <div class="nr-pay-box">
+            <div class="nr-pay-head">
+              <span class="nr-pay-tag">فودافون كاش</span>
+              <span class="nr-pay-sep">|</span>
+              <span class="nr-pay-tag">إنستا باي</span>
+            </div>
+            <div class="nr-pay-num" id="nr-pay-num">01024202273</div>
+            <button type="button" class="nr-copy-btn" id="nr-copy-btn" data-num="01024202273">نسخ رقم التحويل</button>
+            <div class="nr-pay-hint">بعد ما تحوّل، ابعت صورة إيصال التحويل على واتساب على نفس الرقم.</div>
+            <a
+              class="nr-wa-btn"
+              href="https://api.whatsapp.com/send/?phone=201024202273&text=%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A7%D8%B7%D9%84%D8%A8+%D8%A8%D9%88%D9%83%D8%B3+%D9%86%D9%88%D8%B1+%D8%A7%D9%84%D8%A7%D9%8A%D9%85%D8%A7%D9%86+%D9%88+%D8%AD%D9%88%D9%84%D8%AA+%D8%A7%D9%84%D9%81%D9%84%D9%88%D8%B3+%D9%88+%D8%AF%D8%A7+%D8%A7%D9%84%D8%A7%D9%8A%D8%B5%D8%A7%D9%84&type=phone_number&app_absent=0"
+              target="_blank"
+              rel="noopener"
+            >
+              💬 إرسال إيصال التحويل على واتساب
+            </a>
+          </div>
+        </details>
+
+        <details>
+          <summary>الاسم بيتكتب فين على البوكس؟</summary>
+          <p>الاسم اللي بتختاره بيتنفذ على لوحة أكريليك ذهبي مرايا في منتصف غطاء البوكس من فوق (عربي أو إنجليزي).</p>
+        </details>
+
+        <details>
+          <summary>هل المصلية والمصحف بيجوا بنفس الشكل واللون؟</summary>
+          <p>أيوة، المصحف والمصلية مصممين كطقم واحد متطابق تماماً في اللون والرسمة وخامة القطيفة الناعمة.</p>
+        </details>
+
+        <details>
+          <summary>الشحن بكام؟ وبتوصلوا لكل المحافظات؟</summary>
+          <p>بمناسبة شهر رمضان الشحن مجاني تماماً لجميع محافظات مصر مع تغليف آمن يحافظ على البوكس ومحتوياته.</p>
+        </details>
+
+        <details>
+          <summary>هل البوكس مناسب يتبعت كهدية مباشرة؟</summary>
+          <p>طبعاً، البوكس بيوصل متغلف بعناية وجاهز للتقديم مباشرة، وعليه عبارة "تهادوا تحابوا" من بره و"مبارك عليكم الشهر" من جوه.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. الخاتمة -->
+  <div class="nr-bottom-cta">
+    <div class="nr-inner">
+      <h2>🌙 خلي هديتك في رمضان السنة دي غير أي هدية</h2>
+      <p>اختار اللون واكتب الاسم المطلوب واستمتع بالشحن المجاني لباب البيت</p>
+      <div class="nr-final-price-card">
+        <div class="nr-fp-old">السعر الأصلي 855 جنيه</div>
+        <div class="nr-fp-new">688 جنيه</div>
+        <div class="nr-fp-save">وفّر 167 جنيه + شحن مجاني 🚚</div>
+      </div>
+      <a
+        href="javascript:void(0)"
+        class="nr-cta-btn"
+        onclick="var c=document.querySelector('.product_form_checkout') || document.querySelector('form'); if(c){c.scrollIntoView({behavior:'smooth',block:'center'});}else{window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});}"
+      >
+        اطلب بوكس نور الإيمان الآن 👇
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  // 1. تبديل الأسماء تلقائياً في الهيرو + ربط خانة الاسم مع فورم إيزي أوردرز
+  var nameEl = document.getElementById('nr-hero-name');
+  var customInput = document.getElementById('nr-custom-name-input');
+  var names = ['روان','مريم','أحمد','فاطمة','عمر','سلمى','يوسف','نور','كريم','ليلى','محمد','هنا','خالد','سارة','طارق','فرح','زياد','حبيبة','أمي','أبي'];
+  var ni = 0;
+  var locked = false;
+
+  if (nameEl) {
+    nameEl.textContent = names[0];
+    setInterval(function () {
+      if (!locked) {
+        ni = (ni + 1) % names.length;
+        nameEl.textContent = names[ni];
+      }
+    }, 600);
+  }
+
+  function syncNameToForm(val) {
+    var target = document.querySelector('input[placeholder*="الاسم المطلوب كتابته على البوكس"]');
+    if (!target) return;
+    var desc = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value');
+    if (desc && desc.set) {
+      desc.set.call(target, val);
+    } else {
+      target.value = val;
+    }
+    target.dispatchEvent(new Event('input', { bubbles: true }));
+    target.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  if (customInput) {
+    customInput.addEventListener('input', function () {
+      var v = customInput.value.trim();
+      if (v.length > 0) {
+        locked = true;
+        if (nameEl) nameEl.textContent = v;
+        syncNameToForm(customInput.value);
+      } else {
+        locked = false;
+        if (nameEl) nameEl.textContent = names[ni];
+        syncNameToForm('');
+      }
+    });
+    customInput.addEventListener('blur', function () {
+      if (customInput.value.trim().length > 0) {
+        syncNameToForm(customInput.value);
+      }
+    });
+  }
+
+  // 2. كاروسيل الصور فقط بيتحرك تلقائياً كل ثانيتين (أزرار الألوان ثابتة لا تتغير إلا عند اختيار العميل)
+  var carousel = document.getElementById('nr-color-carousel');
+  var heroColors = document.querySelectorAll('#nr-hero-colors .nr-hero-color-pill');
+  if (carousel) {
+    var slides = carousel.querySelectorAll('.nr-carousel-slide');
+    var swatches = carousel.querySelectorAll('#nr-carousel-swatches .nr-swatch-btn');
+    var prevBtn = document.getElementById('nr-prev-color');
+    var nextBtn = document.getElementById('nr-next-color');
+    var currentSlide = 0;
+    var paused = false;
+
+    function showPhotoOnly(idx) {
+      currentSlide = (idx + slides.length) % slides.length;
+      for (var i = 0; i < slides.length; i++) {
+        slides[i].classList.toggle('is-active', i === currentSlide);
+      }
+    }
+
+    function clickFormColor(rgb) {
+      var formRoot = document.querySelector('.product_form_checkout') || document.querySelector('form');
+      if (!formRoot || !rgb) return;
+      var match = formRoot.querySelector('[style*="' + rgb + '"]');
+      if (!match) {
+        var spans = formRoot.querySelectorAll('span[style*="background-color"]');
+        for (var k = 0; k < spans.length; k++) {
+          if (window.getComputedStyle(spans[k]).backgroundColor === rgb) {
+            match = spans[k];
+            break;
+          }
+        }
+      }
+      if (match) {
+        var clickable = match.closest('button, label, [role="button"]') || match;
+        clickable.click();
+      }
+    }
+
+    function selectCustomerColor(idx) {
+      paused = true;
+      showPhotoOnly(idx);
+      for (var i = 0; i < swatches.length; i++) {
+        swatches[i].classList.toggle('is-active', i === idx);
+      }
+      for (var m = 0; m < heroColors.length; m++) {
+        heroColors[m].classList.toggle('is-active', m === idx);
+      }
+      if (swatches[idx]) {
+        clickFormColor(swatches[idx].getAttribute('data-color'));
+      }
+    }
+
+    // تقليب الصور فقط كل ثانيتين بدون تغيير حالة أزرار الألوان
+    setInterval(function () {
+      if (!paused) showPhotoOnly(currentSlide + 1);
+    }, 2000);
+
+    carousel.addEventListener('mouseenter', function () { paused = true; });
+    carousel.addEventListener('mouseleave', function () { paused = false; });
+
+    if (prevBtn) prevBtn.addEventListener('click', function () { showPhotoOnly(currentSlide - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { showPhotoOnly(currentSlide + 1); });
+
+    for (var j = 0; j < swatches.length; j++) {
+      (function (index) {
+        swatches[index].addEventListener('click', function () {
+          selectCustomerColor(index);
+        });
+      })(j);
+    }
+
+    for (var h = 0; h < heroColors.length; h++) {
+      (function (index) {
+        heroColors[index].addEventListener('click', function () {
+          selectCustomerColor(index);
+        });
+      })(h);
+    }
+  }
+
+  // 3. نسخ رقم المحفظة
+  var copyBtn = document.getElementById('nr-copy-btn');
+  var numEl = document.getElementById('nr-pay-num');
+  if (copyBtn && numEl) {
+    var num = (copyBtn.getAttribute('data-num') || numEl.textContent || '').replace(/\s+/g, '');
+    var label = copyBtn.textContent;
+    var timer = null;
+
+    function flash(msg) {
+      copyBtn.textContent = msg;
+      copyBtn.classList.add('nr-copied');
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(function () {
+        copyBtn.textContent = label;
+        copyBtn.classList.remove('nr-copied');
+      }, 2400);
+    }
+
+    function selectNum() {
+      try {
+        var r = document.createRange();
+        r.selectNodeContents(numEl);
+        var s = window.getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function legacyCopy() {
+      var ta = document.createElement('textarea');
+      ta.value = num;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      var ok = false;
+      try {
+        ta.select();
+        ta.setSelectionRange(0, num.length);
+        ok = document.execCommand('copy');
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function fallback() {
+      if (legacyCopy()) { flash('تم النسخ ✓'); }
+      else if (selectNum()) { flash('الرقم محدد — اضغط نسخ'); }
+      else { flash('اضغط على الرقم وانسخه'); }
+    }
+
+    copyBtn.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(num).then(function () {
+          flash('تم النسخ ✓');
+        }, fallback);
+      } else {
+        fallback();
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>

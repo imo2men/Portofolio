@@ -303,25 +303,8 @@
 
         /* Dual-Row Infinite Horizontal Marquee (inspired by ahmedelbahr.com) */
         .marquee-section {
-            padding: 1.5rem 0 2.75rem;
+            padding: 1.25rem 0 2.75rem;
             position: relative;
-        }
-
-        .marquee-hint {
-            text-align: center;
-            font-size: 0.86rem;
-            font-weight: 700;
-            color: var(--text-secondary);
-            margin-bottom: 1.2rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.45rem;
-        }
-
-        .marquee-hint i {
-            color: var(--accent-hover);
-            font-size: 1.05rem;
         }
 
         .mq {
@@ -819,13 +802,6 @@
 
         <!-- Dual-Row Horizontal Scrolling Marquee -->
         <section class="marquee-section" aria-label="نماذج صفحات الهبوط">
-            <div class="container">
-                <div class="marquee-hint">
-                    <i class="bx bx-pointer"></i>
-                    اضغط على أي صفحة لمعاينتها لايف على الموبايل والكمبيوتر — الحركة تقف تلقائيًا عند الوقوف بالماوس
-                </div>
-            </div>
-
             <!-- Row 1 (Scrolls Left) -->
             <div class="mq" dir="ltr">
                 <div class="mq__track" id="marqueeRow1"></div>
@@ -942,7 +918,7 @@
                         '</div>' +
                         '<div class="mq__img-box">' +
                             '<img src="' + item.thumb + '" alt="' + item.title + '" loading="eager" decoding="async">' +
-                            '<div class="mq__hover-overlay"><span class="mq__preview-pill"><i class="bx bx-show"></i> معاينة لايف</span></div>' +
+                            '<div class="mq__hover-overlay"><span class="mq__preview-pill"><i class="bx bx-show"></i> معاينة</span></div>' +
                         '</div>' +
                     '</div>' +
                     '<div class="mq__body">' +

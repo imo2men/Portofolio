@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>معرض صفحات الهبوط | Mo'men Mohamed – EasyOrders Landing Pages</title>
-    <meta name="description" content="معرض أعمال مؤمن محمد – نماذج حقيقية لصفحات هبوط مخصصة وتفاعلية على EasyOrders.">
+    <title>تصميم وتركيب صفحات هبوط EasyOrders | Mo'men Mohamed</title>
+    <meta name="description" content="تصميم وتركيب صفحة هبوط مخصصة وتفاعلية لمتجرك على EasyOrders خلال 48 ساعة بـ 450 ج.م. — سريعة ومتجاوبة مع الموبايل والكمبيوتر 100% وبتفاعل مباشر مع فورم الشراء.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://unpkg.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 
@@ -25,9 +25,10 @@
     <style>
         :root {
             --bg-primary: #060D0A;
-            --bg-secondary: #0C1A13;
+            --bg-secondary: #0B1711;
             --surface: rgba(13, 26, 20, 0.90);
             --surface-solid: #0D1A14;
+            --surface-elevated: rgba(18, 36, 27, 0.95);
             --text-primary: #F6F8F7;
             --text-secondary: #A9BBB0;
             --accent: #22C55E;
@@ -35,17 +36,22 @@
             --accent-dark: #04210F;
             --accent-soft: rgba(34, 197, 94, 0.14);
             --gold: #FACC15;
+            --danger: #F87171;
+            --danger-soft: rgba(248, 113, 113, 0.12);
+            --danger-border: rgba(248, 113, 113, 0.28);
             --border: rgba(34, 197, 94, 0.16);
-            --border-strong: rgba(34, 197, 94, 0.50);
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-strong: rgba(34, 197, 94, 0.48);
             --glass-bg: rgba(255, 255, 255, 0.05);
-            --shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+            --shadow: 0 18px 48px rgba(0, 0, 0, 0.52);
         }
 
         :root[data-theme="light"] {
             --bg-primary: #FAF7F2;
-            --bg-secondary: #EFE8DC;
+            --bg-secondary: #F1EBE0;
             --surface: #FFFFFF;
             --surface-solid: #FFFFFF;
+            --surface-elevated: #FFFFFF;
             --text-primary: #121714;
             --text-secondary: #4A524D;
             --accent: #16A34A;
@@ -53,10 +59,14 @@
             --accent-dark: #FFFFFF;
             --accent-soft: rgba(22, 163, 74, 0.11);
             --gold: #CA8A04;
+            --danger: #DC2626;
+            --danger-soft: rgba(220, 38, 38, 0.09);
+            --danger-border: rgba(220, 38, 38, 0.24);
             --border: rgba(20, 25, 22, 0.10);
+            --border-subtle: rgba(20, 25, 22, 0.08);
             --border-strong: rgba(22, 163, 74, 0.48);
             --glass-bg: rgba(255, 255, 255, 0.92);
-            --shadow: 0 12px 34px rgba(18, 23, 20, 0.10);
+            --shadow: 0 12px 34px rgba(18, 23, 20, 0.09);
         }
 
         * {
@@ -67,19 +77,20 @@
 
         html {
             scroll-behavior: smooth;
+            scroll-padding-top: 84px;
         }
 
         body {
             font-family: 'Cairo', system-ui, -apple-system, sans-serif;
             background-color: var(--bg-primary);
             background-image:
-                radial-gradient(circle at 82% 10%, rgba(34, 197, 94, 0.20), transparent 36%),
-                radial-gradient(circle at 16% 24%, rgba(234, 179, 8, 0.11), transparent 34%),
+                radial-gradient(circle at 82% 8%, rgba(34, 197, 94, 0.20), transparent 34%),
+                radial-gradient(circle at 14% 22%, rgba(234, 179, 8, 0.10), transparent 32%),
                 radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
             background-size: 100% 100%, 100% 100%, 28px 28px;
             background-attachment: fixed;
             color: var(--text-primary);
-            line-height: 1.65;
+            line-height: 1.68;
             min-height: 100vh;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
@@ -87,8 +98,8 @@
 
         :root[data-theme="light"] body {
             background-image:
-                radial-gradient(circle at 84% 10%, rgba(22, 163, 74, 0.13), transparent 38%),
-                radial-gradient(circle at 14% 26%, rgba(234, 179, 8, 0.09), transparent 36%),
+                radial-gradient(circle at 84% 8%, rgba(22, 163, 74, 0.13), transparent 36%),
+                radial-gradient(circle at 14% 24%, rgba(234, 179, 8, 0.08), transparent 34%),
                 radial-gradient(rgba(20, 25, 22, 0.055) 1px, transparent 1px);
             background-size: 100% 100%, 100% 100%, 26px 26px;
         }
@@ -97,9 +108,65 @@
 
         .container {
             width: 100%;
-            max-width: 1260px;
+            max-width: 1220px;
             margin: 0 auto;
             padding: 0 1.25rem;
+        }
+
+        /* Section Helpers */
+        .section-block {
+            padding: 4rem 0;
+        }
+
+        .section-head {
+            text-align: center;
+            max-width: 740px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: var(--accent-soft);
+            color: var(--accent-hover);
+            border: 1px solid rgba(34, 197, 94, 0.34);
+            padding: 0.32rem 0.95rem;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            margin-bottom: 0.85rem;
+        }
+
+        .eyebrow.eyebrow-danger {
+            background: var(--danger-soft);
+            color: var(--danger);
+            border-color: var(--danger-border);
+        }
+
+        .section-title {
+            font-size: clamp(1.55rem, 3.2vw, 2.35rem);
+            font-weight: 900;
+            line-height: 1.28;
+            margin-bottom: 0.7rem;
+            letter-spacing: -0.01em;
+        }
+
+        .section-title span {
+            background: linear-gradient(90deg, #4ADE80 0%, #22C55E 55%, #FACC15 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        :root[data-theme="light"] .section-title span {
+            background: none;
+            -webkit-text-fill-color: #15803D;
+            color: #15803D;
+        }
+
+        .section-sub {
+            font-size: clamp(0.96rem, 1.45vw, 1.08rem);
+            color: var(--text-secondary);
         }
 
         /* Header */
@@ -107,14 +174,14 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(6, 13, 10, 0.84);
+            background: rgba(6, 13, 10, 0.86);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border);
         }
 
         :root[data-theme="light"] .topbar {
-            background: rgba(250, 247, 242, 0.88);
+            background: rgba(250, 247, 242, 0.90);
         }
 
         .topbar-inner {
@@ -131,8 +198,9 @@
             gap: 0.65rem;
             font-family: 'Inter', 'Cairo', sans-serif;
             font-weight: 700;
-            font-size: 1.08rem;
+            font-size: 1.05rem;
             direction: ltr;
+            flex-shrink: 0;
         }
 
         .brand-avatar {
@@ -145,17 +213,40 @@
 
         .brand-sub {
             font-family: 'Cairo', sans-serif;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 600;
             color: var(--text-secondary);
             display: block;
             line-height: 1.1;
         }
 
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            padding: 0.42rem 0.78rem;
+            border-radius: 9px;
+            transition: color 0.2s, background 0.2s;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+            background: var(--glass-bg);
+        }
+
         .topbar-actions {
             display: flex;
             align-items: center;
-            gap: 0.7rem;
+            gap: 0.6rem;
+            flex-shrink: 0;
         }
 
         .icon-btn {
@@ -178,30 +269,61 @@
             transform: translateY(-1px);
         }
 
-        .btn-wa {
+        .btn-primary {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 0.5rem;
             background: linear-gradient(135deg, #22C55E 0%, #16A34A 100%);
             color: #04210F;
             font-weight: 800;
-            font-size: 0.9rem;
-            padding: 0.58rem 1.15rem;
-            border-radius: 10px;
-            transition: transform 0.2s, filter 0.2s;
+            font-size: 0.94rem;
+            padding: 0.72rem 1.45rem;
+            border-radius: 12px;
+            transition: transform 0.2s, filter 0.2s, box-shadow 0.2s;
+            box-shadow: 0 10px 26px rgba(34, 197, 94, 0.24);
             white-space: nowrap;
         }
 
-        :root[data-theme="light"] .btn-wa { color: #FFFFFF; }
+        :root[data-theme="light"] .btn-primary { color: #FFFFFF; }
 
-        .btn-wa:hover {
-            transform: translateY(-1px);
-            filter: brightness(1.07);
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.06);
+            box-shadow: 0 14px 32px rgba(34, 197, 94, 0.34);
         }
 
-        /* Hero */
+        .btn-primary.btn-sm {
+            font-size: 0.88rem;
+            padding: 0.56rem 1.1rem;
+            border-radius: 10px;
+            box-shadow: none;
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: var(--glass-bg);
+            border: 1.5px solid var(--border-strong);
+            color: var(--text-primary);
+            font-weight: 800;
+            font-size: 0.94rem;
+            padding: 0.72rem 1.45rem;
+            border-radius: 12px;
+            transition: transform 0.2s, background 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            background: var(--accent-soft);
+        }
+
+        /* 1. Hero */
         .hero {
-            padding: 3.1rem 0 2rem;
+            padding: 3.6rem 0 2.8rem;
             text-align: center;
         }
 
@@ -216,7 +338,7 @@
             border-radius: 999px;
             font-size: 0.88rem;
             font-weight: 800;
-            margin-bottom: 1.15rem;
+            margin-bottom: 1.2rem;
         }
 
         .hero-badge-dot {
@@ -234,11 +356,11 @@
         }
 
         .hero h1 {
-            font-size: clamp(1.9rem, 4.1vw, 3.05rem);
+            font-size: clamp(2rem, 4.3vw, 3.2rem);
             font-weight: 900;
-            line-height: 1.24;
-            max-width: 820px;
-            margin: 0 auto 0.95rem;
+            line-height: 1.22;
+            max-width: 860px;
+            margin: 0 auto 1rem;
             letter-spacing: -0.01em;
         }
 
@@ -255,10 +377,10 @@
         }
 
         .hero p {
-            font-size: clamp(0.98rem, 1.55vw, 1.12rem);
+            font-size: clamp(1rem, 1.6vw, 1.16rem);
             color: var(--text-secondary);
             max-width: 680px;
-            margin: 0 auto 1.65rem;
+            margin: 0 auto 1.75rem;
         }
 
         .hero-stats {
@@ -266,6 +388,7 @@
             flex-wrap: wrap;
             justify-content: center;
             gap: 0.72rem;
+            margin-bottom: 2rem;
         }
 
         .stat-pill {
@@ -273,7 +396,7 @@
             align-items: center;
             gap: 0.55rem;
             background: rgba(255, 255, 255, 0.055);
-            border: 1px solid rgba(34, 197, 94, 0.22);
+            border: 1px solid rgba(34, 197, 94, 0.24);
             padding: 0.55rem 1.05rem;
             border-radius: 13px;
             font-size: 0.9rem;
@@ -301,9 +424,168 @@
             flex-shrink: 0;
         }
 
-        /* Dual-Row Infinite Horizontal Marquee (inspired by ahmedelbahr.com) */
+        .hero-ctas {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.85rem;
+        }
+
+        /* 2. Pain Points Grid */
+        .pain-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.15rem;
+        }
+
+        .pain-card {
+            background: var(--surface);
+            border: 1px solid var(--danger-border);
+            border-radius: 18px;
+            padding: 1.4rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            transition: transform 0.22s ease, border-color 0.22s ease;
+        }
+
+        .pain-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--danger);
+        }
+
+        .pain-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+            background: var(--danger-soft);
+            color: var(--danger);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+
+        .pain-card h3 {
+            font-size: 1.06rem;
+            font-weight: 800;
+            margin-bottom: 0.35rem;
+        }
+
+        .pain-card p {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+        }
+
+        /* 3. Comparison (Static/Template vs Custom Interactive) */
+        .compare-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.4rem;
+            align-items: stretch;
+        }
+
+        .compare-card {
+            border-radius: 20px;
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+
+        .compare-card.bad {
+            background: var(--surface);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .compare-card.good {
+            background:
+                radial-gradient(circle at 85% 15%, rgba(34, 197, 94, 0.16), transparent 55%),
+                var(--surface-elevated);
+            border: 1.5px solid var(--border-strong);
+            box-shadow: 0 20px 50px rgba(34, 197, 94, 0.10);
+        }
+
+        .compare-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding-bottom: 0.95rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .compare-head h3 {
+            font-size: 1.18rem;
+            font-weight: 900;
+        }
+
+        .compare-pill {
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 0.26rem 0.78rem;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .compare-pill.bad-pill {
+            background: var(--danger-soft);
+            color: var(--danger);
+        }
+
+        .compare-pill.good-pill {
+            background: linear-gradient(135deg, #22C55E 0%, #16A34A 100%);
+            color: #04210F;
+        }
+
+        :root[data-theme="light"] .compare-pill.good-pill { color: #FFFFFF; }
+
+        .compare-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .compare-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.7rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .compare-card.bad .compare-list li {
+            color: var(--text-secondary);
+        }
+
+        .cmp-mark {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 900;
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+
+        .cmp-mark.x {
+            background: var(--danger-soft);
+            color: var(--danger);
+        }
+
+        .cmp-mark.v {
+            background: var(--accent);
+            color: var(--accent-dark);
+        }
+
+        /* 4. Dual-Row Infinite Horizontal Marquee */
         .marquee-section {
-            padding: 1.25rem 0 2.75rem;
+            padding: 3.6rem 0;
             position: relative;
         }
 
@@ -349,15 +631,12 @@
                 -webkit-mask-image: none;
                 mask-image: none;
             }
-            .mq__track {
-                animation: none;
-            }
+            .mq__track { animation: none; }
         }
 
-        /* Landing Page Marquee Card */
         .mq__item {
-            width: 348px;
-            flex: 0 0 348px;
+            width: 344px;
+            flex: 0 0 344px;
             direction: rtl;
             background: var(--surface);
             border: 1px solid var(--border);
@@ -397,17 +676,8 @@
             direction: ltr;
         }
 
-        .mq__dots {
-            display: inline-flex;
-            gap: 4px;
-        }
-
-        .mq__dots span {
-            width: 6.5px;
-            height: 6.5px;
-            border-radius: 50%;
-        }
-
+        .mq__dots { display: inline-flex; gap: 4px; }
+        .mq__dots span { width: 6.5px; height: 6.5px; border-radius: 50%; }
         .mq__dots .r { background: #EF4444; }
         .mq__dots .y { background: #F59E0B; }
         .mq__dots .g { background: #22C55E; }
@@ -446,9 +716,7 @@
             transition: transform 0.35s ease;
         }
 
-        .mq__item:hover .mq__img-box img {
-            transform: scale(1.03);
-        }
+        .mq__item:hover .mq__img-box img { transform: scale(1.03); }
 
         .mq__hover-overlay {
             position: absolute;
@@ -462,9 +730,7 @@
             transition: opacity 0.25s ease;
         }
 
-        .mq__item:hover .mq__hover-overlay {
-            opacity: 1;
-        }
+        .mq__item:hover .mq__hover-overlay { opacity: 1; }
 
         .mq__preview-pill {
             display: inline-flex;
@@ -474,7 +740,7 @@
             color: #04210F;
             font-weight: 800;
             font-size: 0.82rem;
-            padding: 6px 14px;
+            padding: 6px 15px;
             border-radius: 999px;
             box-shadow: 0 8px 20px rgba(34, 197, 94, 0.35);
         }
@@ -486,13 +752,10 @@
             gap: 10px;
         }
 
-        .mq__meta {
-            min-width: 0;
-            flex: 1;
-        }
+        .mq__meta { min-width: 0; flex: 1; }
 
         .mq__title {
-            font-size: 1.02rem;
+            font-size: 1.01rem;
             font-weight: 800;
             color: var(--text-primary);
             line-height: 1.32;
@@ -506,7 +769,7 @@
             align-items: center;
             gap: 5px;
             margin-top: 5px;
-            font-size: 0.78rem;
+            font-size: 0.77rem;
             font-weight: 700;
             color: var(--accent-hover);
             background: var(--accent-soft);
@@ -538,30 +801,281 @@
 
         .marquee-footnote {
             text-align: center;
-            margin-top: 1.4rem;
+            margin-top: 1.35rem;
             font-size: 0.96rem;
             font-weight: 700;
             color: var(--text-secondary);
         }
 
-        .marquee-footnote span {
+        .marquee-footnote span { color: var(--accent-hover); }
+
+        /* 5. Deliverables Grid */
+        .deliv-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.15rem;
+        }
+
+        .deliv-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 1.45rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            transition: transform 0.22s ease, border-color 0.22s ease;
+        }
+
+        .deliv-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--border-strong);
+        }
+
+        .deliv-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+            background: var(--accent-soft);
+            color: var(--accent-hover);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+
+        .deliv-card h3 {
+            font-size: 1.05rem;
+            font-weight: 800;
+        }
+
+        .deliv-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* 6. 3-Step Process */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.25rem;
+        }
+
+        .step-card {
+            position: relative;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 1.6rem 1.45rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .step-num {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--accent-dark);
+            background: linear-gradient(135deg, #22C55E 0%, #16A34A 100%);
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.35rem;
+        }
+
+        .step-card h3 {
+            font-size: 1.08rem;
+            font-weight: 800;
+        }
+
+        .step-card p {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+        }
+
+        /* 7. Single Package Pricing */
+        .pricing-wrap {
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background:
+                radial-gradient(circle at 88% 12%, rgba(34, 197, 94, 0.20), transparent 48%),
+                radial-gradient(circle at 12% 90%, rgba(250, 204, 21, 0.10), transparent 45%),
+                var(--surface-elevated);
+            border: 2px solid var(--border-strong);
+            border-radius: 24px;
+            padding: 2.2rem 2rem;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+        }
+
+        :root[data-theme="light"] .pricing-card {
+            box-shadow: 0 18px 46px rgba(18, 23, 20, 0.12);
+        }
+
+        .pricing-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            padding-bottom: 1.4rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-name {
+            font-size: 1.35rem;
+            font-weight: 900;
+            margin-bottom: 0.2rem;
+        }
+
+        .pricing-turnaround {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.9rem;
+            font-weight: 700;
             color: var(--accent-hover);
         }
 
-        /* CTA Box */
+        .pricing-amount {
+            text-align: left;
+            direction: rtl;
+        }
+
+        .price-num {
+            font-size: 2.75rem;
+            font-weight: 900;
+            line-height: 1;
+            background: linear-gradient(90deg, #4ADE80 0%, #22C55E 60%, #FACC15 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        :root[data-theme="light"] .price-num {
+            background: none;
+            -webkit-text-fill-color: #15803D;
+            color: #15803D;
+        }
+
+        .price-currency {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--text-secondary);
+            margin-right: 4px;
+        }
+
+        .price-note {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        .pricing-features {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.85rem 1.25rem;
+            margin-bottom: 1.85rem;
+        }
+
+        .pricing-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            font-size: 0.94rem;
+            font-weight: 700;
+        }
+
+        .pricing-cta {
+            width: 100%;
+            font-size: 1.05rem;
+            padding: 0.95rem 1.5rem;
+        }
+
+        /* 8. FAQ Accordion */
+        .faq-list {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .faq-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: border-color 0.2s ease;
+        }
+
+        .faq-item.open {
+            border-color: var(--border-strong);
+        }
+
+        .faq-q {
+            width: 100%;
+            background: transparent;
+            border: 0;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 1.02rem;
+            font-weight: 800;
+            text-align: right;
+            padding: 1.15rem 1.35rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            cursor: pointer;
+        }
+
+        .faq-q i {
+            font-size: 1.35rem;
+            color: var(--accent-hover);
+            transition: transform 0.25s ease;
+            flex-shrink: 0;
+        }
+
+        .faq-item.open .faq-q i {
+            transform: rotate(180deg);
+        }
+
+        .faq-a {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.28s ease;
+        }
+
+        .faq-a-inner {
+            padding: 0 1.35rem 1.25rem;
+            font-size: 0.94rem;
+            color: var(--text-secondary);
+            line-height: 1.75;
+        }
+
+        /* Final CTA Box */
         .cta-box {
             background:
-                radial-gradient(circle at 80% 20%, rgba(34, 197, 94, 0.16), transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(34, 197, 94, 0.18), transparent 50%),
                 var(--surface);
             border: 1.5px solid var(--border-strong);
             border-radius: 22px;
-            padding: 2.35rem 1.5rem;
+            padding: 2.6rem 1.5rem;
             text-align: center;
-            margin: 0.5rem 0 3rem;
+            margin: 1rem 0 3.2rem;
         }
 
         .cta-box h2 {
-            font-size: clamp(1.38rem, 3vw, 1.95rem);
+            font-size: clamp(1.42rem, 3vw, 2rem);
             font-weight: 900;
             margin-bottom: 0.6rem;
         }
@@ -569,40 +1083,43 @@
         .cta-box p {
             color: var(--text-secondary);
             max-width: 580px;
-            margin: 0 auto 1.45rem;
+            margin: 0 auto 1.5rem;
             font-size: 0.98rem;
-        }
-
-        .btn-wa-lg {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.55rem;
-            background: linear-gradient(135deg, #22C55E 0%, #16A34A 100%);
-            color: #04210F;
-            font-weight: 800;
-            font-size: 1rem;
-            padding: 0.85rem 1.8rem;
-            border-radius: 12px;
-            transition: transform 0.2s, filter 0.2s;
-            box-shadow: 0 12px 28px rgba(34, 197, 94, 0.26);
-        }
-
-        :root[data-theme="light"] .btn-wa-lg { color: #FFFFFF; }
-
-        .btn-wa-lg:hover {
-            transform: translateY(-2px);
-            filter: brightness(1.06);
         }
 
         footer {
             border-top: 1px solid var(--border);
-            padding: 1.4rem 0;
+            padding: 1.45rem 0;
             text-align: center;
             color: var(--text-secondary);
             font-size: 0.86rem;
         }
 
-        /* Live Preview Modal (Desktop / Mobile Toggle) */
+        /* Persistent Floating WhatsApp Button */
+        .floating-wa {
+            position: fixed;
+            bottom: 22px;
+            left: 22px;
+            z-index: 90;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #25D366 0%, #16A34A 100%);
+            color: #FFFFFF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.9rem;
+            box-shadow: 0 12px 30px rgba(37, 211, 102, 0.42);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .floating-wa:hover {
+            transform: scale(1.08) translateY(-2px);
+            box-shadow: 0 16px 36px rgba(37, 211, 102, 0.55);
+        }
+
+        /* Live Preview Modal */
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -615,9 +1132,7 @@
             padding: 1rem;
         }
 
-        .modal-backdrop.open {
-            display: flex;
-        }
+        .modal-backdrop.open { display: flex; }
 
         .modal-shell {
             width: 100%;
@@ -650,10 +1165,7 @@
             flex-wrap: wrap;
         }
 
-        .modal-title {
-            font-size: 1.05rem;
-            font-weight: 800;
-        }
+        .modal-title { font-size: 1.04rem; font-weight: 800; }
 
         .modal-controls {
             display: flex;
@@ -725,14 +1237,11 @@
             align-items: center;
             justify-content: center;
             background: #09110D;
-            padding: 0;
             overflow: hidden;
             transition: padding 0.25s ease;
         }
 
-        .modal-body.mobile-mode {
-            padding: 1rem;
-        }
+        .modal-body.mobile-mode { padding: 1rem; }
 
         .modal-iframe {
             width: 100%;
@@ -751,57 +1260,184 @@
             box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
         }
 
-        @media (max-width: 640px) {
+        /* Responsive */
+        @media (max-width: 960px) {
+            .nav-links { display: none; }
+            .deliv-grid,
+            .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
+        @media (max-width: 720px) {
+            .section-block { padding: 3rem 0; }
+            .pain-grid,
+            .compare-grid,
+            .deliv-grid,
+            .steps-grid,
+            .pricing-features { grid-template-columns: 1fr; }
+            .pricing-card { padding: 1.65rem 1.35rem; }
+            .pricing-amount { text-align: right; }
+        }
+
+        @media (max-width: 600px) {
             .topbar-inner { height: 64px; }
-            .btn-wa span { display: none; }
-            .btn-wa { padding: 0.55rem 0.75rem; font-size: 1.15rem; }
+            .btn-primary.btn-sm span { display: none; }
+            .btn-primary.btn-sm { padding: 0.55rem 0.75rem; font-size: 1.15rem; }
             .mq__item { width: 286px; flex: 0 0 286px; }
             .device-switch { display: none; }
+            .floating-wa { width: 52px; height: 52px; font-size: 1.65rem; bottom: 16px; left: 16px; }
         }
     </style>
 </head>
 <body>
 
+    <!-- Top Sticky Bar -->
     <header class="topbar">
         <div class="container topbar-inner">
-            <div class="brand">
+            <a href="#top" class="brand">
                 <img src="images/profile.webp" alt="Mo'men Mohamed" class="brand-avatar">
                 <div>
                     Mo'men Mohamed
                     <span class="brand-sub">صفحات هبوط EasyOrders</span>
                 </div>
-            </div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#problem">المشكلة والحل</a></li>
+                <li><a href="#work">النماذج</a></li>
+                <li><a href="#deliverables">هتستلم إيه</a></li>
+                <li><a href="#process">خطوات الشغل</a></li>
+                <li><a href="#pricing">السعر</a></li>
+                <li><a href="#faq">أسئلة شائعة</a></li>
+            </ul>
 
             <div class="topbar-actions">
                 <button id="themeToggle" class="icon-btn" type="button" aria-label="تغيير المظهر">
                     <i class="bx bx-sun" id="themeIcon"></i>
                 </button>
-                <a href="https://wa.me/201032728496?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85%D8%A4%D9%85%D9%86%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%87%D8%A8%D9%88%D8%B7%20%D8%B9%D9%84%D9%89%20EasyOrders" target="_blank" rel="noopener noreferrer" class="btn-wa">
+                <a href="https://wa.me/201032728496?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85%D8%A4%D9%85%D9%86%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%87%D8%A8%D9%88%D8%B7%20%D9%85%D8%AE%D8%B5%D8%B5%D8%A9%20%D8%B9%D9%84%D9%89%20EasyOrders%20(450%20%D8%AC.%D9%85.)" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">
                     <i class="bx bxl-whatsapp"></i>
-                    <span>اطلب صفحة هبوط</span>
+                    <span>اطلب صفحتك</span>
                 </a>
             </div>
         </div>
     </header>
 
-    <main>
+    <main id="top">
+
+        <!-- 1. Hero Section -->
         <section class="hero container">
             <div class="hero-badge">
                 <span class="hero-badge-dot"></span>
                 مخصص لتجار EasyOrders
             </div>
-            <h1>تصميم وتركيب <span>صفحة هبوط مخصصة</span> لمتجرك على EasyOrders</h1>
-            <p>صفحة هبوط كاملة لمنتجك جاهزة للإعلانات — سريعة ومتجاوبة مع الكمبيوتر والموبايل 100%، بتفاعل مباشر مع فورم الشراء.</p>
+            <h1>تصميم وتركيب <span>صفحة هبوط مخصصة</span> تحوّل زيارات إعلاناتك لأوردرات</h1>
+            <p>صفحة هبوط كاملة لمنتجك جاهزة للإعلانات — سريعة ومتجاوبة مع الكمبيوتر والموبايل 100%، بتفاعل مباشر مع فورم الشراء على EasyOrders.</p>
 
             <div class="hero-stats">
                 <div class="stat-pill"><span class="stat-check">✓</span> تفاعل مباشر مع فورم الشراء</div>
                 <div class="stat-pill"><span class="stat-check">✓</span> تسليم خلال 48 ساعة</div>
                 <div class="stat-pill"><span class="stat-check">✓</span> تركيب مباشر على متجرك</div>
             </div>
+
+            <div class="hero-ctas">
+                <a href="https://wa.me/201032728496?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85%D8%A4%D9%85%D9%86%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%87%D8%A8%D9%88%D8%B7%20%D9%85%D8%AE%D8%B5%D8%B5%D8%A9%20%D8%B9%D9%84%D9%89%20EasyOrders%20(450%20%D8%AC.%D9%85.)" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                    <i class="bx bxl-whatsapp"></i> اطلب صفحة هبوط لمنتجك
+                </a>
+                <a href="#work" class="btn-secondary">
+                    <i class="bx bx-show"></i> شوف النماذج
+                </a>
+            </div>
         </section>
 
-        <!-- Dual-Row Horizontal Scrolling Marquee -->
-        <section class="marquee-section" aria-label="نماذج صفحات الهبوط">
+        <!-- 2. Real Merchant Pain Points -->
+        <section class="section-block container" id="problem">
+            <div class="section-head">
+                <div class="eyebrow eyebrow-danger"><i class="bx bx-error-circle"></i> المشكلة الحقيقية</div>
+                <h2 class="section-title">إعلاناتك بتجيب زيارات… بس الأوردرات مش على قد الصرف؟</h2>
+                <p class="section-sub">في أغلب الحملات، المشكلة مش في المنتج ولا في الإعلان — المشكلة إن العميل بيدخل على صفحة مش بتقنعه يكمّل خطوة الطلب.</p>
+            </div>
+
+            <div class="pain-grid">
+                <div class="pain-card">
+                    <div class="pain-icon"><i class="bx bx-timer"></i></div>
+                    <div>
+                        <h3>صفحة بطيئة أو شكلها تقليدي ومكرر</h3>
+                        <p>الزائر اللي جاي من إعلان فيسبوك أو تيك توك بيحكم على متجرك في أول 3 ثواني — لو الصفحة تقيلة أو شبه باقي الصفحات، بيقفل ويمشي.</p>
+                    </div>
+                </div>
+                <div class="pain-card">
+                    <div class="pain-icon"><i class="bx bx-image-alt"></i></div>
+                    <div>
+                        <h3>صور ثابتة طويلة من غير أي تفاعل</h3>
+                        <p>رصّ صور ثابتة فوق بعض من غير تفاعل مع العروض والكميات والألوان بيخلي العميل يملّ أو يتوه قبل ما يوصل لفورم الطلب.</p>
+                    </div>
+                </div>
+                <div class="pain-card">
+                    <div class="pain-icon"><i class="bx bx-message-alt-x"></i></div>
+                    <div>
+                        <h3>عرض المنتج من غير رد على تردد العميل</h3>
+                        <p>العميل قبل ما يطلب دفع عند الاستلام (COD) بيكون عنده أسئلة في دماغه — لو الصفحة مجاوبتش عليها بوضوح، بيتردد ويأجّل الشراء.</p>
+                    </div>
+                </div>
+                <div class="pain-card">
+                    <div class="pain-icon"><i class="bx bx-trending-down"></i></div>
+                    <div>
+                        <h3>فورم طلب مشتّت وفرصة ضايعة لرفع قيمة الأوردر</h3>
+                        <p>لما أزرار الشراء والباقات المتعددة مش واضحة ومربوطة بفورم الطلب مباشرة، بتخسر أوردرات جاهزة وبتضيع فرصة بيع قطعتين أو 3 بدل قطعة.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Solution Comparison -->
+        <section class="section-block container" id="compare">
+            <div class="section-head">
+                <div class="eyebrow"><i class="bx bx-git-compare"></i> الفرق الحقيقي</div>
+                <h2 class="section-title">ليه <span>صفحة هبوط مخصصة وتفاعلية</span> بتفرق في مبيعاتك؟</h2>
+                <p class="section-sub">مقارنة سريعة بين الصفحة التقليدية وبين الصفحة اللي بنبنيها ونركّبها على متجرك في EasyOrders.</p>
+            </div>
+
+            <div class="compare-grid">
+                <div class="compare-card bad">
+                    <div class="compare-head">
+                        <h3>صفحة تقليدية أو صور ثابتة</h3>
+                        <span class="compare-pill bad-pill">الشكل المعتاد</span>
+                    </div>
+                    <ul class="compare-list">
+                        <li><span class="cmp-mark x">✕</span> قالب مكرر شبه عشرات المنافسين في نفس السوق.</li>
+                        <li><span class="cmp-mark x">✕</span> صور طويلة تقيلة تبطّأ فتح الصفحة على باقات الموبايل.</li>
+                        <li><span class="cmp-mark x">✕</span> مفيش تفاعل حقيقي مع الباقات أو الكميات أو ألوان المنتج.</li>
+                        <li><span class="cmp-mark x">✕</span> ترتيب عشوائي مش بيجاوب على اعتراضات العميل قبل الشراء.</li>
+                        <li><span class="cmp-mark x">✕</span> العميل بيضطر ينزل لآخر الصفحة عشان يلاقي فورم الطلب.</li>
+                    </ul>
+                </div>
+
+                <div class="compare-card good">
+                    <div class="compare-head">
+                        <h3>صفحة هبوط مخصصة وتفاعلية</h3>
+                        <span class="compare-pill good-pill">شغلي على EasyOrders</span>
+                    </div>
+                    <ul class="compare-list">
+                        <li><span class="cmp-mark v">✓</span> تصميم مخصوص لمنتجك وألوان وهوية متجرك (مش قالب مكرر).</li>
+                        <li><span class="cmp-mark v">✓</span> تحميل سريع جدًا وتجاوب كامل 100% مع الموبايل والكمبيوتر.</li>
+                        <li><span class="cmp-mark v">✓</span> تفاعل مباشر مع فورم الشراء (اختيار باقات، كميات، وأزرار طلب واضحة).</li>
+                        <li><span class="cmp-mark v">✓</span> تقسيمة بيعية مجرّبة ترد على تردد العميل وترفع معدل التحويل.</li>
+                        <li><span class="cmp-mark v">✓</span> بركّبها بنفسي على متجرك في EasyOrders جاهزة للإعلانات فورًا.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Dual-Row Horizontal Scrolling Marquee -->
+        <section class="marquee-section" id="work" aria-label="نماذج صفحات الهبوط">
+            <div class="container">
+                <div class="section-head">
+                    <div class="eyebrow"><i class="bx bx-layout"></i> نماذج حقيقية على EasyOrders</div>
+                    <h2 class="section-title">شوف <span>نماذج الشغل</span> وجرّبها بنفسك</h2>
+                    <p class="section-sub">كل صفحة هنا حقيقية وتقدر تفتحها وتجرّبها على الموبايل والكمبيوتر.</p>
+                </div>
+            </div>
+
             <!-- Row 1 (Scrolls Left) -->
             <div class="mq" dir="ltr">
                 <div class="mq__track" id="marqueeRow1"></div>
@@ -819,15 +1455,184 @@
             </div>
         </section>
 
+        <!-- 5. Deliverables ("What You Get") -->
+        <section class="section-block container" id="deliverables">
+            <div class="section-head">
+                <div class="eyebrow"><i class="bx bx-package"></i> تفاصيل الخدمة</div>
+                <h2 class="section-title">هتستلم إيه بالظبط في <span>صفحة الهبوط</span>؟</h2>
+                <p class="section-sub">كل حاجة محتاجها عشان تطلق إعلانك وأنت مطمّن إن الصفحة هتساعدك تقفل أوردرات.</p>
+            </div>
+
+            <div class="deliv-grid">
+                <div class="deliv-card">
+                    <div class="deliv-icon"><i class="bx bx-palette"></i></div>
+                    <h3>تصميم مخصص لهوية منتجك</h3>
+                    <p>ألوان وخطوط وهيكلة معمولين مخصوص لمنتجك والجمهور اللي بتستهدفه، مش قالب جاهز بيتكرر.</p>
+                </div>
+                <div class="deliv-card">
+                    <div class="deliv-icon"><i class="bx bx-cart-alt"></i></div>
+                    <h3>تفاعل مباشر مع فورم الشراء</h3>
+                    <p>عروض الباقات (قطعة / قطعتين / 3 قطع)، اختيار الكميات، وأزرار الشراء مربوطين مباشرة بفورم الطلب على EasyOrders.</p>
+                </div>
+                <div class="deliv-card">
+                    <div class="deliv-icon"><i class="bx bx-devices"></i></div>
+                    <h3>سريعة ومتجاوبة 100%</h3>
+                    <p>مظبوطة على شاشات الموبايل والكمبيوتر بكود نضيف وخفيف يفتح بسرعة حتى على داتا الموبايل.</p>
+                </div>
+                <div class="deliv-card">
+                    <div class="deliv-icon"><i class="bx bx-layer"></i></div>
+                    <h3>ترتيب بيعي مقنع للأقسام</h3>
+                    <p>عرض واضح للمنتج، المشكلة والحل، المميزات، طريقة الاستخدام، العروض، الأسئلة الشائعة، وآراء العملاء (إن وُجدت).</p>
+                </div>
+                <div class="deliv-card">
+                    <div class="deliv-icon"><i class="bx bx-store"></i></div>
+                    <h3>تركيب مباشر على EasyOrders</h3>
+                    <p>مش بسلمك ملفات وتحتاس فيها — بركّب الصفحة بنفسي على متجرك وأتأكد إن كل حاجة شغالة تمام.</p>
+                </div>
+                <div class="deliv-card">
+                    <div class="deliv-icon"><i class="bx bx-revision"></i></div>
+                    <h3>تعديلين مجانيين بعد التسليم</h3>
+                    <p>بنراجع الصفحة سوا بعد التسليم ومعاك تعديلين مجانيين عشان تطلع بالظبط زي ما في دماغك.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. 3-Step Workflow -->
+        <section class="section-block container" id="process">
+            <div class="section-head">
+                <div class="eyebrow"><i class="bx bx-list-check"></i> خطوات بسيطة</div>
+                <h2 class="section-title">إزاي بنشتغل من أول رسالة لحد <span>التركيب</span>؟</h2>
+                <p class="section-sub">3 خطوات واضحة ومن غير أي تعقيد، وصفحتك تبقى جاهزة للإعلانات خلال 48 ساعة.</p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-num">01</div>
+                    <h3>تبعتلي تفاصيل وصور منتجك</h3>
+                    <p>بتبعتلي على واتساب صور المنتج، أهم مميزاته، السعر والعروض، واللوجو أو الألوان المفضلة لو متوفرة.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">02</div>
+                    <h3>التصميم والتنفيذ خلال 48 ساعة</h3>
+                    <p>بصمم وببني صفحة الهبوط المخصصة والتفاعلية لمنتجك، وببعتهالك تراجعها على الموبايل والكمبيوتر قبل التركيب.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">03</div>
+                    <h3>التركيب المباشر على متجرك</h3>
+                    <p>بركّبها مباشرة على حسابك في EasyOrders وأتأكد إن فورم الشراء والزراير شغالين تمام — جاهزة تطلق إعلانك فورًا.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Transparent Single Package Pricing -->
+        <section class="section-block container" id="pricing">
+            <div class="section-head">
+                <div class="eyebrow"><i class="bx bx-purchase-tag-alt"></i> باقة واضحة بسعر صريح</div>
+                <h2 class="section-title">سعر <span>إنشاء وتركيب</span> صفحة الهبوط</h2>
+                <p class="section-sub">باقة واحدة شاملة كل حاجة من التصميم لحد التركيب على متجرك — من غير أي تكاليف مخفية.</p>
+            </div>
+
+            <div class="pricing-wrap">
+                <div class="pricing-card">
+                    <div class="pricing-top">
+                        <div>
+                            <div class="pricing-name">صفحة هبوط مخصصة على EasyOrders</div>
+                            <div class="pricing-turnaround"><i class="bx bx-time-five"></i> مدة التسليم: خلال 48 ساعة</div>
+                        </div>
+                        <div class="pricing-amount">
+                            <span class="price-num">450</span><span class="price-currency">ج.م.</span>
+                            <span class="price-note">للمنتج الواحد — شاملة التركيب</span>
+                        </div>
+                    </div>
+
+                    <ul class="pricing-features">
+                        <li><span class="stat-check">✓</span> تصميم وتنفيذ صفحة هبوط مخصصة لمنتجك</li>
+                        <li><span class="stat-check">✓</span> تفاعل مباشر مع فورم الشراء على EasyOrders</li>
+                        <li><span class="stat-check">✓</span> سريعة ومتجاوبة مع الموبايل والكمبيوتر 100%</li>
+                        <li><span class="stat-check">✓</span> ترتيب بيعي متكامل + عروض وباقات واضحة</li>
+                        <li><span class="stat-check">✓</span> تركيب مباشر وجاهز للإعلانات على متجرك</li>
+                        <li><span class="stat-check">✓</span> تعديلين مجانيين بعد التسليم</li>
+                    </ul>
+
+                    <a href="https://wa.me/201032728496?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85%D8%A4%D9%85%D9%86%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D9%87%D8%A8%D9%88%D8%B7%20%D8%A7%D9%84%D9%85%D8%AE%D8%B5%D8%B5%D8%A9%20%D8%B9%D9%84%D9%89%20EasyOrders%20(450%20%D8%AC.%D9%85.%20%D8%AE%D9%84%D8%A7%D9%84%2048%20%D8%B3%D8%A7%D8%B9%D8%A9)" target="_blank" rel="noopener noreferrer" class="btn-primary pricing-cta">
+                        <i class="bx bxl-whatsapp"></i> اطلب صفحتك دلوقتي على واتساب
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. FAQ Accordion -->
+        <section class="section-block container" id="faq">
+            <div class="section-head">
+                <div class="eyebrow"><i class="bx bx-help-circle"></i> أسئلة شائعة</div>
+                <h2 class="section-title">إجابات سريعة على <span>أهم الأسئلة</span></h2>
+                <p class="section-sub">كل اللي ممكن ييجي في بالك قبل ما نبدأ شغل على صفحة منتجك.</p>
+            </div>
+
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button type="button" class="faq-q" aria-expanded="false">
+                        <span>هل الصفحة بتشتغل مباشرة مع فورم الطلب والبيكسل على EasyOrders؟</span>
+                        <i class="bx bx-chevron-down"></i>
+                    </button>
+                    <div class="faq-a">
+                        <div class="faq-a-inner">أيوه 100% — الصفحة بتتركّب مباشرة جوه متجرك على EasyOrders، وبتتفاعل بشكل مباشر مع فورم الشراء والباقات والكميات من غير ما تأثر على Meta Pixel أو TikTok Pixel أو إعدادات الشحن عندك.</div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-q" aria-expanded="false">
+                        <span>إيه اللي بتحتاجه مني عشان نبدأ؟</span>
+                        <i class="bx bx-chevron-down"></i>
+                    </button>
+                    <div class="faq-a">
+                        <div class="faq-a-inner">بس بتبعتلي صور المنتج، معلوماته وأهم مميزاته، السعر والعروض اللي شغال عليها، واللوجو أو الألوان المفضلة (ولو عندك آراء عملاء حقيقية حابب تضيفها).</div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-q" aria-expanded="false">
+                        <span>إزاي بيتم التركيب على متجري بشكل آمن؟</span>
+                        <i class="bx bx-chevron-down"></i>
+                    </button>
+                    <div class="faq-a">
+                        <div class="faq-a-inner">التركيب بيتم بكل أمان من خلال صلاحية محدودة مؤقتة على حسابك في EasyOrders (تقدر تلغيها فور انتهاء التركيب)، أو أبعتلك الصفحة جاهزة للتركيب لو تفضّل تركّبها بنفسك.</div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-q" aria-expanded="false">
+                        <span>لو منتجي مش من المجالات اللي في النماذج، بتشتغل فيه عادي؟</span>
+                        <i class="bx bx-chevron-down"></i>
+                    </button>
+                    <div class="faq-a">
+                        <div class="faq-a-inner">طبعًا — النماذج دي مجرد عينات من الشغل. كل صفحة هبوط بتتصمم من الصفر مخصوص لطبيعة منتجك وجمهورك مهما كان مجالك على EasyOrders.</div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-q" aria-expanded="false">
+                        <span>لو احتجت تعديلات بعد ما أستلم الصفحة؟</span>
+                        <i class="bx bx-chevron-down"></i>
+                    </button>
+                    <div class="faq-a">
+                        <div class="faq-a-inner">بتراجع الصفحة بالكامل قبل التركيب، ومعاك تعديلين مجانيين بعد التسليم عشان تطمّن إنها طالعة بالظبط بالشكل اللي يرضيك.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA Box -->
         <div class="container">
             <section class="cta-box">
-                <h2>عايز صفحة هبوط زي دول لمنتجك على EasyOrders؟</h2>
-                <p>ابعتلي تفاصيل وصور منتجك على واتساب، وهصمملك صفحة هبوط مخصصة وأركبها على متجرك جاهزة تبدأ عليها الإعلانات خلال 48 ساعة.</p>
-                <a href="https://wa.me/201032728496?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85%D8%A4%D9%85%D9%86%D8%8C%20%D8%B4%D9%88%D9%81%D8%AA%20%D9%85%D8%B9%D8%B1%D8%B6%20%D8%B5%D9%81%D8%AD%D8%A7%D8%AA%20%D8%A7%D9%84%D9%87%D8%A8%D9%88%D8%B7%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%84%D9%85%D9%86%D8%AA%D8%AC%D9%8A" target="_blank" rel="noopener noreferrer" class="btn-wa-lg">
+                <h2>جاهز تطلع بصفحة هبوط ترفع مبيعات منتجك؟</h2>
+                <p>ابعتلي تفاصيل وصور منتجك دلوقتي على واتساب، وهجهزلك صفحة هبوط مخصصة وأركبها على EasyOrders خلال 48 ساعة.</p>
+                <a href="https://wa.me/201032728496?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85%D8%A4%D9%85%D9%86%D8%8C%20%D8%B4%D9%88%D9%81%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%87%D8%A8%D9%88%D8%B7%20%D9%84%D9%85%D9%86%D8%AA%D8%AC%D9%8A%20%D8%B9%D9%84%D9%89%20EasyOrders" target="_blank" rel="noopener noreferrer" class="btn-primary">
                     <i class="bx bxl-whatsapp"></i> تواصل معايا على واتساب
                 </a>
             </section>
         </div>
+
     </main>
 
     <footer>
@@ -835,6 +1640,11 @@
             © 2026 Mo'men Mohamed — تصميم وتركيب صفحات هبوط EasyOrders
         </div>
     </footer>
+
+    <!-- Persistent Floating WhatsApp Button -->
+    <a href="https://wa.me/201032728496?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85%D8%A4%D9%85%D9%86%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%87%D8%A8%D9%88%D8%B7%20%D8%B9%D9%84%D9%89%20EasyOrders" target="_blank" rel="noopener noreferrer" class="floating-wa" aria-label="تواصل على واتساب" title="تواصل على واتساب">
+        <i class="bx bxl-whatsapp"></i>
+    </a>
 
     <!-- Live Interactive Preview Modal -->
     <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -883,7 +1693,7 @@
                 syncIcon();
             });
 
-            // Landing pages split into 2 balanced rows
+            // Dual-Row Horizontal Marquee Data
             const row1Items = [
                 { title: 'بوكس عثمان — المصحف المظلل', cat: 'هدايا إسلامية مخصصة', thumb: 'images/landing-previews/othman-box.jpg', url: 'landing-pages/Othman-Box.html' },
                 { title: 'Parishia Star Gel — جل سم النحل', cat: 'صحة وعناية بالمفاصل', thumb: 'images/landing-previews/parishia-star-gel.jpg', url: 'landing-pages/Parishia-Star-Gel.html' },
@@ -945,7 +1755,6 @@
             }
 
             function mountMarquee(trackEl, items) {
-                // Duplicate twice back-to-back for seamless -50% infinite loop
                 const frag = document.createDocumentFragment();
                 items.concat(items).forEach(function (item) {
                     frag.appendChild(buildCard(item));
@@ -955,6 +1764,27 @@
 
             mountMarquee(document.getElementById('marqueeRow1'), row1Items);
             mountMarquee(document.getElementById('marqueeRow2'), row2Items);
+
+            // FAQ Accordion
+            document.querySelectorAll('.faq-q').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const item = btn.parentElement;
+                    const panel = item.querySelector('.faq-a');
+                    const isOpen = item.classList.contains('open');
+
+                    document.querySelectorAll('.faq-item.open').forEach(function (other) {
+                        other.classList.remove('open');
+                        other.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+                        other.querySelector('.faq-a').style.maxHeight = null;
+                    });
+
+                    if (!isOpen) {
+                        item.classList.add('open');
+                        btn.setAttribute('aria-expanded', 'true');
+                        panel.style.maxHeight = panel.scrollHeight + 'px';
+                    }
+                });
+            });
 
             // Live Interactive Preview Modal
             const modal = document.getElementById('previewModal');

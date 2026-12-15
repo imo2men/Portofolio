@@ -60,17 +60,27 @@
 
     <!-- Custom CSS -->
 
-    <link rel="stylesheet" href="css/style.css?v=62">
+    <link rel="stylesheet" href="css/style.css?v=65">
 
     <link rel="stylesheet" href="css/rtl.css?v=2">
 
     <!-- Custom JS -->
 
-    <script src="js/script.js?v=59" defer></script>
+    <script src="js/script.js?v=62" defer></script>
 
 </head>
 
 <body>
+
+    <!-- Scroll-Linked Parallax Background Stage -->
+    <div class="scroll-bg-stage" aria-hidden="true">
+        <div class="parallax-orb orb-1" data-parallax="220"></div>
+        <div class="parallax-orb orb-2" data-parallax="-180"></div>
+        <div class="parallax-orb orb-3" data-parallax="160"></div>
+        <span class="parallax-glyph glyph-1" data-parallax="-240" data-rotate="26">&#8599;</span>
+        <span class="parallax-glyph glyph-2" data-parallax="200" data-rotate="-22">%</span>
+        <span class="parallax-glyph glyph-3" data-parallax="-190" data-rotate="24">&times;</span>
+    </div>
 
     <!-- Premium Preloader -->
 
@@ -145,6 +155,8 @@
             </div>
 
         </nav>
+
+        <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
     </header>
 

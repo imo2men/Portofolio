@@ -402,6 +402,9 @@ document.addEventListener('DOMContentLoaded', () => {
         // 3. Sticky Header & Active Link Highlighting (Optimized with cached positions & RAF)
         // ==========================================================================
         const header = document.querySelector('.header');
+        const scrollProgressBar = document.getElementById('scroll-progress');
+        const parallaxItems = Array.from(document.querySelectorAll('.scroll-bg-stage [data-parallax]'));
+        const reduceParallaxMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const sections = Array.from(document.querySelectorAll('section'));
         const floatingWhatsapp = document.getElementById('floating-whatsapp');
         const aboutSection = document.getElementById('about');
@@ -438,6 +441,30 @@ document.addEventListener('DOMContentLoaded', () => {
     
         function onScrollTick() {
             const scrollY = window.scrollY;
+
+            // Top Scroll Progress Bar & Parallax Background Stage
+            const docHeight = document.documentElement.scrollHeight - windowHeight;
+            const scrollRatio = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
+
+            if (scrollProgressBar) {
+                scrollProgressBar.style.width = (scrollRatio * 100).toFixed(2) + '%';
+            }
+
+            if (!reduceParallaxMotion && parallaxItems.length) {
+                const centered = scrollRatio - 0.5;
+                for (let i = 0; i < parallaxItems.length; i++) {
+                    const el = parallaxItems[i];
+                    const rangeY = parseFloat(el.dataset.parallax) || 0;
+                    const y = (centered * rangeY).toFixed(1);
+                    if (el.dataset.rotate) {
+                        const rangeRot = parseFloat(el.dataset.rotate) || 0;
+                        const deg = (centered * rangeRot).toFixed(2);
+                        el.style.transform = `translate3d(0px, ${y}px, 0px) rotate(${deg}deg)`;
+                    } else {
+                        el.style.transform = `translate3d(0px, ${y}px, 0px)`;
+                    }
+                }
+            }
     
             // Sticky Header
             const shouldScroll = scrollY > 50;
@@ -695,6 +722,185 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Campaign Accordion & Lightbox Functionality
     // ==========================================
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function formatZeroMetric(original) {
+        const match = original.match(/^([\d,]+(?:\.\d+)?)(.*)$/);
+        if (!match) return original;
+        const numStr = match[1];
+        const suffix = match[2] || '';
+        const decimalPart = numStr.includes('.') ? numStr.split('.')[1] : '';
+        const decimals = decimalPart.length;
+        return (decimals > 0 ? (0).toFixed(decimals) : '0') + suffix;
+    }
+
+    function runMetricsGridAnimation(grid) {
+        if (!grid || grid.dataset.metricsAnimated === 'true') return;
+        grid.dataset.metricsAnimated = 'true';
+        const boxes = grid.querySelectorAll('.metric-box');
+
+        boxes.forEach((box, idx) => {
+            const valEl = box.querySelector('.metric-value');
+            if (!valEl) return;
+
+            if (!valEl.dataset.originalValue) {
+                valEl.dataset.originalValue = valEl.textContent.trim();
+            }
+            const original = valEl.dataset.originalValue;
+
+            box.classList.remove('metric-pending', 'metric-shimmer');
+            box.style.animationDelay = (idx * 55) + 'ms';
+            void box.offsetWidth;
+            box.classList.add('metric-shimmer');
+
+            // Parse leading numeric portion (supports commas, 0-4 decimals, and any suffix)
+            const match = original.match(/^([\d,]+(?:\.\d+)?)(.*)$/);
+            if (!match) return;
+
+            const numStr = match[1];
+            const suffix = match[2] || '';
+            const hasCommas = numStr.includes(',');
+            const decimalPart = numStr.includes('.') ? numStr.split('.')[1] : '';
+            const decimals = decimalPart.length;
+            const target = parseFloat(numStr.replace(/,/g, ''));
+            if (!isFinite(target) || target === 0) {
+                valEl.textContent = original;
+                return;
+            }
+
+            if (valEl._countRaf) {
+                cancelAnimationFrame(valEl._countRaf);
+            }
+
+            const duration = 850;
+            const delay = idx * 55;
+            const startTime = performance.now() + delay;
+
+            function tick(now) {
+                if (now < startTime) {
+                    valEl._countRaf = requestAnimationFrame(tick);
+                    return;
+                }
+                const p = Math.min(1, (now - startTime) / duration);
+                const eased = 1 - Math.pow(1 - p, 3); // Cubic ease-out
+                if (p >= 1) {
+                    valEl.textContent = original;
+                    valEl._countRaf = null;
+                    return;
+                }
+                const currentVal = target * eased;
+                let formatted = decimals > 0
+                    ? currentVal.toFixed(decimals)
+                    : Math.round(currentVal).toString();
+                if (hasCommas) {
+                    const parts = formatted.split('.');
+                    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+                    formatted = parts.join('.');
+                }
+                valEl.textContent = formatted + suffix;
+                valEl._countRaf = requestAnimationFrame(tick);
+            }
+
+            valEl._countRaf = requestAnimationFrame(tick);
+        });
+    }
+
+    const metricsGridObserver = ('IntersectionObserver' in window && !prefersReducedMotion)
+        ? new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const grid = entry.target;
+                    const acc = grid.closest('.campaign-accordion-item');
+                    if (acc && acc.classList.contains('active')) {
+                        runMetricsGridAnimation(grid);
+                        observer.unobserve(grid);
+                    }
+                }
+            });
+        }, {
+            root: null,
+            rootMargin: '0px 0px -30px 0px',
+            threshold: 0.2
+        })
+        : null;
+
+    function resetCampaignMetrics(container) {
+        if (!container) return;
+        const grids = container.querySelectorAll('.metrics-grid');
+        grids.forEach(grid => {
+            if (metricsGridObserver) {
+                try { metricsGridObserver.unobserve(grid); } catch (e) {}
+            }
+            delete grid.dataset.metricsAnimated;
+            grid.querySelectorAll('.metric-box').forEach(box => {
+                box.classList.remove('metric-pending', 'metric-shimmer');
+                box.style.animationDelay = '';
+                const valEl = box.querySelector('.metric-value');
+                if (valEl) {
+                    if (valEl._countRaf) {
+                        cancelAnimationFrame(valEl._countRaf);
+                        valEl._countRaf = null;
+                    }
+                    if (valEl.dataset.originalValue) {
+                        valEl.textContent = valEl.dataset.originalValue;
+                    }
+                }
+            });
+        });
+    }
+
+    function observeCampaignMetrics(container) {
+        if (!container || prefersReducedMotion) return;
+        const grids = container.querySelectorAll('.metrics-grid');
+        if (!grids.length) return;
+
+        grids.forEach(grid => {
+            delete grid.dataset.metricsAnimated;
+            grid.querySelectorAll('.metric-box').forEach(box => {
+                const valEl = box.querySelector('.metric-value');
+                if (!valEl) return;
+                if (!valEl.dataset.originalValue) {
+                    valEl.dataset.originalValue = valEl.textContent.trim();
+                }
+                if (valEl._countRaf) {
+                    cancelAnimationFrame(valEl._countRaf);
+                    valEl._countRaf = null;
+                }
+                box.classList.remove('metric-shimmer');
+                box.classList.add('metric-pending');
+                valEl.textContent = formatZeroMetric(valEl.dataset.originalValue);
+            });
+
+            if (metricsGridObserver) {
+                metricsGridObserver.observe(grid);
+            } else {
+                runMetricsGridAnimation(grid);
+            }
+        });
+    }
+
+    // Safety scroll fallback: ensure any pending metrics grid that scrolled into or past view triggers cleanly
+    window.addEventListener('scroll', () => {
+        if (prefersReducedMotion) return;
+        const pendingGrids = document.querySelectorAll('.campaign-accordion-item.active .metrics-grid:not([data-metrics-animated="true"])');
+        if (!pendingGrids.length) return;
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        pendingGrids.forEach(grid => {
+            const rect = grid.getBoundingClientRect();
+            if (rect.height === 0) return;
+            if (rect.top <= vh - 30 && rect.bottom >= 0) {
+                runMetricsGridAnimation(grid);
+                if (metricsGridObserver) {
+                    try { metricsGridObserver.unobserve(grid); } catch (e) {}
+                }
+            } else if (rect.bottom < 0) {
+                // Already scrolled past above viewport: restore immediately so nothing stays hidden
+                resetCampaignMetrics(grid.parentElement);
+                grid.dataset.metricsAnimated = 'true';
+            }
+        });
+    }, { passive: true });
+
     const accordionHeaders = document.querySelectorAll('.campaign-accordion-header');
     accordionHeaders.forEach(header => {
         header.addEventListener('click', () => {
@@ -706,6 +912,9 @@ document.addEventListener('DOMContentLoaded', () => {
             header.setAttribute('aria-expanded', !isActive);
             if (!isActive) {
                 detectCampaignOrientations();
+                observeCampaignMetrics(item);
+            } else {
+                resetCampaignMetrics(item);
             }
         });
     });
@@ -1060,6 +1269,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (campHeader) campHeader.setAttribute('aria-expanded', 'true');
                 if (typeof detectCampaignOrientations === 'function') {
                     detectCampaignOrientations();
+                }
+                if (typeof observeCampaignMetrics === 'function') {
+                    observeCampaignMetrics(targetEl);
                 }
             }
 

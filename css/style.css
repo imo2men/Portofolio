@@ -199,7 +199,16 @@ img {
 }
 
 .bg-secondary {
-    background-color: var(--bg-secondary);
+    background-color: rgba(20, 22, 22, 0.84);
+}
+
+:root[data-theme="light"] .bg-secondary {
+    background-color: rgba(237, 234, 229, 0.82);
+}
+
+main {
+    position: relative;
+    z-index: 1;
 }
 
 .text-gradient {
@@ -318,25 +327,29 @@ img {
    ========================================================================== */
 .animate-on-scroll {
     opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    filter: blur(3px);
+    transform: translate3d(0, 28px, 0) scale(0.985);
+    transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 0.68s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .animate-on-scroll.is-visible {
     opacity: 1;
-    transform: translateY(0);
+    filter: blur(0);
+    transform: translate3d(0, 0, 0) scale(1);
 }
 
 .delay-1 {
-    transition-delay: 0.15s;
+    transition-delay: 0.09s;
 }
 
 .delay-2 {
-    transition-delay: 0.3s;
+    transition-delay: 0.18s;
 }
 
 .delay-3 {
-    transition-delay: 0.45s;
+    transition-delay: 0.27s;
 }
 
 /* ==========================================================================
@@ -2427,23 +2440,48 @@ html[dir="rtl"] #projects .section-header .section-title::after {
    ========================================================================== */
 .floating-whatsapp {
     position: fixed;
-    bottom: 2rem;
-    right: 2rem;
-    width: 52px;
-    height: 52px;
-    background-color: #25D366;
+    bottom: 22px;
+    right: 22px;
+    width: 58px;
+    height: 58px;
+    background: linear-gradient(135deg, #25D366 0%, #16A34A 100%);
     color: #ffffff;
     border-radius: 50%;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.85rem;
-    box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
+    font-size: 1.9rem;
+    box-shadow: 0 12px 30px rgba(37, 211, 102, 0.42);
     z-index: 999;
     opacity: 0;
     visibility: hidden;
     transform: translateY(20px) scale(0.9);
-    transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    transition: opacity 0.35s ease, visibility 0.35s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.floating-whatsapp::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid rgba(37, 211, 102, 0.55);
+    animation: waPulse 2.4s ease-out infinite;
+    pointer-events: none;
+}
+
+@keyframes waPulse {
+    0% {
+        transform: scale(0.95);
+        opacity: 0.75;
+    }
+    75% {
+        transform: scale(1.38);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1.38);
+        opacity: 0;
+    }
 }
 
 .floating-whatsapp.is-visible {
@@ -2453,19 +2491,18 @@ html[dir="rtl"] #projects .section-header .section-title::after {
 }
 
 .floating-whatsapp:hover {
-    background-color: #128C7E;
     color: #ffffff;
-    transform: translateY(-3px) scale(1.06);
-    box-shadow: 0 6px 22px rgba(37, 211, 102, 0.6);
+    transform: scale(1.08) translateY(-2px);
+    box-shadow: 0 16px 36px rgba(37, 211, 102, 0.55);
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 600px) {
     .floating-whatsapp {
-        bottom: 1.5rem;
-        right: 1.5rem;
-        width: 46px;
-        height: 46px;
-        font-size: 1.6rem;
+        bottom: 16px;
+        right: 16px;
+        width: 52px;
+        height: 52px;
+        font-size: 1.65rem;
     }
 }
 
@@ -5535,5 +5572,217 @@ video::backdrop {
 
     .clients-marquee .client-card.is-clone {
         display: none;
+    }
+}
+
+/* ==========================================================================
+   Scroll Progress Bar, Card Shimmer & Metric Count-Up Polish
+   ========================================================================== */
+.scroll-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 2.5px;
+    background: linear-gradient(90deg, #C13B2A 0%, #E05A47 65%, #F59E0B 100%);
+    box-shadow: 0 0 10px rgba(193, 59, 42, 0.55);
+    transition: width 0.08s linear;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.metric-box {
+    position: relative;
+    overflow: hidden;
+}
+
+.metric-value {
+    font-variant-numeric: tabular-nums;
+}
+
+.metric-box::after,
+.service-card::after {
+    content: "";
+    position: absolute;
+    top: -30%;
+    left: -140%;
+    width: 55%;
+    height: 160%;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.09) 50%,
+        transparent 100%
+    );
+    transform: skewX(-22deg);
+    pointer-events: none;
+    opacity: 0;
+}
+
+:root[data-theme="light"] .metric-box::after,
+:root[data-theme="light"] .service-card::after {
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(193, 59, 42, 0.08) 50%,
+        transparent 100%
+    );
+}
+
+.service-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.service-card.is-visible::after {
+    animation: cardShimmer 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards;
+}
+
+.metric-box.metric-pending {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.95);
+}
+
+.metric-box.metric-shimmer {
+    animation: metricZoomIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.metric-box.metric-shimmer::after {
+    animation: cardShimmer 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+}
+
+@keyframes cardShimmer {
+    0% {
+        left: -140%;
+        opacity: 0;
+    }
+    18% {
+        opacity: 1;
+    }
+    100% {
+        left: 165%;
+        opacity: 0;
+    }
+}
+
+@keyframes metricZoomIn {
+    0% {
+        opacity: 0;
+        filter: blur(2px);
+        transform: translate3d(0, 14px, 0) scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-on-scroll {
+        filter: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+        transition: none !important;
+    }
+
+    .floating-whatsapp::before,
+    .service-card.is-visible::after,
+    .metric-box.metric-shimmer,
+    .metric-box.metric-shimmer::after {
+        animation: none !important;
+    }
+
+    .scroll-bg-stage {
+        display: none !important;
+    }
+}
+
+/* ==========================================================================
+   Scroll-Linked Parallax Background Stage (Coral & Warm Amber Orbs + Glyphs)
+   ========================================================================== */
+.scroll-bg-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.parallax-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(75px);
+    opacity: 0.36;
+    will-change: transform;
+}
+
+.parallax-orb.orb-1 {
+    width: 440px;
+    height: 440px;
+    top: -60px;
+    right: -90px;
+    background: radial-gradient(circle, rgba(193, 59, 42, 0.48), transparent 70%);
+}
+
+.parallax-orb.orb-2 {
+    width: 380px;
+    height: 380px;
+    top: 42%;
+    left: -120px;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.24), transparent 70%);
+}
+
+.parallax-orb.orb-3 {
+    width: 460px;
+    height: 460px;
+    bottom: -120px;
+    right: 16%;
+    background: radial-gradient(circle, rgba(224, 90, 71, 0.30), transparent 70%);
+}
+
+:root[data-theme="light"] .parallax-orb {
+    opacity: 0.20;
+}
+
+.parallax-glyph {
+    position: absolute;
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    line-height: 1;
+    color: rgba(224, 90, 71, 0.08);
+    user-select: none;
+    will-change: transform;
+}
+
+:root[data-theme="light"] .parallax-glyph {
+    color: rgba(193, 59, 42, 0.075);
+}
+
+.parallax-glyph.glyph-1 {
+    top: 20%;
+    left: 6%;
+    font-size: 4.5rem;
+}
+
+.parallax-glyph.glyph-2 {
+    top: 52%;
+    right: 5%;
+    font-size: 3.7rem;
+}
+
+.parallax-glyph.glyph-3 {
+    top: 76%;
+    left: 9%;
+    font-size: 3.8rem;
+}
+
+@media screen and (max-width: 960px) {
+    .parallax-glyph {
+        display: none;
+    }
+
+    .parallax-orb {
+        opacity: 0.28;
     }
 }

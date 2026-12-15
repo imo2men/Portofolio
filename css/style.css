@@ -5415,3 +5415,125 @@ video::backdrop {
         white-space: nowrap;
     }
 }
+
+/* ==========================================================================
+   Clients Section — Dual Opposite-Direction Marquee Rows
+   ========================================================================== */
+#clients.clients.section {
+    overflow-x: hidden;
+}
+
+.clients-marquee-stack {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.clients-marquee {
+    width: 100%;
+    overflow: hidden;
+    padding-block: 10px;
+    position: relative;
+    direction: ltr;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+.clients-marquee-track {
+    display: flex;
+    align-items: stretch;
+    gap: 16px;
+    width: max-content;
+    padding-inline-end: 16px;
+    will-change: transform;
+    animation: clientsMarqueeScroll 46s linear infinite;
+}
+
+.clients-marquee--reverse .clients-marquee-track {
+    animation-direction: reverse;
+    animation-duration: 54s;
+}
+
+.clients-marquee:hover .clients-marquee-track,
+.clients-marquee:focus-within .clients-marquee-track {
+    animation-play-state: paused;
+}
+
+.clients-marquee .client-card {
+    flex: 0 0 210px;
+    width: 210px;
+    justify-content: flex-start;
+    box-sizing: border-box;
+}
+
+.clients-marquee .client-card:hover,
+.clients-marquee .client-card:focus-visible {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+    box-shadow: 0 14px 32px rgba(193, 59, 42, 0.16);
+}
+
+@keyframes clientsMarqueeScroll {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+    to {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .clients-marquee .client-card {
+        flex: 0 0 185px;
+        width: 185px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .clients-marquee-stack {
+        margin-top: 1.75rem;
+        gap: 8px;
+    }
+
+    .clients-marquee {
+        padding-block: 8px;
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+    }
+
+    .clients-marquee-track {
+        gap: 12px;
+        padding-inline-end: 12px;
+        animation-duration: 34s;
+    }
+
+    .clients-marquee--reverse .clients-marquee-track {
+        animation-duration: 40s;
+    }
+
+    .clients-marquee .client-card {
+        flex: 0 0 162px;
+        width: 162px;
+        padding: 0.9rem 0.65rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .clients-marquee {
+        overflow-x: auto;
+        -webkit-mask-image: none;
+        mask-image: none;
+        padding-inline: 1rem;
+    }
+
+    .clients-marquee-track {
+        animation: none !important;
+    }
+
+    .clients-marquee .client-card.is-clone {
+        display: none;
+    }
+}

@@ -4,13 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>معرض صفحات الهبوط | Mo'men Mohamed – EasyOrders Landing Pages</title>
-    <meta name="description" content="معرض أعمال مؤمن محمد – نماذج حقيقية لصفحات هبوط تفاعلية مصممة ومُركّبة لمتاجر EasyOrders.">
+    <meta name="description" content="معرض أعمال مؤمن محمد – نماذج حقيقية لصفحات هبوط مخصصة وتفاعلية على EasyOrders.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://unpkg.com" crossorigin>
-    <link rel="preconnect" href="https://files.easy-orders.net" crossorigin>
-    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
     <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
@@ -28,7 +26,8 @@
         :root {
             --bg-primary: #060D0A;
             --bg-secondary: #0C1A13;
-            --surface: rgba(13, 26, 20, 0.88);
+            --surface: rgba(13, 26, 20, 0.90);
+            --surface-solid: #0D1A14;
             --text-primary: #F6F8F7;
             --text-secondary: #A9BBB0;
             --accent: #22C55E;
@@ -36,10 +35,8 @@
             --accent-dark: #04210F;
             --accent-soft: rgba(34, 197, 94, 0.14);
             --gold: #FACC15;
-            --green: #22C55E;
-            --green-soft: rgba(34, 197, 94, 0.14);
             --border: rgba(34, 197, 94, 0.16);
-            --border-strong: rgba(34, 197, 94, 0.42);
+            --border-strong: rgba(34, 197, 94, 0.50);
             --glass-bg: rgba(255, 255, 255, 0.05);
             --shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
         }
@@ -48,6 +45,7 @@
             --bg-primary: #FAF7F2;
             --bg-secondary: #EFE8DC;
             --surface: #FFFFFF;
+            --surface-solid: #FFFFFF;
             --text-primary: #121714;
             --text-secondary: #4A524D;
             --accent: #16A34A;
@@ -55,12 +53,10 @@
             --accent-dark: #FFFFFF;
             --accent-soft: rgba(22, 163, 74, 0.11);
             --gold: #CA8A04;
-            --green: #16A34A;
-            --green-soft: rgba(22, 163, 74, 0.12);
             --border: rgba(20, 25, 22, 0.10);
-            --border-strong: rgba(22, 163, 74, 0.45);
-            --glass-bg: rgba(255, 255, 255, 0.9);
-            --shadow: 0 12px 32px rgba(18, 23, 20, 0.09);
+            --border-strong: rgba(22, 163, 74, 0.48);
+            --glass-bg: rgba(255, 255, 255, 0.92);
+            --shadow: 0 12px 34px rgba(18, 23, 20, 0.10);
         }
 
         * {
@@ -85,6 +81,7 @@
             color: var(--text-primary);
             line-height: 1.65;
             min-height: 100vh;
+            overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
         }
 
@@ -96,14 +93,11 @@
             background-size: 100% 100%, 100% 100%, 26px 26px;
         }
 
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
+        a { color: inherit; text-decoration: none; }
 
         .container {
             width: 100%;
-            max-width: 1240px;
+            max-width: 1260px;
             margin: 0 auto;
             padding: 0 1.25rem;
         }
@@ -137,7 +131,7 @@
             gap: 0.65rem;
             font-family: 'Inter', 'Cairo', sans-serif;
             font-weight: 700;
-            font-size: 1.1rem;
+            font-size: 1.08rem;
             direction: ltr;
         }
 
@@ -188,8 +182,8 @@
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            background: #22C55E;
-            color: #071A0E;
+            background: linear-gradient(135deg, #22C55E 0%, #16A34A 100%);
+            color: #04210F;
             font-weight: 800;
             font-size: 0.9rem;
             padding: 0.58rem 1.15rem;
@@ -198,16 +192,17 @@
             white-space: nowrap;
         }
 
+        :root[data-theme="light"] .btn-wa { color: #FFFFFF; }
+
         .btn-wa:hover {
             transform: translateY(-1px);
-            filter: brightness(1.06);
+            filter: brightness(1.07);
         }
 
         /* Hero */
         .hero {
-            padding: 3.5rem 0 2.5rem;
+            padding: 3.1rem 0 2rem;
             text-align: center;
-            position: relative;
         }
 
         .hero-badge {
@@ -217,11 +212,11 @@
             background: rgba(34, 197, 94, 0.14);
             color: #4ADE80;
             border: 1.5px solid rgba(34, 197, 94, 0.42);
-            padding: 0.42rem 1.15rem;
+            padding: 0.4rem 1.15rem;
             border-radius: 999px;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 800;
-            margin-bottom: 1.25rem;
+            margin-bottom: 1.15rem;
         }
 
         .hero-badge-dot {
@@ -239,11 +234,11 @@
         }
 
         .hero h1 {
-            font-size: clamp(1.95rem, 4.2vw, 3.15rem);
+            font-size: clamp(1.9rem, 4.1vw, 3.05rem);
             font-weight: 900;
-            line-height: 1.25;
-            max-width: 840px;
-            margin: 0 auto 1rem;
+            line-height: 1.24;
+            max-width: 820px;
+            margin: 0 auto 0.95rem;
             letter-spacing: -0.01em;
         }
 
@@ -260,18 +255,17 @@
         }
 
         .hero p {
-            font-size: clamp(1rem, 1.6vw, 1.15rem);
+            font-size: clamp(0.98rem, 1.55vw, 1.12rem);
             color: var(--text-secondary);
             max-width: 680px;
-            margin: 0 auto 2rem;
+            margin: 0 auto 1.65rem;
         }
 
         .hero-stats {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 0.75rem;
-            margin-bottom: 1rem;
+            gap: 0.72rem;
         }
 
         .stat-pill {
@@ -280,9 +274,9 @@
             gap: 0.55rem;
             background: rgba(255, 255, 255, 0.055);
             border: 1px solid rgba(34, 197, 94, 0.22);
-            padding: 0.58rem 1.05rem;
+            padding: 0.55rem 1.05rem;
             border-radius: 13px;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             font-weight: 800;
             backdrop-filter: blur(8px);
         }
@@ -307,377 +301,310 @@
             flex-shrink: 0;
         }
 
-        /* Filter Bar */
-        .filters-wrap {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 0.6rem;
-            margin: 1.5rem 0 2.25rem;
+        /* Dual-Row Infinite Horizontal Marquee (inspired by ahmedelbahr.com) */
+        .marquee-section {
+            padding: 1.5rem 0 2.75rem;
+            position: relative;
         }
 
-        .filter-btn {
-            font-family: inherit;
-            font-size: 0.92rem;
-            font-weight: 800;
-            padding: 0.55rem 1.25rem;
-            border-radius: 999px;
-            border: 1px solid var(--border);
-            background: var(--surface);
+        .marquee-hint {
+            text-align: center;
+            font-size: 0.86rem;
+            font-weight: 700;
             color: var(--text-secondary);
-            cursor: pointer;
-            display: inline-flex;
+            margin-bottom: 1.2rem;
+            display: flex;
             align-items: center;
+            justify-content: center;
             gap: 0.45rem;
-            transition: all 0.2s ease;
         }
 
-        .filter-btn:hover {
-            border-color: var(--border-strong);
-            color: var(--text-primary);
+        .marquee-hint i {
+            color: var(--accent-hover);
+            font-size: 1.05rem;
         }
 
-        .filter-btn.active {
-            background: linear-gradient(135deg, #22C55E 0%, #16A34A 100%);
-            border-color: #22C55E;
-            color: #04210F;
-            box-shadow: 0 8px 22px rgba(34, 197, 94, 0.28);
+        .mq {
+            overflow: hidden;
+            padding-block: 10px;
+            position: relative;
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
         }
 
-        :root[data-theme="light"] .filter-btn.active {
-            color: #FFFFFF;
+        .mq + .mq {
+            margin-top: 14px;
         }
 
-        .filter-count {
-            font-size: 0.78rem;
-            padding: 0.08rem 0.48rem;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.12);
+        .mq__track {
+            display: flex;
+            width: max-content;
+            gap: 18px;
+            padding-inline-end: 18px;
+            animation: mqx 46s linear infinite;
+            will-change: transform;
         }
 
-        :root[data-theme="light"] .filter-btn:not(.active) .filter-count {
-            background: rgba(0, 0, 0, 0.06);
+        .mq--rev .mq__track {
+            animation-direction: reverse;
+            animation-duration: 54s;
         }
 
-        /* Grid & Cards */
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 1.5rem;
-            padding-bottom: 4rem;
+        .mq:hover .mq__track,
+        .mq:focus-within .mq__track {
+            animation-play-state: paused;
         }
 
-        @media (max-width: 900px) {
-            .cards-grid {
-                grid-template-columns: 1fr;
+        @keyframes mqx {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .mq {
+                overflow-x: auto;
+                -webkit-mask-image: none;
+                mask-image: none;
+            }
+            .mq__track {
+                animation: none;
             }
         }
 
-        .lp-card {
+        /* Landing Page Marquee Card */
+        .mq__item {
+            width: 348px;
+            flex: 0 0 348px;
+            direction: rtl;
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 18px;
-            padding: 1.25rem;
+            padding: 14px;
             display: flex;
             flex-direction: column;
-            gap: 1rem;
+            gap: 12px;
+            cursor: pointer;
             transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            text-align: right;
         }
 
-        .lp-card:hover {
-            transform: translateY(-3px);
-            border-color: var(--border-strong);
-            box-shadow: var(--shadow);
+        .mq__item:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent);
+            box-shadow: 0 18px 42px rgba(34, 197, 94, 0.16);
         }
 
-        .lp-card.hidden {
-            display: none;
-        }
-
-        .card-header {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 0.85rem;
-        }
-
-        .card-title-wrap {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .card-icon {
-            width: 44px;
-            height: 44px;
+        .mq__thumb-wrap {
+            position: relative;
             border-radius: 12px;
-            background: var(--accent-soft);
-            color: var(--accent-hover);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.35rem;
-            flex-shrink: 0;
-        }
-
-        .card-title {
-            font-size: 1.12rem;
-            font-weight: 800;
-            line-height: 1.3;
-        }
-
-        .card-tag {
-            display: inline-block;
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: var(--text-secondary);
-            margin-top: 0.15rem;
-        }
-
-        .featured-pill {
-            font-size: 0.74rem;
-            font-weight: 800;
-            color: #FACC15;
-            background: rgba(250, 204, 21, 0.12);
-            border: 1px solid rgba(250, 204, 21, 0.28);
-            padding: 0.2rem 0.6rem;
-            border-radius: 999px;
-            white-space: nowrap;
-        }
-
-        :root[data-theme="light"] .featured-pill {
-            color: #A16207;
-            background: rgba(234, 179, 8, 0.14);
-        }
-
-        .card-desc {
-            font-size: 0.92rem;
-            color: var(--text-secondary);
-            line-height: 1.6;
-        }
-
-        /* Live Browser Preview */
-        .preview-frame {
-            border-radius: 14px;
             overflow: hidden;
             border: 1px solid var(--border);
-            background: #101112;
+            background: #0B1410;
+            aspect-ratio: 16 / 10;
         }
 
-        .preview-bar {
+        .mq__bar {
+            height: 20px;
+            background: #131F19;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0.5rem 0.8rem;
-            background: rgba(255, 255, 255, 0.04);
-            border-bottom: 1px solid var(--border);
+            padding: 0 9px;
             direction: ltr;
         }
 
-        .preview-dots {
+        .mq__dots {
             display: inline-flex;
-            gap: 5px;
+            gap: 4px;
         }
 
-        .dot {
-            width: 9px;
-            height: 9px;
+        .mq__dots span {
+            width: 6.5px;
+            height: 6.5px;
             border-radius: 50%;
         }
 
-        .dot.r { background: #EF4444; }
-        .dot.y { background: #F59E0B; }
-        .dot.g { background: #22C55E; }
+        .mq__dots .r { background: #EF4444; }
+        .mq__dots .y { background: #F59E0B; }
+        .mq__dots .g { background: #22C55E; }
 
-        .preview-live {
+        .mq__live {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: #4ADE80;
             display: inline-flex;
             align-items: center;
-            gap: 0.35rem;
-            font-size: 0.72rem;
-            font-weight: 700;
-            color: var(--green);
-            font-family: 'Inter', sans-serif;
+            gap: 4px;
         }
 
-        .live-dot {
-            width: 7px;
-            height: 7px;
+        .mq__live-dot {
+            width: 5.5px;
+            height: 5.5px;
             border-radius: 50%;
-            background: var(--green);
-            box-shadow: 0 0 8px var(--green);
+            background: #22C55E;
+            box-shadow: 0 0 6px #22C55E;
         }
 
-        .preview-viewport {
+        .mq__img-box {
             position: relative;
             width: 100%;
-            height: 360px;
+            height: calc(100% - 20px);
             overflow: hidden;
-            background: #16181A;
         }
 
-        .preview-viewport iframe {
-            width: 200%;
-            height: 200%;
-            border: 0;
-            transform: scale(0.5);
-            transform-origin: top left;
-            position: absolute;
-            top: 0;
-            left: 0;
-            background: #FFFFFF;
+        .mq__img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+            transition: transform 0.35s ease;
         }
 
-        .preview-loader {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            color: var(--text-secondary);
-            font-size: 0.85rem;
-            z-index: 2;
-            background: var(--bg-secondary);
-            transition: opacity 0.3s ease;
+        .mq__item:hover .mq__img-box img {
+            transform: scale(1.03);
         }
 
-        .preview-loader.loaded {
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        .preview-loader i {
-            font-size: 1.6rem;
-            color: var(--accent-hover);
-        }
-
-        .scroll-guard {
+        .mq__hover-overlay {
             position: absolute;
             inset: 0;
-            z-index: 3;
-            background: linear-gradient(to top, rgba(0, 0, 0, 0.42), transparent 35%);
+            background: linear-gradient(to top, rgba(6, 13, 10, 0.78), rgba(6, 13, 10, 0.12) 55%, transparent);
             display: flex;
             align-items: flex-end;
             justify-content: center;
-            padding-bottom: 0.9rem;
-            cursor: pointer;
-            transition: opacity 0.2s ease;
-        }
-
-        .scroll-guard.unlocked {
+            padding-bottom: 12px;
             opacity: 0;
-            pointer-events: none;
+            transition: opacity 0.25s ease;
         }
 
-        .guard-pill {
+        .mq__item:hover .mq__hover-overlay {
+            opacity: 1;
+        }
+
+        .mq__preview-pill {
             display: inline-flex;
             align-items: center;
-            gap: 0.4rem;
-            background: rgba(11, 12, 12, 0.85);
-            color: #FFFFFF;
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            padding: 0.38rem 0.9rem;
-            border-radius: 999px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            backdrop-filter: blur(8px);
-        }
-
-        .card-footer {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
-            margin-top: auto;
-            flex-wrap: wrap;
-        }
-
-        .meta-chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.45rem;
-        }
-
-        .chip {
-            font-size: 0.76rem;
-            font-weight: 700;
-            color: var(--text-secondary);
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            padding: 0.24rem 0.6rem;
-            border-radius: 8px;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.3rem;
-        }
-
-        .btn-open {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
+            gap: 6px;
             background: linear-gradient(135deg, #22C55E 0%, #16A34A 100%);
             color: #04210F;
             font-weight: 800;
-            font-size: 0.88rem;
-            padding: 0.55rem 1.1rem;
+            font-size: 0.82rem;
+            padding: 6px 14px;
+            border-radius: 999px;
+            box-shadow: 0 8px 20px rgba(34, 197, 94, 0.35);
+        }
+
+        .mq__body {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .mq__meta {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .mq__title {
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.32;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .mq__cat {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 5px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--accent-hover);
+            background: var(--accent-soft);
+            border: 1px solid rgba(34, 197, 94, 0.24);
+            padding: 2px 10px;
+            border-radius: 999px;
+        }
+
+        .mq__open-icon {
+            width: 36px;
+            height: 36px;
             border-radius: 10px;
-            transition: filter 0.2s, transform 0.2s;
+            border: 1px solid var(--border);
+            background: var(--glass-bg);
+            color: var(--text-primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            flex-shrink: 0;
+            transition: background 0.2s, color 0.2s, border-color 0.2s;
         }
 
-        :root[data-theme="light"] .btn-open {
-            color: #FFFFFF;
+        .mq__item:hover .mq__open-icon {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--accent-dark);
         }
 
-        .btn-open:hover {
-            filter: brightness(1.08);
-            transform: translateY(-1px);
+        .marquee-footnote {
+            text-align: center;
+            margin-top: 1.4rem;
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: var(--text-secondary);
         }
 
-        /* CTA Footer Box */
+        .marquee-footnote span {
+            color: var(--accent-hover);
+        }
+
+        /* CTA Box */
         .cta-box {
             background:
                 radial-gradient(circle at 80% 20%, rgba(34, 197, 94, 0.16), transparent 50%),
                 var(--surface);
             border: 1.5px solid var(--border-strong);
             border-radius: 22px;
-            padding: 2.5rem 1.5rem;
+            padding: 2.35rem 1.5rem;
             text-align: center;
-            margin-bottom: 3rem;
+            margin: 0.5rem 0 3rem;
         }
 
         .cta-box h2 {
-            font-size: clamp(1.4rem, 3vw, 2rem);
+            font-size: clamp(1.38rem, 3vw, 1.95rem);
             font-weight: 900;
             margin-bottom: 0.6rem;
         }
 
         .cta-box p {
             color: var(--text-secondary);
-            max-width: 560px;
-            margin: 0 auto 1.5rem;
-            font-size: 1rem;
-        }
-
-        .cta-actions {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 0.85rem;
+            max-width: 580px;
+            margin: 0 auto 1.45rem;
+            font-size: 0.98rem;
         }
 
         .btn-wa-lg {
             display: inline-flex;
             align-items: center;
             gap: 0.55rem;
-            background: #22C55E;
-            color: #071A0E;
+            background: linear-gradient(135deg, #22C55E 0%, #16A34A 100%);
+            color: #04210F;
             font-weight: 800;
             font-size: 1rem;
-            padding: 0.85rem 1.75rem;
+            padding: 0.85rem 1.8rem;
             border-radius: 12px;
             transition: transform 0.2s, filter 0.2s;
+            box-shadow: 0 12px 28px rgba(34, 197, 94, 0.26);
         }
+
+        :root[data-theme="light"] .btn-wa-lg { color: #FFFFFF; }
 
         .btn-wa-lg:hover {
             transform: translateY(-2px);
@@ -686,17 +613,167 @@
 
         footer {
             border-top: 1px solid var(--border);
-            padding: 1.5rem 0;
+            padding: 1.4rem 0;
             text-align: center;
             color: var(--text-secondary);
             font-size: 0.86rem;
         }
 
-        @media (max-width: 600px) {
+        /* Live Preview Modal (Desktop / Mobile Toggle) */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background: rgba(3, 8, 6, 0.86);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-shell {
+            width: 100%;
+            max-width: 1180px;
+            height: 90vh;
+            background: var(--surface-solid);
+            border: 1.5px solid var(--border-strong);
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+        }
+
+        .modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.8rem;
+            padding: 0.85rem 1.2rem;
+            border-bottom: 1px solid var(--border);
+            background: rgba(0, 0, 0, 0.22);
+            flex-wrap: wrap;
+        }
+
+        .modal-title-group {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+
+        .modal-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+        }
+
+        .modal-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .device-switch {
+            display: inline-flex;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 3px;
+            gap: 3px;
+        }
+
+        .dev-btn {
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 0.35rem 0.75rem;
+            border: 0;
+            border-radius: 7px;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.2s;
+        }
+
+        .dev-btn.active {
+            background: var(--accent);
+            color: var(--accent-dark);
+        }
+
+        .modal-ext-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            padding: 0.42rem 0.9rem;
+            border-radius: 9px;
+            background: var(--accent-soft);
+            color: var(--accent-hover);
+            border: 1px solid var(--border-strong);
+        }
+
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            background: var(--glass-bg);
+            color: var(--text-primary);
+            font-size: 1.35rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #09110D;
+            padding: 0;
+            overflow: hidden;
+            transition: padding 0.25s ease;
+        }
+
+        .modal-body.mobile-mode {
+            padding: 1rem;
+        }
+
+        .modal-iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            background: #FFFFFF;
+            transition: width 0.25s ease, border-radius 0.25s ease;
+        }
+
+        .modal-body.mobile-mode .modal-iframe {
+            width: 396px;
+            max-width: 100%;
+            height: 100%;
+            border-radius: 24px;
+            border: 6px solid #1C2621;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        @media (max-width: 640px) {
             .topbar-inner { height: 64px; }
             .btn-wa span { display: none; }
             .btn-wa { padding: 0.55rem 0.75rem; font-size: 1.15rem; }
-            .preview-viewport { height: 300px; }
+            .mq__item { width: 286px; flex: 0 0 286px; }
+            .device-switch { display: none; }
         }
     </style>
 </head>
@@ -724,14 +801,14 @@
         </div>
     </header>
 
-    <main class="container">
-        <section class="hero">
+    <main>
+        <section class="hero container">
             <div class="hero-badge">
                 <span class="hero-badge-dot"></span>
                 مخصص لتجار EasyOrders
             </div>
-            <h1>تصميم وتركيب <span>صفحات هبوط مخصصة</span> لمتاجر EasyOrders</h1>
-            <p>نماذج حقيقية لصفحات هبوط مخصصة لمنتجات متنوعة في السوق المصري — سريعة، متجاوبة مع الكمبيوتر والموبايل 100%، بتفاعل مباشر مع فورم الشراء وجاهزة للإعلانات خلال 48 ساعة.</p>
+            <h1>تصميم وتركيب <span>صفحة هبوط مخصصة</span> لمتجرك على EasyOrders</h1>
+            <p>صفحة هبوط كاملة لمنتجك جاهزة للإعلانات — سريعة ومتجاوبة مع الكمبيوتر والموبايل 100%، بتفاعل مباشر مع فورم الشراء.</p>
 
             <div class="hero-stats">
                 <div class="stat-pill"><span class="stat-check">✓</span> تفاعل مباشر مع فورم الشراء</div>
@@ -740,507 +817,41 @@
             </div>
         </section>
 
-        <div class="filters-wrap" role="tablist" aria-label="تصنيفات صفحات الهبوط">
-            <button type="button" class="filter-btn active" data-filter="all">الكل</button>
-            <button type="button" class="filter-btn" data-filter="gifts">هدايا مخصصة</button>
-            <button type="button" class="filter-btn" data-filter="health">صحة وعناية</button>
-            <button type="button" class="filter-btn" data-filter="home">ديكور ومنزل</button>
-            <button type="button" class="filter-btn" data-filter="kids-fashion">أحذية وألعاب</button>
-        </div>
+        <!-- Dual-Row Horizontal Scrolling Marquee -->
+        <section class="marquee-section" aria-label="نماذج صفحات الهبوط">
+            <div class="container">
+                <div class="marquee-hint">
+                    <i class="bx bx-pointer"></i>
+                    اضغط على أي صفحة لمعاينتها لايف على الموبايل والكمبيوتر — الحركة تقف تلقائيًا عند الوقوف بالماوس
+                </div>
+            </div>
 
-        <section class="cards-grid" id="cardsGrid">
+            <!-- Row 1 (Scrolls Left) -->
+            <div class="mq" dir="ltr">
+                <div class="mq__track" id="marqueeRow1"></div>
+            </div>
 
-            <!-- 1. Othman Box -->
-            <article class="lp-card" data-cat="gifts">
-                <div class="card-header">
-                    <div class="card-title-wrap">
-                        <div class="card-icon"><i class="bx bx-book"></i></div>
-                        <div>
-                            <h2 class="card-title">بوكس عثمان — المصحف المظلل بالاسم</h2>
-                            <span class="card-tag">هدايا إسلامية مخصصة</span>
-                        </div>
-                    </div>
-                    <span class="featured-pill">الأبرز</span>
-                </div>
-                <p class="card-desc">صفحة هبوط لمنتج بوكس 6 قطع بحفر الاسم، تشمل شريط عروض، جاليري صور تفاعلي، كروت باقات (1 / 2 / 3 قطع مع شحن مجاني)، شرح طريقة الحفظ في 3 خطوات، وضمان 14 يوم.</p>
-                <div class="preview-frame">
-                    <div class="preview-bar">
-                        <div class="preview-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
-                        <span class="preview-live"><span class="live-dot"></span> Live Preview</span>
-                    </div>
-                    <div class="preview-viewport">
-                        <div class="preview-loader"><i class="bx bx-loader-alt bx-spin"></i><span>جاري تحميل المعاينة...</span></div>
-                        <div class="scroll-guard"><span class="guard-pill"><i class="bx bx-pointer"></i> اضغط للتصفح داخل الصفحة</span></div>
-                        <iframe data-src="landing-pages/Othman-Box.html" title="بوكس عثمان" loading="lazy" sandbox="allow-same-origin allow-scripts allow-forms"></iframe>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <div class="meta-chips">
-                        <span class="chip"><i class="bx bx-mobile-alt"></i> Mobile-First</span>
-                        <span class="chip"><i class="bx bx-store"></i> EasyOrders</span>
-                    </div>
-                    <a href="landing-pages/Othman-Box.html" target="_blank" rel="noopener noreferrer" class="btn-open">
-                        فتح الصفحة كاملة <i class="bx bx-link-external"></i>
-                    </a>
-                </div>
-            </article>
+            <!-- Row 2 (Scrolls Right - Reverse) -->
+            <div class="mq mq--rev" dir="ltr">
+                <div class="mq__track" id="marqueeRow2"></div>
+            </div>
 
-            <!-- 2. Parishia Star Gel -->
-            <article class="lp-card" data-cat="health">
-                <div class="card-header">
-                    <div class="card-title-wrap">
-                        <div class="card-icon"><i class="bx bx-plus-medical"></i></div>
-                        <div>
-                            <h2 class="card-title">Parishia Star Gel — جل سم النحل</h2>
-                            <span class="card-tag">صحة وعناية بالمفاصل</span>
-                        </div>
-                    </div>
-                    <span class="featured-pill">مميز</span>
-                </div>
-                <p class="card-desc">صفحة هبوط لجل مساج طبيعي بسم النحل بستايل داكن فخم، تشمل شرح المكونات الفعالة، مناطق الاستخدام، عروض العبوات المتعددة، والتوصيل والدفع عند الاستلام.</p>
-                <div class="preview-frame">
-                    <div class="preview-bar">
-                        <div class="preview-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
-                        <span class="preview-live"><span class="live-dot"></span> Live Preview</span>
-                    </div>
-                    <div class="preview-viewport">
-                        <div class="preview-loader"><i class="bx bx-loader-alt bx-spin"></i><span>جاري تحميل المعاينة...</span></div>
-                        <div class="scroll-guard"><span class="guard-pill"><i class="bx bx-pointer"></i> اضغط للتصفح داخل الصفحة</span></div>
-                        <iframe data-src="landing-pages/Parishia-Star-Gel.html" title="Parishia Star Gel" loading="lazy" sandbox="allow-same-origin allow-scripts allow-forms"></iframe>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <div class="meta-chips">
-                        <span class="chip"><i class="bx bx-mobile-alt"></i> Mobile-First</span>
-                        <span class="chip"><i class="bx bx-store"></i> EasyOrders</span>
-                    </div>
-                    <a href="landing-pages/Parishia-Star-Gel.html" target="_blank" rel="noopener noreferrer" class="btn-open">
-                        فتح الصفحة كاملة <i class="bx bx-link-external"></i>
-                    </a>
-                </div>
-            </article>
-
-            <!-- 3. Golden Mihrab -->
-            <article class="lp-card" data-cat="home">
-                <div class="card-header">
-                    <div class="card-title-wrap">
-                        <div class="card-icon"><i class="bx bx-moon"></i></div>
-                        <div>
-                            <h2 class="card-title">محراب الصلاة الذهبي</h2>
-                            <span class="card-tag">ديكور منزلي إسلامي</span>
-                        </div>
-                    </div>
-                    <span class="featured-pill">مميز</span>
-                </div>
-                <p class="card-desc">صفحة هبوط لمنتج محراب أكريليك مرايا ذهبي بهوية بصرية هادئة وفخمة، تشمل عداد تنازلي للعرض، المقاسات والتفاصيل الهندسية، وسهولة التركيب بدون تخريم.</p>
-                <div class="preview-frame">
-                    <div class="preview-bar">
-                        <div class="preview-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
-                        <span class="preview-live"><span class="live-dot"></span> Live Preview</span>
-                    </div>
-                    <div class="preview-viewport">
-                        <div class="preview-loader"><i class="bx bx-loader-alt bx-spin"></i><span>جاري تحميل المعاينة...</span></div>
-                        <div class="scroll-guard"><span class="guard-pill"><i class="bx bx-pointer"></i> اضغط للتصفح داخل الصفحة</span></div>
-                        <iframe data-src="landing-pages/Golden-Mihrab.html" title="محراب الصلاة الذهبي" loading="lazy" sandbox="allow-same-origin allow-scripts allow-forms"></iframe>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <div class="meta-chips">
-                        <span class="chip"><i class="bx bx-mobile-alt"></i> Mobile-First</span>
-                        <span class="chip"><i class="bx bx-store"></i> EasyOrders</span>
-                    </div>
-                    <a href="landing-pages/Golden-Mihrab.html" target="_blank" rel="noopener noreferrer" class="btn-open">
-                        فتح الصفحة كاملة <i class="bx bx-link-external"></i>
-                    </a>
-                </div>
-            </article>
-
-            <!-- 4. Konouz Kids Box -->
-            <article class="lp-card" data-cat="gifts">
-                <div class="card-header">
-                    <div class="card-title-wrap">
-                        <div class="card-icon"><i class="bx bx-book-open"></i></div>
-                        <div>
-                            <h2 class="card-title">بوكس كنوز رمضان للأطفال (10 في 1)</h2>
-                            <span class="card-tag">هدايا تعليمية للأطفال</span>
-                        </div>
-                    </div>
-                    <span class="featured-pill">تفاعلي</span>
-                </div>
-                <p class="card-desc">صفحة هبوط تفاعلية لبوكس تعليمي ترفيهي من 10 منتجات مع ميزة تبديل الثيم والصور لايف بين نسخة البنات (البينك) ونسخة الأولاد (الأزرق) وعرض كامل للمحتويات.</p>
-                <div class="preview-frame">
-                    <div class="preview-bar">
-                        <div class="preview-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
-                        <span class="preview-live"><span class="live-dot"></span> Live Preview</span>
-                    </div>
-                    <div class="preview-viewport">
-                        <div class="preview-loader"><i class="bx bx-loader-alt bx-spin"></i><span>جاري تحميل المعاينة...</span></div>
-                        <div class="scroll-guard"><span class="guard-pill"><i class="bx bx-pointer"></i> اضغط للتصفح داخل الصفحة</span></div>
-                        <iframe data-src="landing-pages/Konouz-Kids-Box.html" title="بوكس كنوز رمضان" loading="lazy" sandbox="allow-same-origin allow-scripts allow-forms"></iframe>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <div class="meta-chips">
-                        <span class="chip"><i class="bx bx-palette"></i> تغيير ثيم لايف</span>
-                        <span class="chip"><i class="bx bx-store"></i> EasyOrders</span>
-                    </div>
-                    <a href="landing-pages/Konouz-Kids-Box.html" target="_blank" rel="noopener noreferrer" class="btn-open">
-                        فتح الصفحة كاملة <i class="bx bx-link-external"></i>
-                    </a>
-                </div>
-            </article>
-
-            <!-- 5. Mama Noel Doll -->
-            <article class="lp-card" data-cat="gifts">
-                <div class="card-header">
-                    <div class="card-title-wrap">
-                        <div class="card-icon"><i class="bx bx-music"></i></div>
-                        <div>
-                            <h2 class="card-title">عروسة ماما نويل — هدية بالاسم</h2>
-                            <span class="card-tag">هدايا مخصصة وتفاعلية</span>
-                        </div>
-                    </div>
-                </div>
-                <p class="card-desc">صفحة هبوط تفاعلية لهدية مخصصة مع معاينة الاسم لايف داخل العنوان، جاليري صور تفاعلي، وشارات الثقة والدفع عند الاستلام والمعاينة المجانية.</p>
-                <div class="preview-frame">
-                    <div class="preview-bar">
-                        <div class="preview-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
-                        <span class="preview-live"><span class="live-dot"></span> Live Preview</span>
-                    </div>
-                    <div class="preview-viewport">
-                        <div class="preview-loader"><i class="bx bx-loader-alt bx-spin"></i><span>جاري تحميل المعاينة...</span></div>
-                        <div class="scroll-guard"><span class="guard-pill"><i class="bx bx-pointer"></i> اضغط للتصفح داخل الصفحة</span></div>
-                        <iframe data-src="landing-pages/Mama-Noel-Doll.html" title="عروسة ماما نويل" loading="lazy" sandbox="allow-same-origin allow-scripts allow-forms"></iframe>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <div class="meta-chips">
-                        <span class="chip"><i class="bx bx-edit"></i> معاينة الاسم لايف</span>
-                        <span class="chip"><i class="bx bx-store"></i> EasyOrders</span>
-                    </div>
-                    <a href="landing-pages/Mama-Noel-Doll.html" target="_blank" rel="noopener noreferrer" class="btn-open">
-                        فتح الصفحة كاملة <i class="bx bx-link-external"></i>
-                    </a>
-                </div>
-            </article>
-
-            <!-- 6. Noor El Eman Box -->
-            <article class="lp-card" data-cat="gifts">
-                <div class="card-header">
-                    <div class="card-title-wrap">
-                        <div class="card-icon"><i class="bx bx-gift"></i></div>
-                        <div>
-                            <h2 class="card-title">بوكس نور الإيمان — هدية رمضان بالاسم</h2>
-                            <span class="card-tag">هدايا رمضانية فاخرة</span>
-                        </div>
-                    </div>
-                </div>
-                <p class="card-desc">صفحة هبوط لبوكس هدية خشبي بحفر اسم ذهبي ومحتويات 6 قطع مع عرض واضح للألوان المتاحة وتفاصيل التغليف الجاهز للإهداء.</p>
-                <div class="preview-frame">
-                    <div class="preview-bar">
-                        <div class="preview-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
-                        <span class="preview-live"><span class="live-dot"></span> Live Preview</span>
-                    </div>
-                    <div class="preview-viewport">
-                        <div class="preview-loader"><i class="bx bx-loader-alt bx-spin"></i><span>جاري تحميل المعاينة...</span></div>
-                        <div class="scroll-guard"><span class="guard-pill"><i class="bx bx-pointer"></i> اضغط للتصفح داخل الصفحة</span></div>
-                        <iframe data-src="landing-pages/Noor-El-Eman-Box.html" title="بوكس نور الإيمان" loading="lazy" sandbox="allow-same-origin allow-scripts allow-forms"></iframe>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <div class="meta-chips">
-                        <span class="chip"><i class="bx bx-mobile-alt"></i> Mobile-First</span>
-                        <span class="chip"><i class="bx bx-store"></i> EasyOrders</span>
-                    </div>
-                    <a href="landing-pages/Noor-El-Eman-Box.html" target="_blank" rel="noopener noreferrer" class="btn-open">
-                        فتح الصفحة كاملة <i class="bx bx-link-external"></i>
-                    </a>
-                </div>
-            </article>
-
-            <!-- 7. Yumn Cream -->
-            <article class="lp-card" data-cat="health">
-                <div class="card-header">
-                    <div class="card-title-wrap">
-                        <div class="card-icon"><i class="bx bx-spray-can"></i></div>
-                        <div>
-                            <h2 class="card-title">كريم اليُمن الطبيعي</h2>
-                            <span class="card-tag">عناية بالأعشاب الطبيعية</span>
-                        </div>
-                    </div>
-                </div>
-                <p class="card-desc">صفحة هبوط لمنتج عناية عشبي طبيعي بتركيبة شمع العسل وزيت حبة البركة، تشمل شرح آلية العمل، المكونات، والأسئلة الشائعة بأسلوب مريح وواضح.</p>
-                <div class="preview-frame">
-                    <div class="preview-bar">
-                        <div class="preview-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
-                        <span class="preview-live"><span class="live-dot"></span> Live Preview</span>
-                    </div>
-                    <div class="preview-viewport">
-                        <div class="preview-loader"><i class="bx bx-loader-alt bx-spin"></i><span>جاري تحميل المعاينة...</span></div>
-                        <div class="scroll-guard"><span class="guard-pill"><i class="bx bx-pointer"></i> اضغط للتصفح داخل الصفحة</span></div>
-                        <iframe data-src="landing-pages/Yumn-Cream.html" title="كريم اليُمن" loading="lazy" sandbox="allow-same-origin allow-scripts allow-forms"></iframe>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <div class="meta-chips">
-                        <span class="chip"><i class="bx bx-mobile-alt"></i> Mobile-First</span>
-                        <span class="chip"><i class="bx bx-store"></i> EasyOrders</span>
-                    </div>
-                    <a href="landing-pages/Yumn-Cream.html" target="_blank" rel="noopener noreferrer" class="btn-open">
-                        فتح الصفحة كاملة <i class="bx bx-link-external"></i>
-                    </a>
-                </div>
-            </article>
-
-            <!-- 8. Arc Shose -->
-            <article class="lp-card" data-cat="kids-fashion">
-                <div class="card-header">
-                    <div class="card-title-wrap">
-                        <div class="card-icon"><i class="bx bx-closet"></i></div>
-                        <div>
-                            <h2 class="card-title">Arc Shoes — أحذية رجالي كاجوال</h2>
-                            <span class="card-tag">أحذية وموضة رجالي</span>
-                        </div>
-                    </div>
-                </div>
-                <p class="card-desc">صفحة هبوط لحذاء رجالي يومي تبرز خامة البطانة المريحة، النعل المتين، وتشكيلة الألوان المتاحة للاستخدام اليومي الطويل.</p>
-                <div class="preview-frame">
-                    <div class="preview-bar">
-                        <div class="preview-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
-                        <span class="preview-live"><span class="live-dot"></span> Live Preview</span>
-                    </div>
-                    <div class="preview-viewport">
-                        <div class="preview-loader"><i class="bx bx-loader-alt bx-spin"></i><span>جاري تحميل المعاينة...</span></div>
-                        <div class="scroll-guard"><span class="guard-pill"><i class="bx bx-pointer"></i> اضغط للتصفح داخل الصفحة</span></div>
-                        <iframe data-src="landing-pages/Arc%20Shose.html" title="Arc Shoes" loading="lazy" sandbox="allow-same-origin allow-scripts allow-forms"></iframe>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <div class="meta-chips">
-                        <span class="chip"><i class="bx bx-mobile-alt"></i> Mobile-First</span>
-                        <span class="chip"><i class="bx bx-store"></i> EasyOrders</span>
-                    </div>
-                    <a href="landing-pages/Arc%20Shose.html" target="_blank" rel="noopener noreferrer" class="btn-open">
-                        فتح الصفحة كاملة <i class="bx bx-link-external"></i>
-                    </a>
-                </div>
-            </article>
-
-            <!-- 9. Macrame -->
-            <article class="lp-card" data-cat="home">
-                <div class="card-header">
-                    <div class="card-title-wrap">
-                        <div class="card-icon"><i class="bx bx-home-heart"></i></div>
-                        <div>
-                            <h2 class="card-title">طقم مفارش مكرمية هاند ميد (5 قطع)</h2>
-                            <span class="card-tag">ديكور منزلي بوهو</span>
-                        </div>
-                    </div>
-                </div>
-                <p class="card-desc">صفحة هبوط لطقم مفارش مكرمية يدوي الصنع بـ 5 مقاسات متناسقة، مصممة بهوية دافئة تبرز جمال التفاصيل وجودة الخيوط.</p>
-                <div class="preview-frame">
-                    <div class="preview-bar">
-                        <div class="preview-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
-                        <span class="preview-live"><span class="live-dot"></span> Live Preview</span>
-                    </div>
-                    <div class="preview-viewport">
-                        <div class="preview-loader"><i class="bx bx-loader-alt bx-spin"></i><span>جاري تحميل المعاينة...</span></div>
-                        <div class="scroll-guard"><span class="guard-pill"><i class="bx bx-pointer"></i> اضغط للتصفح داخل الصفحة</span></div>
-                        <iframe data-src="landing-pages/macrame.html" title="مفارش مكرمية" loading="lazy" sandbox="allow-same-origin allow-scripts allow-forms"></iframe>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <div class="meta-chips">
-                        <span class="chip"><i class="bx bx-mobile-alt"></i> Mobile-First</span>
-                        <span class="chip"><i class="bx bx-store"></i> EasyOrders</span>
-                    </div>
-                    <a href="landing-pages/macrame.html" target="_blank" rel="noopener noreferrer" class="btn-open">
-                        فتح الصفحة كاملة <i class="bx bx-link-external"></i>
-                    </a>
-                </div>
-            </article>
-
-            <!-- 10. Key Lock Box -->
-            <article class="lp-card" data-cat="home">
-                <div class="card-header">
-                    <div class="card-title-wrap">
-                        <div class="card-icon"><i class="bx bx-key"></i></div>
-                        <div>
-                            <h2 class="card-title">خزنة المفاتيح الجدارية برقم سري</h2>
-                            <span class="card-tag">أمان وأدوات منزلية</span>
-                        </div>
-                    </div>
-                </div>
-                <p class="card-desc">صفحة هبوط لخزنة مفاتيح حائط بقفل 4 أرقام قابل للتغيير، تركز على حل مشكلة نسيان المفاتيح وحالات الطوارئ بوضوح ومباشرة.</p>
-                <div class="preview-frame">
-                    <div class="preview-bar">
-                        <div class="preview-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
-                        <span class="preview-live"><span class="live-dot"></span> Live Preview</span>
-                    </div>
-                    <div class="preview-viewport">
-                        <div class="preview-loader"><i class="bx bx-loader-alt bx-spin"></i><span>جاري تحميل المعاينة...</span></div>
-                        <div class="scroll-guard"><span class="guard-pill"><i class="bx bx-pointer"></i> اضغط للتصفح داخل الصفحة</span></div>
-                        <iframe data-src="landing-pages/Key-Lock-Box.html" title="خزنة المفاتيح" loading="lazy" sandbox="allow-same-origin allow-scripts allow-forms"></iframe>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <div class="meta-chips">
-                        <span class="chip"><i class="bx bx-mobile-alt"></i> Mobile-First</span>
-                        <span class="chip"><i class="bx bx-store"></i> EasyOrders</span>
-                    </div>
-                    <a href="landing-pages/Key-Lock-Box.html" target="_blank" rel="noopener noreferrer" class="btn-open">
-                        فتح الصفحة كاملة <i class="bx bx-link-external"></i>
-                    </a>
-                </div>
-            </article>
-
-            <!-- 11. Sedr Powder -->
-            <article class="lp-card" data-cat="health">
-                <div class="card-header">
-                    <div class="card-title-wrap">
-                        <div class="card-icon"><i class="bx bx-leaf"></i></div>
-                        <div>
-                            <h2 class="card-title">بودرة السدر الطبيعي العضوي</h2>
-                            <span class="card-tag">عناية طبيعية بالشعر والبشرة</span>
-                        </div>
-                    </div>
-                </div>
-                <p class="card-desc">صفحة هبوط لمنتج بودرة السدر الطبيعي النقي لتنظيف فروة الرأس والعناية الطبيعية بالبشرة، مع شرح الفوائد وطرق الاستخدام المتعددة.</p>
-                <div class="preview-frame">
-                    <div class="preview-bar">
-                        <div class="preview-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
-                        <span class="preview-live"><span class="live-dot"></span> Live Preview</span>
-                    </div>
-                    <div class="preview-viewport">
-                        <div class="preview-loader"><i class="bx bx-loader-alt bx-spin"></i><span>جاري تحميل المعاينة...</span></div>
-                        <div class="scroll-guard"><span class="guard-pill"><i class="bx bx-pointer"></i> اضغط للتصفح داخل الصفحة</span></div>
-                        <iframe data-src="landing-pages/Sedr%20Powder.html" title="بودرة السدر" loading="lazy" sandbox="allow-same-origin allow-scripts allow-forms"></iframe>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <div class="meta-chips">
-                        <span class="chip"><i class="bx bx-mobile-alt"></i> Mobile-First</span>
-                        <span class="chip"><i class="bx bx-store"></i> EasyOrders</span>
-                    </div>
-                    <a href="landing-pages/Sedr%20Powder.html" target="_blank" rel="noopener noreferrer" class="btn-open">
-                        فتح الصفحة كاملة <i class="bx bx-link-external"></i>
-                    </a>
-                </div>
-            </article>
-
-            <!-- 12. Smart Panda -->
-            <article class="lp-card" data-cat="kids-fashion">
-                <div class="card-header">
-                    <div class="card-title-wrap">
-                        <div class="card-icon"><i class="bx bx-brain"></i></div>
-                        <div>
-                            <h2 class="card-title">Smart Panda — لعبة تعليم جدول الضرب</h2>
-                            <span class="card-tag">ألعاب تعليمية للأطفال</span>
-                        </div>
-                    </div>
-                </div>
-                <p class="card-desc">صفحة هبوط للعبة تعليمية تفاعلية تحوّل حفظ جدول الضرب من ملل إلى لعب ممتع للأطفال، مع مخاطبة واضحة للأمهات والآباء.</p>
-                <div class="preview-frame">
-                    <div class="preview-bar">
-                        <div class="preview-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
-                        <span class="preview-live"><span class="live-dot"></span> Live Preview</span>
-                    </div>
-                    <div class="preview-viewport">
-                        <div class="preview-loader"><i class="bx bx-loader-alt bx-spin"></i><span>جاري تحميل المعاينة...</span></div>
-                        <div class="scroll-guard"><span class="guard-pill"><i class="bx bx-pointer"></i> اضغط للتصفح داخل الصفحة</span></div>
-                        <iframe data-src="landing-pages/Smart-Panda.html" title="Smart Panda" loading="lazy" sandbox="allow-same-origin allow-scripts allow-forms"></iframe>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <div class="meta-chips">
-                        <span class="chip"><i class="bx bx-mobile-alt"></i> Mobile-First</span>
-                        <span class="chip"><i class="bx bx-store"></i> EasyOrders</span>
-                    </div>
-                    <a href="landing-pages/Smart-Panda.html" target="_blank" rel="noopener noreferrer" class="btn-open">
-                        فتح الصفحة كاملة <i class="bx bx-link-external"></i>
-                    </a>
-                </div>
-            </article>
-
-            <!-- 13. Monkey -->
-            <article class="lp-card" data-cat="kids-fashion">
-                <div class="card-header">
-                    <div class="card-title-wrap">
-                        <div class="card-icon"><i class="bx bx-calculator"></i></div>
-                        <div>
-                            <h2 class="card-title">لعبة ميزان القرد لتعليم الحساب</h2>
-                            <span class="card-tag">ألعاب تعليمية للأطفال</span>
-                        </div>
-                    </div>
-                </div>
-                <p class="card-desc">صفحة هبوط للعبة ميزان الحساب التفاعلية للأطفال لتعليم الجمع والأرقام بالتجربة العملية بدل الحفظ التقليدي.</p>
-                <div class="preview-frame">
-                    <div class="preview-bar">
-                        <div class="preview-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
-                        <span class="preview-live"><span class="live-dot"></span> Live Preview</span>
-                    </div>
-                    <div class="preview-viewport">
-                        <div class="preview-loader"><i class="bx bx-loader-alt bx-spin"></i><span>جاري تحميل المعاينة...</span></div>
-                        <div class="scroll-guard"><span class="guard-pill"><i class="bx bx-pointer"></i> اضغط للتصفح داخل الصفحة</span></div>
-                        <iframe data-src="landing-pages/Monkey.html" title="ميزان القرد" loading="lazy" sandbox="allow-same-origin allow-scripts allow-forms"></iframe>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <div class="meta-chips">
-                        <span class="chip"><i class="bx bx-mobile-alt"></i> Mobile-First</span>
-                        <span class="chip"><i class="bx bx-store"></i> EasyOrders</span>
-                    </div>
-                    <a href="landing-pages/Monkey.html" target="_blank" rel="noopener noreferrer" class="btn-open">
-                        فتح الصفحة كاملة <i class="bx bx-link-external"></i>
-                    </a>
-                </div>
-            </article>
-
-            <!-- 14. Mirumi -->
-            <article class="lp-card" data-cat="kids-fashion">
-                <div class="card-header">
-                    <div class="card-title-wrap">
-                        <div class="card-icon"><i class="bx bx-bot"></i></div>
-                        <div>
-                            <h2 class="card-title">Mirumi — لعبة البومة التفاعلية</h2>
-                            <span class="card-tag">ألعاب وهدايا تفاعلية</span>
-                        </div>
-                    </div>
-                </div>
-                <p class="card-desc">صفحة هبوط للعبة تفاعلية بميزة تسجيل الصوت وتشغيل الأغاني وحركة الرأس عند اللمس، مع إبراز سريع لأهم المميزات وتجربة الشراء.</p>
-                <div class="preview-frame">
-                    <div class="preview-bar">
-                        <div class="preview-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
-                        <span class="preview-live"><span class="live-dot"></span> Live Preview</span>
-                    </div>
-                    <div class="preview-viewport">
-                        <div class="preview-loader"><i class="bx bx-loader-alt bx-spin"></i><span>جاري تحميل المعاينة...</span></div>
-                        <div class="scroll-guard"><span class="guard-pill"><i class="bx bx-pointer"></i> اضغط للتصفح داخل الصفحة</span></div>
-                        <iframe data-src="landing-pages/Mirumi.html" title="Mirumi" loading="lazy" sandbox="allow-same-origin allow-scripts allow-forms"></iframe>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <div class="meta-chips">
-                        <span class="chip"><i class="bx bx-mobile-alt"></i> Mobile-First</span>
-                        <span class="chip"><i class="bx bx-store"></i> EasyOrders</span>
-                    </div>
-                    <a href="landing-pages/Mirumi.html" target="_blank" rel="noopener noreferrer" class="btn-open">
-                        فتح الصفحة كاملة <i class="bx bx-link-external"></i>
-                    </a>
-                </div>
-            </article>
-
+            <div class="container">
+                <p class="marquee-footnote">
+                    <span>+</span> ونصمّم صفحات هبوط مخصصة لأي منتج أو مجال على EasyOrders
+                </p>
+            </div>
         </section>
 
-        <section class="cta-box">
-            <h2>عايز صفحة هبوط زي دول لمنتجك على EasyOrders؟</h2>
-            <p>ابعتلي تفاصيل وصور منتجك على واتساب، وهصمملك صفحة هبوط احترافية وأركبها على متجرك جاهزة تبدأ عليها الإعلانات خلال 48 ساعة.</p>
-            <div class="cta-actions">
+        <div class="container">
+            <section class="cta-box">
+                <h2>عايز صفحة هبوط زي دول لمنتجك على EasyOrders؟</h2>
+                <p>ابعتلي تفاصيل وصور منتجك على واتساب، وهصمملك صفحة هبوط مخصصة وأركبها على متجرك جاهزة تبدأ عليها الإعلانات خلال 48 ساعة.</p>
                 <a href="https://wa.me/201032728496?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85%D8%A4%D9%85%D9%86%D8%8C%20%D8%B4%D9%88%D9%81%D8%AA%20%D9%85%D8%B9%D8%B1%D8%B6%20%D8%B5%D9%81%D8%AD%D8%A7%D8%AA%20%D8%A7%D9%84%D9%87%D8%A8%D9%88%D8%B7%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%84%D9%85%D9%86%D8%AA%D8%AC%D9%8A" target="_blank" rel="noopener noreferrer" class="btn-wa-lg">
                     <i class="bx bxl-whatsapp"></i> تواصل معايا على واتساب
                 </a>
-            </div>
-        </section>
+            </section>
+        </div>
     </main>
 
     <footer>
@@ -1248,6 +859,33 @@
             © 2026 Mo'men Mohamed — تصميم وتركيب صفحات هبوط EasyOrders
         </div>
     </footer>
+
+    <!-- Live Interactive Preview Modal -->
+    <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-shell">
+            <div class="modal-head">
+                <div class="modal-title-group">
+                    <span class="modal-title" id="modalTitle">معاينة الصفحة</span>
+                    <span class="mq__cat" id="modalCat"></span>
+                </div>
+                <div class="modal-controls">
+                    <div class="device-switch" role="group" aria-label="عرض الجهاز">
+                        <button type="button" class="dev-btn active" id="btnDesktop"><i class="bx bx-desktop"></i> كمبيوتر</button>
+                        <button type="button" class="dev-btn" id="btnMobile"><i class="bx bx-mobile-alt"></i> موبايل</button>
+                    </div>
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="modal-ext-btn" id="modalExtLink">
+                        فتح في صفحة جديدة <i class="bx bx-link-external"></i>
+                    </a>
+                    <button type="button" class="modal-close" id="modalClose" aria-label="إغلاق">
+                        <i class="bx bx-x"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <iframe class="modal-iframe" id="modalIframe" title="معاينة صفحة الهبوط" sandbox="allow-same-origin allow-scripts allow-forms"></iframe>
+            </div>
+        </div>
+    </div>
 
     <script>
         (function () {
@@ -1269,63 +907,123 @@
                 syncIcon();
             });
 
-            // Lazy load iframes when near viewport
-            const iframes = document.querySelectorAll('.preview-viewport iframe[data-src]');
-            function loadIframe(iframe) {
-                if (iframe.dataset.loaded) return;
-                iframe.dataset.loaded = '1';
-                const loader = iframe.parentElement.querySelector('.preview-loader');
-                iframe.addEventListener('load', function () {
-                    if (loader) loader.classList.add('loaded');
+            // Landing pages split into 2 balanced rows
+            const row1Items = [
+                { title: 'بوكس عثمان — المصحف المظلل', cat: 'هدايا إسلامية مخصصة', thumb: 'images/landing-previews/othman-box.jpg', url: 'landing-pages/Othman-Box.html' },
+                { title: 'Parishia Star Gel — جل سم النحل', cat: 'صحة وعناية بالمفاصل', thumb: 'images/landing-previews/parishia-star-gel.jpg', url: 'landing-pages/Parishia-Star-Gel.html' },
+                { title: 'محراب الصلاة الذهبي', cat: 'ديكور منزلي إسلامي', thumb: 'images/landing-previews/golden-mihrab.jpg', url: 'landing-pages/Golden-Mihrab.html' },
+                { title: 'بوكس كنوز رمضان للأطفال', cat: 'هدايا تعليمية للأطفال', thumb: 'images/landing-previews/konouz-kids-box.jpg', url: 'landing-pages/Konouz-Kids-Box.html' },
+                { title: 'عروسة ماما نويل — هدية بالاسم', cat: 'هدايا مخصصة وتفاعلية', thumb: 'images/landing-previews/mama-noel-doll.jpg', url: 'landing-pages/Mama-Noel-Doll.html' },
+                { title: 'بوكس نور الإيمان — هدية رمضان', cat: 'هدايا رمضانية فاخرة', thumb: 'images/landing-previews/noor-el-eman-box.jpg', url: 'landing-pages/Noor-El-Eman-Box.html' },
+                { title: 'كريم اليُمن الطبيعي', cat: 'عناية بالأعشاب الطبيعية', thumb: 'images/landing-previews/yumn-cream.jpg', url: 'landing-pages/Yumn-Cream.html' }
+            ];
+
+            const row2Items = [
+                { title: 'Arc Shoes — أحذية رجالي كاجوال', cat: 'أحذية وموضة رجالي', thumb: 'images/landing-previews/arc-shoes.jpg', url: 'landing-pages/Arc%20Shose.html' },
+                { title: 'طقم مفارش مكرمية هاند ميد', cat: 'ديكور منزلي بوهو', thumb: 'images/landing-previews/macrame.jpg', url: 'landing-pages/macrame.html' },
+                { title: 'خزنة المفاتيح الجدارية برقم سري', cat: 'أمان وأدوات منزلية', thumb: 'images/landing-previews/key-lock-box.jpg', url: 'landing-pages/Key-Lock-Box.html' },
+                { title: 'بودرة السدر الطبيعي العضوي', cat: 'عناية بالشعر والبشرة', thumb: 'images/landing-previews/sedr-powder.jpg', url: 'landing-pages/Sedr%20Powder.html' },
+                { title: 'Smart Panda — تعليم جدول الضرب', cat: 'ألعاب تعليمية للأطفال', thumb: 'images/landing-previews/smart-panda.jpg', url: 'landing-pages/Smart-Panda.html' },
+                { title: 'لعبة ميزان القرد لتعليم الحساب', cat: 'ألعاب تعليمية للأطفال', thumb: 'images/landing-previews/monkey.jpg', url: 'landing-pages/Monkey.html' },
+                { title: 'Mirumi — لعبة البومة التفاعلية', cat: 'ألعاب وهدايا تفاعلية', thumb: 'images/landing-previews/mirumi.jpg', url: 'landing-pages/Mirumi.html' }
+            ];
+
+            function buildCard(item) {
+                const el = document.createElement('article');
+                el.className = 'mq__item';
+                el.setAttribute('tabindex', '0');
+                el.setAttribute('role', 'button');
+                el.setAttribute('aria-label', 'معاينة ' + item.title);
+                el.innerHTML =
+                    '<div class="mq__thumb-wrap">' +
+                        '<div class="mq__bar">' +
+                            '<div class="mq__dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>' +
+                            '<span class="mq__live"><span class="mq__live-dot"></span>Live</span>' +
+                        '</div>' +
+                        '<div class="mq__img-box">' +
+                            '<img src="' + item.thumb + '" alt="' + item.title + '" loading="eager" decoding="async">' +
+                            '<div class="mq__hover-overlay"><span class="mq__preview-pill"><i class="bx bx-show"></i> معاينة لايف</span></div>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="mq__body">' +
+                        '<div class="mq__meta">' +
+                            '<h3 class="mq__title">' + item.title + '</h3>' +
+                            '<span class="mq__cat">' + item.cat + '</span>' +
+                        '</div>' +
+                        '<a class="mq__open-icon" href="' + item.url + '" target="_blank" rel="noopener noreferrer" title="فتح في صفحة جديدة" aria-label="فتح ' + item.title + ' في صفحة جديدة">' +
+                            '<i class="bx bx-link-external"></i>' +
+                        '</a>' +
+                    '</div>';
+
+                el.addEventListener('click', function (e) {
+                    if (e.target.closest('.mq__open-icon')) return;
+                    openModal(item);
                 });
-                iframe.src = iframe.getAttribute('data-src');
-                setTimeout(function () {
-                    if (loader) loader.classList.add('loaded');
-                }, 4000);
+                el.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openModal(item);
+                    }
+                });
+                return el;
             }
 
-            if ('IntersectionObserver' in window) {
-                const io = new IntersectionObserver(function (entries) {
-                    entries.forEach(function (entry) {
-                        if (entry.isIntersecting) {
-                            loadIframe(entry.target);
-                            io.unobserve(entry.target);
-                        }
-                    });
-                }, { rootMargin: '250px 0px' });
-                iframes.forEach(function (el) { io.observe(el); });
-            } else {
-                iframes.forEach(loadIframe);
+            function mountMarquee(trackEl, items) {
+                // Duplicate twice back-to-back for seamless -50% infinite loop
+                const frag = document.createDocumentFragment();
+                items.concat(items).forEach(function (item) {
+                    frag.appendChild(buildCard(item));
+                });
+                trackEl.appendChild(frag);
             }
 
-            // Click-to-interact scroll guards
-            document.querySelectorAll('.scroll-guard').forEach(function (guard) {
-                guard.addEventListener('click', function () {
-                    guard.classList.add('unlocked');
-                });
-                guard.parentElement.addEventListener('mouseleave', function () {
-                    guard.classList.remove('unlocked');
-                });
+            mountMarquee(document.getElementById('marqueeRow1'), row1Items);
+            mountMarquee(document.getElementById('marqueeRow2'), row2Items);
+
+            // Live Interactive Preview Modal
+            const modal = document.getElementById('previewModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalCat = document.getElementById('modalCat');
+            const modalExtLink = document.getElementById('modalExtLink');
+            const modalIframe = document.getElementById('modalIframe');
+            const modalBody = document.getElementById('modalBody');
+            const btnDesktop = document.getElementById('btnDesktop');
+            const btnMobile = document.getElementById('btnMobile');
+            const modalClose = document.getElementById('modalClose');
+
+            function openModal(item) {
+                modalTitle.textContent = item.title;
+                modalCat.textContent = item.cat;
+                modalExtLink.href = item.url;
+                modalIframe.src = item.url;
+                modal.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal() {
+                modal.classList.remove('open');
+                modalIframe.src = 'about:blank';
+                document.body.style.overflow = '';
+            }
+
+            btnDesktop.addEventListener('click', function () {
+                modalBody.classList.remove('mobile-mode');
+                btnDesktop.classList.add('active');
+                btnMobile.classList.remove('active');
             });
 
-            // Category filters
-            const filterBtns = document.querySelectorAll('.filter-btn');
-            const cards = document.querySelectorAll('.lp-card');
+            btnMobile.addEventListener('click', function () {
+                modalBody.classList.add('mobile-mode');
+                btnMobile.classList.add('active');
+                btnDesktop.classList.remove('active');
+            });
 
-            filterBtns.forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    const f = btn.getAttribute('data-filter');
-                    filterBtns.forEach(function (b) { b.classList.remove('active'); });
-                    btn.classList.add('active');
-                    cards.forEach(function (card) {
-                        const match = f === 'all' || card.getAttribute('data-cat') === f;
-                        card.classList.toggle('hidden', !match);
-                        if (match) {
-                            const iframe = card.querySelector('iframe[data-src]');
-                            if (iframe) loadIframe(iframe);
-                        }
-                    });
-                });
+            modalClose.addEventListener('click', closeModal);
+            modal.addEventListener('click', function (e) {
+                if (e.target === modal) closeModal();
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
             });
         })();
     </script>

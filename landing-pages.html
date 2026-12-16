@@ -78,6 +78,7 @@
         html {
             scroll-behavior: smooth;
             scroll-padding-top: 84px;
+            overflow-x: clip;
         }
 
         body {
@@ -92,7 +93,7 @@
             color: var(--text-primary);
             line-height: 1.68;
             min-height: 100vh;
-            overflow-x: hidden;
+            overflow-x: clip;
             -webkit-font-smoothing: antialiased;
         }
 
@@ -476,6 +477,57 @@
             transform: translateY(-1px);
         }
 
+        .mobile-menu-btn {
+            display: none;
+        }
+
+        .mobile-nav {
+            display: none;
+            border-top: 1px solid var(--border);
+            background: rgba(6, 13, 10, 0.96);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        :root[data-theme="light"] .mobile-nav {
+            background: rgba(250, 247, 242, 0.98);
+        }
+
+        .mobile-nav.open {
+            display: block;
+        }
+
+        .mobile-nav-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.45rem;
+            padding: 0.9rem 1.25rem 1.1rem;
+            max-width: 1220px;
+            margin: 0 auto;
+        }
+
+        .mobile-nav-list a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.62rem 0.75rem;
+            border-radius: 11px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            background: var(--glass-bg);
+            border: 1px solid var(--border-subtle);
+            transition: color 0.2s, background 0.2s, border-color 0.2s;
+        }
+
+        .mobile-nav-list a:hover,
+        .mobile-nav-list a.active {
+            color: var(--accent-hover);
+            background: var(--accent-soft);
+            border-color: var(--border-strong);
+        }
+
         .btn-primary {
             display: inline-flex;
             align-items: center;
@@ -691,6 +743,29 @@
             margin: 0 auto 2rem;
         }
 
+        .ba-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .ba-drag-hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+
+        .ba-drag-hint i {
+            font-size: 1.05rem;
+            color: var(--accent-hover);
+        }
+
         .ba-stage {
             position: relative;
             width: 100%;
@@ -713,6 +788,12 @@
             position: absolute;
             inset: 0;
             pointer-events: none;
+        }
+
+        .ba-layer picture {
+            display: block;
+            width: 100%;
+            height: 100%;
         }
 
         .ba-layer img {
@@ -788,19 +869,14 @@
         }
 
         .ba-pill {
-            position: absolute;
-            bottom: 16px;
-            z-index: 7;
             font-family: inherit;
-            font-size: 0.84rem;
+            font-size: 0.86rem;
             font-weight: 800;
-            padding: 0.44rem 1rem;
+            padding: 0.48rem 1.05rem;
             border-radius: 999px;
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.34);
             cursor: pointer;
-            transition: transform 0.2s ease, filter 0.2s ease;
+            transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+            white-space: nowrap;
         }
 
         .ba-pill:hover {
@@ -808,18 +884,26 @@
             filter: brightness(1.08);
         }
 
-        .ba-pill.after-pill {
-            left: 16px;
-            background: rgba(6, 20, 13, 0.90);
-            color: #4ADE80;
-            border: 1.5px solid rgba(34, 197, 94, 0.65);
+        .ba-pill.before-pill {
+            background: var(--danger-soft);
+            color: var(--danger);
+            border: 1.5px solid var(--danger-border);
         }
 
-        .ba-pill.before-pill {
-            right: 16px;
-            background: rgba(24, 24, 27, 0.88);
-            color: #FCA5A5;
-            border: 1.5px solid rgba(248, 113, 113, 0.55);
+        .ba-pill.before-pill.is-active {
+            border-color: var(--danger);
+            box-shadow: 0 0 18px rgba(248, 113, 113, 0.28);
+        }
+
+        .ba-pill.after-pill {
+            background: var(--accent-soft);
+            color: var(--accent-hover);
+            border: 1.5px solid var(--border-strong);
+        }
+
+        .ba-pill.after-pill.is-active {
+            border-color: var(--accent);
+            box-shadow: 0 0 18px rgba(34, 197, 94, 0.32);
         }
 
         .ba-range {
@@ -839,13 +923,81 @@
             outline-offset: 4px;
         }
 
-        @media (max-width: 600px) {
-            .ba-stage { border-radius: 16px; }
-            .ba-grab { width: 32px; }
-            .ba-handle { width: 44px; height: 44px; font-size: 0.95rem; }
-            .ba-pill { font-size: 0.74rem; padding: 0.34rem 0.75rem; bottom: 10px; }
-            .ba-pill.after-pill { left: 10px; }
-            .ba-pill.before-pill { right: 10px; }
+        .ba-mobile-stack {
+            display: none;
+        }
+
+        .ba-mob-card {
+            border-radius: 18px;
+            overflow: hidden;
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+        }
+
+        .ba-mob-card.is-before {
+            border-color: var(--danger-border);
+        }
+
+        .ba-mob-card.is-after {
+            border-color: var(--border-strong);
+            box-shadow: 0 20px 50px rgba(34, 197, 94, 0.16);
+        }
+
+        .ba-mob-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.6rem;
+            padding: 0.72rem 1rem;
+            font-size: 0.88rem;
+            font-weight: 800;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .ba-mob-card.is-before .ba-mob-head {
+            background: var(--danger-soft);
+            color: var(--danger);
+        }
+
+        .ba-mob-card.is-after .ba-mob-head {
+            background: var(--accent-soft);
+            color: var(--accent-hover);
+        }
+
+        .ba-mob-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+            background: #FFFFFF;
+        }
+
+        .ba-mob-vs {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            margin: 0.9rem 0;
+            color: var(--accent-hover);
+            font-size: 0.85rem;
+            font-weight: 800;
+        }
+
+        .ba-mob-vs::before,
+        .ba-mob-vs::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: var(--border);
+        }
+
+        @media (max-width: 720px) {
+            .ba-desktop { display: none; }
+            .ba-mobile-stack {
+                display: block;
+                max-width: 356px;
+                margin: 0 auto;
+            }
         }
 
         .compare-grid {
@@ -853,6 +1005,7 @@
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 1.4rem;
             align-items: stretch;
+            overflow-x: clip;
         }
 
         .compare-card {
@@ -1632,6 +1785,7 @@
         /* Responsive */
         @media (max-width: 960px) {
             .nav-links { display: none; }
+            .mobile-menu-btn { display: inline-flex; }
             .deliv-grid,
             .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
@@ -1645,12 +1799,21 @@
             .pricing-features { grid-template-columns: 1fr; }
             .pricing-card { padding: 1.65rem 1.35rem; }
             .pricing-amount { text-align: right; }
+            .js-anim [data-reveal="left"],
+            .js-anim [data-reveal="right"] {
+                transform: translate3d(0, 26px, 0) scale(0.985);
+            }
         }
 
         @media (max-width: 600px) {
-            .topbar-inner { height: 64px; }
+            .topbar-inner { height: 64px; gap: 0.5rem; }
+            .brand { gap: 0.5rem; font-size: clamp(0.86rem, 3.8vw, 1rem); min-width: 0; }
+            .brand-avatar { width: 34px; height: 34px; }
+            .brand-sub { font-size: 0.72rem; }
+            .topbar-actions { gap: 0.42rem; }
+            .icon-btn { width: 38px; height: 38px; font-size: 1.15rem; }
             .btn-primary.btn-sm span { display: none; }
-            .btn-primary.btn-sm { padding: 0.55rem 0.75rem; font-size: 1.15rem; }
+            .btn-primary.btn-sm { padding: 0.5rem 0.7rem; font-size: 1.15rem; }
             .mq__item { width: 286px; flex: 0 0 286px; }
             .device-switch { display: none; }
             .floating-wa { width: 52px; height: 52px; font-size: 1.65rem; bottom: 16px; left: 16px; }
@@ -1698,8 +1861,21 @@
                     <i class="bx bxl-whatsapp"></i>
                     <span>اطلب صفحتك</span>
                 </a>
+                <button id="mobileMenuBtn" class="icon-btn mobile-menu-btn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mobileNav">
+                    <i class="bx bx-menu" id="mobileMenuIcon"></i>
+                </button>
             </div>
         </div>
+        <nav class="mobile-nav" id="mobileNav" aria-label="التنقل السريع">
+            <ul class="mobile-nav-list">
+                <li><a href="#problem">المشكلة والحل</a></li>
+                <li><a href="#work">النماذج</a></li>
+                <li><a href="#deliverables">هتستلم إيه</a></li>
+                <li><a href="#process">خطوات الشغل</a></li>
+                <li><a href="#pricing">السعر</a></li>
+                <li><a href="#faq">أسئلة شائعة</a></li>
+            </ul>
+        </nav>
     </header>
 
     <main id="top">
@@ -1777,27 +1953,54 @@
                 <p class="section-sub">الفرق على نفس المنتج بالظبط بين الصفحة العادية على EasyOrders وبين الصفحة المبنية بالكود.</p>
             </div>
 
-            <!-- Interactive Before / After Comparison Slider -->
+            <!-- Interactive Before / After Comparison (Desktop Slider + Mobile Stacked Cards) -->
             <div class="ba-wrap" data-reveal="zoom">
-                <div class="ba-stage" id="baStage" style="--ba-pos: 50%;">
-                    <div class="ba-layer ba-after">
-                        <img src="images/landing-previews/compare-after.jpg" alt="صفحة هبوط مخصصة بالكود لمنتج بوكس عثمان" draggable="false" loading="eager">
-                    </div>
-                    <div class="ba-layer ba-before">
-                        <img src="images/landing-previews/compare-before.jpg" alt="الشكل التقليدي العادي على EasyOrders لمنتج بوكس عثمان" draggable="false" loading="eager">
+                <!-- Desktop Interactive Slider -->
+                <div class="ba-desktop">
+                    <div class="ba-toolbar">
+                        <button type="button" class="ba-pill before-pill" id="baSnapBefore">✕ الشكل العادي على EasyOrders</button>
+                        <span class="ba-drag-hint"><i class="bx bx-move-horizontal"></i> اسحب الفاصل للمقارنة</span>
+                        <button type="button" class="ba-pill after-pill" id="baSnapAfter">✓ صفحة هبوط بالكود</button>
                     </div>
 
-                    <input type="range" min="4" max="96" value="50" class="ba-range" id="baRange" aria-label="سلايدر المقارنة بين الصفحة التقليدية والصفحة المبنية بالكود">
+                    <div class="ba-stage" id="baStage" style="--ba-pos: 50%;">
+                        <div class="ba-layer ba-after">
+                            <img src="images/landing-previews/compare-after.jpg" alt="صفحة هبوط مخصصة بالكود لمنتج بوكس عثمان" draggable="false" loading="eager">
+                        </div>
+                        <div class="ba-layer ba-before">
+                            <img src="images/landing-previews/compare-before.jpg" alt="الشكل التقليدي العادي على EasyOrders لمنتج بوكس عثمان" draggable="false" loading="eager">
+                        </div>
 
-                    <div class="ba-grab" id="baGrab" aria-hidden="true">
-                        <div class="ba-divider"></div>
-                        <div class="ba-handle">
-                            <i class="bx bx-chevron-left"></i><i class="bx bx-chevron-right"></i>
+                        <input type="range" min="4" max="96" value="50" class="ba-range" id="baRange" aria-label="سلايدر المقارنة بين الصفحة التقليدية والصفحة المبنية بالكود">
+
+                        <div class="ba-grab" id="baGrab" aria-hidden="true">
+                            <div class="ba-divider"></div>
+                            <div class="ba-handle">
+                                <i class="bx bx-chevron-left"></i><i class="bx bx-chevron-right"></i>
+                            </div>
                         </div>
                     </div>
+                </div>
 
-                    <button type="button" class="ba-pill after-pill" id="baSnapAfter">✓ صفحة بالكود</button>
-                    <button type="button" class="ba-pill before-pill" id="baSnapBefore">✕ الشكل العادي</button>
+                <!-- Mobile Full-Width Crisp Stacked Comparison Cards -->
+                <div class="ba-mobile-stack">
+                    <figure class="ba-mob-card is-before">
+                        <figcaption class="ba-mob-head">
+                            <span>✕ الشكل العادي على EasyOrders</span>
+                            <span style="font-size:0.74rem;opacity:0.85;">قبل</span>
+                        </figcaption>
+                        <img src="images/landing-previews/compare-before-mobile.jpg" alt="الشكل التقليدي العادي على EasyOrders لمنتج بوكس عثمان على الموبايل" loading="lazy">
+                    </figure>
+
+                    <div class="ba-mob-vs"><span>بعد التطوير بالكود</span></div>
+
+                    <figure class="ba-mob-card is-after">
+                        <figcaption class="ba-mob-head">
+                            <span>✓ صفحة هبوط بالكود</span>
+                            <span style="font-size:0.74rem;opacity:0.9;">بعد</span>
+                        </figcaption>
+                        <img src="images/landing-previews/compare-after-mobile.jpg" alt="صفحة هبوط مخصصة بالكود لمنتج بوكس عثمان على الموبايل" loading="lazy">
+                    </figure>
                 </div>
             </div>
 
@@ -2102,6 +2305,39 @@
                 syncIcon();
             });
 
+            // Mobile Navigation Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenuIcon = document.getElementById('mobileMenuIcon');
+            const mobileNav = document.getElementById('mobileNav');
+
+            function setMobileNav(open) {
+                if (!mobileNav || !mobileMenuBtn || !mobileMenuIcon) return;
+                mobileNav.classList.toggle('open', open);
+                mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                mobileMenuIcon.className = open ? 'bx bx-x' : 'bx bx-menu';
+            }
+
+            if (mobileMenuBtn && mobileNav) {
+                mobileMenuBtn.addEventListener('click', function () {
+                    setMobileNav(!mobileNav.classList.contains('open'));
+                });
+                mobileNav.querySelectorAll('a').forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        setMobileNav(false);
+                    });
+                });
+                document.addEventListener('click', function (e) {
+                    if (mobileNav.classList.contains('open') && !e.target.closest('.topbar')) {
+                        setMobileNav(false);
+                    }
+                });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape' && mobileNav.classList.contains('open')) {
+                        setMobileNav(false);
+                    }
+                });
+            }
+
             // Dual-Row Horizontal Marquee Data
             const row1Items = [
                 { title: 'بوكس عثمان — المصحف المظلل', cat: 'هدايا إسلامية مخصصة', thumb: 'images/landing-previews/othman-box.jpg', url: 'landing-pages/Othman-Box.html' },
@@ -2258,6 +2494,8 @@
                     const clamped = Math.min(96, Math.max(4, pct));
                     baStage.style.setProperty('--ba-pos', clamped.toFixed(2) + '%');
                     baRange.value = String(Math.round(clamped));
+                    if (baSnapBefore) baSnapBefore.classList.toggle('is-active', clamped <= 22);
+                    if (baSnapAfter) baSnapAfter.classList.toggle('is-active', clamped >= 78);
                 }
 
                 function animateBaTo(targetPct, duration) {
@@ -2364,10 +2602,12 @@
             const stepsWrap = document.getElementById('stepsWrap');
             const stepsFill = document.getElementById('stepsFill');
             const parallaxEls = document.querySelectorAll('[data-parallax]');
-            const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
-            const spySections = navLinks
-                .map(function (a) { return document.querySelector(a.getAttribute('href')); })
-                .filter(Boolean);
+            const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"], .mobile-nav-list a[href^="#"]'));
+            const spySections = Array.from(new Set(
+                navLinks
+                    .map(function (a) { return document.querySelector(a.getAttribute('href')); })
+                    .filter(Boolean)
+            ));
 
             if (!prefersReduced) {
                 // Tag elements for scroll-reveal choreography

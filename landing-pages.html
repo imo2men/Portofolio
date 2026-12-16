@@ -743,29 +743,6 @@
             margin: 0 auto 2rem;
         }
 
-        .ba-toolbar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
-            margin-bottom: 0.85rem;
-        }
-
-        .ba-drag-hint {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: var(--text-secondary);
-            white-space: nowrap;
-        }
-
-        .ba-drag-hint i {
-            font-size: 1.05rem;
-            color: var(--accent-hover);
-        }
-
         .ba-stage {
             position: relative;
             width: 100%;
@@ -869,13 +846,19 @@
         }
 
         .ba-pill {
+            position: absolute;
+            bottom: 16px;
+            z-index: 7;
             font-family: inherit;
-            font-size: 0.86rem;
+            font-size: 0.84rem;
             font-weight: 800;
-            padding: 0.48rem 1.05rem;
+            padding: 0.44rem 1rem;
             border-radius: 999px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.34);
             cursor: pointer;
-            transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+            transition: transform 0.2s ease, filter 0.2s ease;
             white-space: nowrap;
         }
 
@@ -884,26 +867,18 @@
             filter: brightness(1.08);
         }
 
-        .ba-pill.before-pill {
-            background: var(--danger-soft);
-            color: var(--danger);
-            border: 1.5px solid var(--danger-border);
-        }
-
-        .ba-pill.before-pill.is-active {
-            border-color: var(--danger);
-            box-shadow: 0 0 18px rgba(248, 113, 113, 0.28);
-        }
-
         .ba-pill.after-pill {
-            background: var(--accent-soft);
-            color: var(--accent-hover);
-            border: 1.5px solid var(--border-strong);
+            left: 16px;
+            background: rgba(6, 20, 13, 0.90);
+            color: #4ADE80;
+            border: 1.5px solid rgba(34, 197, 94, 0.65);
         }
 
-        .ba-pill.after-pill.is-active {
-            border-color: var(--accent);
-            box-shadow: 0 0 18px rgba(34, 197, 94, 0.32);
+        .ba-pill.before-pill {
+            right: 16px;
+            background: rgba(24, 24, 27, 0.88);
+            color: #FCA5A5;
+            border: 1.5px solid rgba(248, 113, 113, 0.55);
         }
 
         .ba-range {
@@ -923,81 +898,18 @@
             outline-offset: 4px;
         }
 
-        .ba-mobile-stack {
-            display: none;
-        }
-
-        .ba-mob-card {
-            border-radius: 18px;
-            overflow: hidden;
-            background: var(--surface);
-            border: 1.5px solid var(--border);
-            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
-        }
-
-        .ba-mob-card.is-before {
-            border-color: var(--danger-border);
-        }
-
-        .ba-mob-card.is-after {
-            border-color: var(--border-strong);
-            box-shadow: 0 20px 50px rgba(34, 197, 94, 0.16);
-        }
-
-        .ba-mob-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.6rem;
-            padding: 0.72rem 1rem;
-            font-size: 0.88rem;
-            font-weight: 800;
-            border-bottom: 1px solid var(--border-subtle);
-        }
-
-        .ba-mob-card.is-before .ba-mob-head {
-            background: var(--danger-soft);
-            color: var(--danger);
-        }
-
-        .ba-mob-card.is-after .ba-mob-head {
-            background: var(--accent-soft);
-            color: var(--accent-hover);
-        }
-
-        .ba-mob-card img {
-            width: 100%;
-            height: auto;
-            display: block;
-            background: #FFFFFF;
-        }
-
-        .ba-mob-vs {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.65rem;
-            margin: 0.9rem 0;
-            color: var(--accent-hover);
-            font-size: 0.85rem;
-            font-weight: 800;
-        }
-
-        .ba-mob-vs::before,
-        .ba-mob-vs::after {
-            content: "";
-            height: 1px;
-            flex: 1;
-            background: var(--border);
-        }
-
         @media (max-width: 720px) {
-            .ba-desktop { display: none; }
-            .ba-mobile-stack {
-                display: block;
-                max-width: 356px;
-                margin: 0 auto;
-            }
+            .ba-wrap { max-width: 390px; }
+            .ba-stage { aspect-ratio: 348 / 702; border-radius: 18px; }
+        }
+
+        @media (max-width: 600px) {
+            .ba-stage { border-radius: 16px; }
+            .ba-grab { width: 34px; }
+            .ba-handle { width: 46px; height: 46px; font-size: 1rem; }
+            .ba-pill { font-size: 0.74rem; padding: 0.34rem 0.75rem; bottom: 10px; }
+            .ba-pill.after-pill { left: 10px; }
+            .ba-pill.before-pill { right: 10px; }
         }
 
         .compare-grid {
@@ -1953,54 +1865,33 @@
                 <p class="section-sub">الفرق على نفس المنتج بالظبط بين الصفحة العادية على EasyOrders وبين الصفحة المبنية بالكود.</p>
             </div>
 
-            <!-- Interactive Before / After Comparison (Desktop Slider + Mobile Stacked Cards) -->
+            <!-- Interactive Before / After Comparison Slider -->
             <div class="ba-wrap" data-reveal="zoom">
-                <!-- Desktop Interactive Slider -->
-                <div class="ba-desktop">
-                    <div class="ba-toolbar">
-                        <button type="button" class="ba-pill before-pill" id="baSnapBefore">✕ الشكل العادي على EasyOrders</button>
-                        <span class="ba-drag-hint"><i class="bx bx-move-horizontal"></i> اسحب الفاصل للمقارنة</span>
-                        <button type="button" class="ba-pill after-pill" id="baSnapAfter">✓ صفحة هبوط بالكود</button>
-                    </div>
-
-                    <div class="ba-stage" id="baStage" style="--ba-pos: 50%;">
-                        <div class="ba-layer ba-after">
+                <div class="ba-stage" id="baStage" style="--ba-pos: 50%;">
+                    <div class="ba-layer ba-after">
+                        <picture>
+                            <source media="(max-width: 720px)" srcset="images/landing-previews/compare-after-mobile.jpg">
                             <img src="images/landing-previews/compare-after.jpg" alt="صفحة هبوط مخصصة بالكود لمنتج بوكس عثمان" draggable="false" loading="eager">
-                        </div>
-                        <div class="ba-layer ba-before">
+                        </picture>
+                    </div>
+                    <div class="ba-layer ba-before">
+                        <picture>
+                            <source media="(max-width: 720px)" srcset="images/landing-previews/compare-before-mobile.jpg">
                             <img src="images/landing-previews/compare-before.jpg" alt="الشكل التقليدي العادي على EasyOrders لمنتج بوكس عثمان" draggable="false" loading="eager">
-                        </div>
+                        </picture>
+                    </div>
 
-                        <input type="range" min="4" max="96" value="50" class="ba-range" id="baRange" aria-label="سلايدر المقارنة بين الصفحة التقليدية والصفحة المبنية بالكود">
+                    <input type="range" min="4" max="96" value="50" class="ba-range" id="baRange" aria-label="سلايدر المقارنة بين الصفحة التقليدية والصفحة المبنية بالكود">
 
-                        <div class="ba-grab" id="baGrab" aria-hidden="true">
-                            <div class="ba-divider"></div>
-                            <div class="ba-handle">
-                                <i class="bx bx-chevron-left"></i><i class="bx bx-chevron-right"></i>
-                            </div>
+                    <div class="ba-grab" id="baGrab" aria-hidden="true">
+                        <div class="ba-divider"></div>
+                        <div class="ba-handle">
+                            <i class="bx bx-chevron-left"></i><i class="bx bx-chevron-right"></i>
                         </div>
                     </div>
-                </div>
 
-                <!-- Mobile Full-Width Crisp Stacked Comparison Cards -->
-                <div class="ba-mobile-stack">
-                    <figure class="ba-mob-card is-before">
-                        <figcaption class="ba-mob-head">
-                            <span>✕ الشكل العادي على EasyOrders</span>
-                            <span style="font-size:0.74rem;opacity:0.85;">قبل</span>
-                        </figcaption>
-                        <img src="images/landing-previews/compare-before-mobile.jpg" alt="الشكل التقليدي العادي على EasyOrders لمنتج بوكس عثمان على الموبايل" loading="lazy">
-                    </figure>
-
-                    <div class="ba-mob-vs"><span>بعد التطوير بالكود</span></div>
-
-                    <figure class="ba-mob-card is-after">
-                        <figcaption class="ba-mob-head">
-                            <span>✓ صفحة هبوط بالكود</span>
-                            <span style="font-size:0.74rem;opacity:0.9;">بعد</span>
-                        </figcaption>
-                        <img src="images/landing-previews/compare-after-mobile.jpg" alt="صفحة هبوط مخصصة بالكود لمنتج بوكس عثمان على الموبايل" loading="lazy">
-                    </figure>
+                    <button type="button" class="ba-pill after-pill" id="baSnapAfter">✓ صفحة بالكود</button>
+                    <button type="button" class="ba-pill before-pill" id="baSnapBefore">✕ الشكل العادي</button>
                 </div>
             </div>
 

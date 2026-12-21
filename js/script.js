@@ -1444,6 +1444,334 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     initPortfolioVideos();
+
+    // ==========================================
+    // Elyumn 3D Reel Carousel (Auto-Advance + Arrows + Swipe + Sync Progress Bar)
+    // ==========================================
+    function initElyumnReelCarousel() {
+        const stage = document.getElementById('elyumn-reel-stage');
+        if (!stage) return;
+
+        const slides = Array.from(stage.querySelectorAll('.elyumn-reel-slide'));
+        const dots = Array.from(stage.querySelectorAll('.elyumn-reel-dot'));
+        const prevBtn = stage.querySelector('.elyumn-reel-prev');
+        const nextBtn = stage.querySelector('.elyumn-reel-next');
+        const counterEl = stage.querySelector('.elyumn-counter-current');
+        const ambientLayers = Array.from(stage.querySelectorAll('.elyumn-ambient-layer'));
+        const parentAccordion = stage.closest('.campaign-accordion-item');
+        const industryAccordion = stage.closest('.industry-accordion-item');
+
+        const total = slides.length;
+        if (!total) return;
+
+        let activeIndex = 0;
+        let activeAmbientIdx = 0;
+        let isStageVisible = false;
+        let isVideoPlaying = false;
+
+        function pad2(n) {
+            return String(n).padStart(2, '0');
+        }
+
+        function isContainerOpen() {
+            const campOpen = !parentAccordion || parentAccordion.classList.contains('active');
+            const indOpen = !industryAccordion || industryAccordion.classList.contains('active');
+            return campOpen && indOpen;
+        }
+
+        function pauseOtherVideos(keepSlide) {
+            slides.forEach(slide => {
+                if (slide === keepSlide) return;
+                const v = slide.querySelector('.portfolio-video');
+                if (v && !v.paused) {
+                    v.pause();
+                }
+            });
+        }
+
+        function updateAutoState() {
+            const shouldRun = !prefersReducedMotion && isStageVisible && isContainerOpen() && !isVideoPlaying;
+            stage.classList.toggle('is-auto-running', shouldRun);
+            stage.classList.toggle('is-paused', isVideoPlaying);
+        }
+
+        function restartDotProgress() {
+            if (prefersReducedMotion) return;
+            const activeDot = dots[activeIndex];
+            if (!activeDot) return;
+            const fill = activeDot.querySelector('.elyumn-reel-dot-fill');
+            if (!fill) return;
+            fill.style.animation = 'none';
+            void fill.offsetWidth;
+            fill.style.animation = '';
+        }
+
+        function updateAmbient(posterUrl) {
+            if (ambientLayers.length < 2 || !posterUrl) return;
+            const nextLayerIdx = activeAmbientIdx === 0 ? 1 : 0;
+            const currentLayer = ambientLayers[activeAmbientIdx];
+            const nextLayer = ambientLayers[nextLayerIdx];
+            nextLayer.style.backgroundImage = `url('${posterUrl}')`;
+            nextLayer.classList.add('is-active');
+            currentLayer.classList.remove('is-active');
+            activeAmbientIdx = nextLayerIdx;
+        }
+
+        function render(idx, options = {}) {
+            const normalized = ((idx % total) + total) % total;
+            const changed = normalized !== activeIndex || options.force;
+            activeIndex = normalized;
+
+            slides.forEach((slide, i) => {
+                let diff = i - activeIndex;
+                if (diff > total / 2) diff -= total;
+                if (diff < -total / 2) diff += total;
+
+                let offset = 'far';
+                if (diff === 0) offset = '0';
+                else if (diff === 1) offset = '1';
+                else if (diff === -1) offset = '-1';
+                else if (diff === 2) offset = '2';
+                else if (diff === -2) offset = '-2';
+
+                slide.setAttribute('data-offset', offset);
+                slide.setAttribute('aria-hidden', offset === '0' ? 'false' : 'true');
+
+                // Show native video controls ONLY on the active center slide
+                const vid = slide.querySelector('.portfolio-video');
+                if (vid) {
+                    if (offset === '0') {
+                        vid.setAttribute('controls', '');
+                    } else {
+                        vid.removeAttribute('controls');
+                    }
+                }
+            });
+
+            dots.forEach((dot, i) => {
+                const isActive = i === activeIndex;
+                dot.classList.toggle('is-active', isActive);
+                dot.setAttribute('aria-current', isActive ? 'true' : 'false');
+            });
+
+            if (counterEl) counterEl.textContent = pad2(activeIndex + 1);
+
+            if (changed) {
+                const activeSlide = slides[activeIndex];
+                pauseOtherVideos(activeSlide);
+                updateAmbient(activeSlide.getAttribute('data-poster'));
+                // Reset playing state when leaving a video slide
+                const activeVid = activeSlide.querySelector('.portfolio-video');
+                isVideoPlaying = Boolean(activeVid && !activeVid.paused);
+                updateAutoState();
+                restartDotProgress();
+            }
+        }
+
+        // Controls
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => render(activeIndex - 1));
+        }
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => render(activeIndex + 1));
+        }
+
+        dots.forEach((dot, i) => {
+            dot.addEventListener('click', () => render(i));
+            const fill = dot.querySelector('.elyumn-reel-dot-fill');
+            if (fill) {
+                fill.addEventListener('animationend', () => {
+                    if (dot.classList.contains('is-active') && !isVideoPlaying && isContainerOpen() && isStageVisible) {
+                        render(activeIndex + 1);
+                    }
+                });
+            }
+        });
+
+        slides.forEach((slide, i) => {
+            const peekBtn = slide.querySelector('.elyumn-peek-btn');
+            if (peekBtn) {
+                peekBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (suppressNextClick) {
+                        suppressNextClick = false;
+                        return;
+                    }
+                    render(i);
+                });
+            }
+            const video = slide.querySelector('.portfolio-video');
+            if (video) {
+                video.addEventListener('play', () => {
+                    isVideoPlaying = true;
+                    updateAutoState();
+                });
+                video.addEventListener('pause', () => {
+                    const anyPlaying = slides.some(s => {
+                        const v = s.querySelector('.portfolio-video');
+                        return v && !v.paused;
+                    });
+                    isVideoPlaying = anyPlaying;
+                    updateAutoState();
+                });
+                video.addEventListener('ended', () => {
+                    isVideoPlaying = false;
+                    updateAutoState();
+                    restartDotProgress();
+                });
+            }
+        });
+
+        // Keyboard navigation when focused inside carousel
+        stage.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                render(activeIndex - 1);
+            } else if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                render(activeIndex + 1);
+            }
+        });
+
+        // Unified Mouse Drag + Touch Swipe support via Pointer Events
+        let suppressNextClick = false;
+        const viewport = stage.querySelector('.elyumn-reel-viewport');
+        if (viewport) {
+            let dragStartX = 0;
+            let dragStartY = 0;
+            let isPointerDown = false;
+            let didDrag = false;
+            let activePointerId = null;
+
+            function onPointerDown(e) {
+                // Only left mouse button or touch/pen; skip native video control drags on active center video
+                if (e.pointerType === 'mouse' && e.button !== 0) return;
+                if (e.target.closest('video')) {
+                    const parentSlide = e.target.closest('.elyumn-reel-slide');
+                    if (parentSlide && parentSlide.getAttribute('data-offset') === '0') {
+                        return;
+                    }
+                }
+                isPointerDown = true;
+                didDrag = false;
+                dragStartX = e.clientX;
+                dragStartY = e.clientY;
+                activePointerId = e.pointerId;
+                if (e.pointerType === 'mouse') {
+                    viewport.classList.add('is-dragging');
+                }
+            }
+
+            function onPointerMove(e) {
+                if (!isPointerDown || e.pointerId !== activePointerId) return;
+                const dx = e.clientX - dragStartX;
+                const dy = e.clientY - dragStartY;
+                if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
+                    didDrag = true;
+                }
+            }
+
+            function onPointerEnd(e) {
+                if (!isPointerDown || e.pointerId !== activePointerId) return;
+                const dx = dragStartX - e.clientX;
+                const dy = Math.abs(dragStartY - e.clientY);
+                isPointerDown = false;
+                activePointerId = null;
+                viewport.classList.remove('is-dragging');
+
+                if (didDrag && Math.abs(dx) > 40 && dy < 120) {
+                    suppressNextClick = true;
+                    setTimeout(() => { suppressNextClick = false; }, 120);
+                    if (dx > 0) render(activeIndex + 1);
+                    else render(activeIndex - 1);
+                }
+            }
+
+            viewport.addEventListener('pointerdown', onPointerDown, { passive: true });
+            window.addEventListener('pointermove', onPointerMove, { passive: true });
+            window.addEventListener('pointerup', onPointerEnd, { passive: true });
+            window.addEventListener('pointercancel', onPointerEnd, { passive: true });
+
+            // Also support horizontal wheel / trackpad swipe smoothly (throttled)
+            let wheelLocked = false;
+            viewport.addEventListener('wheel', (e) => {
+                if (Math.abs(e.deltaX) > 22 && Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+                    e.preventDefault();
+                    if (wheelLocked) return;
+                    wheelLocked = true;
+                    if (e.deltaX > 0) render(activeIndex + 1);
+                    else render(activeIndex - 1);
+                    setTimeout(() => { wheelLocked = false; }, 520);
+                }
+            }, { passive: false });
+        }
+
+        // Scroll-entrance fan-in reveal (plays once when Elyumn accordion is open and stage enters viewport)
+        let hasRevealed = prefersReducedMotion;
+        if (!prefersReducedMotion) {
+            stage.classList.add('is-armed');
+        } else {
+            stage.classList.add('is-revealed');
+        }
+
+        function triggerEntranceReveal() {
+            if (hasRevealed || !isContainerOpen()) return;
+            hasRevealed = true;
+            stage.classList.remove('is-armed');
+            void stage.offsetWidth;
+            stage.classList.add('is-revealed', 'is-entering');
+            setTimeout(() => {
+                stage.classList.remove('is-entering');
+            }, 1750);
+        }
+
+        // Only auto-advance while carousel is visible in viewport AND accordion is open
+        if ('IntersectionObserver' in window) {
+            const stageObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    isStageVisible = entry.isIntersecting;
+                    if (entry.isIntersecting && isContainerOpen()) {
+                        triggerEntranceReveal();
+                    }
+                    updateAutoState();
+                });
+            }, { threshold: 0.18 });
+            stageObserver.observe(stage);
+        } else {
+            isStageVisible = true;
+            triggerEntranceReveal();
+        }
+
+        // Re-check auto state & entrance reveal when parent accordions expand/collapse
+        [parentAccordion, industryAccordion].forEach(acc => {
+            if (!acc) return;
+            const header = acc.querySelector('.campaign-accordion-header, .industry-accordion-header');
+            if (header) {
+                header.addEventListener('click', () => {
+                    setTimeout(() => {
+                        if (isContainerOpen()) {
+                            const rect = stage.getBoundingClientRect();
+                            const vh = window.innerHeight || document.documentElement.clientHeight;
+                            if (rect.top < vh && rect.bottom > 0) {
+                                isStageVisible = true;
+                                triggerEntranceReveal();
+                            }
+                        }
+                        updateAutoState();
+                        if (isContainerOpen() && isStageVisible && !isVideoPlaying) {
+                            restartDotProgress();
+                        }
+                    }, 90);
+                });
+            }
+        });
+
+        // Initial placement (keep initial ambient poster matching index 0 without double fade)
+        render(0, { force: false });
+        updateAutoState();
+    }
+
+    initElyumnReelCarousel();
         initThankYouFlicker();
 
 });

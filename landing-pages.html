@@ -1435,14 +1435,13 @@
         }
 
         .pricing-payments {
-            margin-top: 1.15rem;
-            padding-top: 1rem;
+            margin-top: 1.25rem;
+            padding-top: 1.1rem;
             border-top: 1px dashed var(--border);
             display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 0.65rem;
+            gap: 0.7rem;
         }
 
         .payments-label {
@@ -1451,13 +1450,21 @@
             color: var(--text-secondary);
         }
 
+        .pay-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+        }
+
         .pay-badge {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            height: 44px;
-            padding: 6px 16px;
-            border-radius: 12px;
+            height: 40px;
+            padding: 6px 14px;
+            border-radius: 10px;
             background: #FFFFFF;
             border: 1px solid rgba(255, 255, 255, 0.22);
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
@@ -1466,22 +1473,51 @@
         .pay-badge img {
             height: 100%;
             width: auto;
-            max-width: 112px;
+            max-width: 72px;
             object-fit: contain;
             display: block;
         }
 
         .pay-badge.instapay {
-            padding: 4px 14px;
+            padding: 4px 12px;
         }
 
-        .pay-badge.vfcash {
-            padding: 6px 14px;
+        .pay-wallets-group {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            height: 40px;
+            padding: 5px 14px;
+            border-radius: 10px;
+            background: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+            color: #18181B;
+            font-size: 0.82rem;
+            font-weight: 800;
         }
 
-        :root[data-theme="light"] .pay-badge {
+        .pay-wallets-group img {
+            height: 24px;
+            width: auto;
+            max-width: 44px;
+            object-fit: contain;
+            display: block;
+        }
+
+        :root[data-theme="light"] .pay-badge,
+        :root[data-theme="light"] .pay-wallets-group {
             border-color: rgba(20, 25, 22, 0.12);
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        @media (max-width: 520px) {
+            .pay-wallets-group {
+                height: auto;
+                padding: 7px 12px;
+            }
         }
 
         /* 8. FAQ Accordion */
@@ -2113,12 +2149,27 @@
 
                     <div class="pricing-payments" aria-label="طرق الدفع المتاحة">
                         <span class="payments-label">الدفع متاح عبر:</span>
-                        <span class="pay-badge instapay" title="InstaPay">
-                            <img src="images/payments/instapay.webp" alt="InstaPay" loading="lazy">
-                        </span>
-                        <span class="pay-badge vfcash" title="Vodafone Cash">
-                            <img src="images/payments/vodafone-cash.webp" alt="Vodafone Cash" loading="lazy">
-                        </span>
+                        <div class="pay-row">
+                            <span class="pay-badge instapay" title="InstaPay">
+                                <img src="images/payments/instapay.webp" alt="InstaPay" loading="lazy">
+                            </span>
+                            <span class="pay-badge" title="Visa">
+                                <img src="images/payments/visa.svg" alt="Visa" loading="lazy">
+                            </span>
+                            <span class="pay-badge" title="Mastercard">
+                                <img src="images/payments/mastercard.svg" alt="Mastercard" loading="lazy">
+                            </span>
+                            <span class="pay-badge" title="Meeza">
+                                <img src="images/payments/meeza.svg" alt="Meeza" loading="lazy">
+                            </span>
+                        </div>
+                        <div class="pay-wallets-group" title="المحافظ الإلكترونية">
+                            <span>المحافظ الإلكترونية</span>
+                            <img src="images/payments/vodafone.svg" alt="Vodafone Cash" title="Vodafone Cash" loading="lazy">
+                            <img src="images/payments/eand.svg" alt="Etisalat Cash" title="Etisalat Cash" loading="lazy">
+                            <img src="images/payments/orange.svg" alt="Orange Cash" title="Orange Cash" loading="lazy">
+                            <img src="images/payments/we.svg" alt="WE Pay" title="WE Pay" loading="lazy">
+                        </div>
                     </div>
                 </div>
             </div>
@@ -2291,6 +2342,7 @@
 
             // Dual-Row Horizontal Marquee Data
             const row1Items = [
+                { title: 'كرسي الصلاة القابل للطي', cat: 'مستلزمات صلاة ومنزل', thumb: 'images/landing-previews/chair.jpg', url: 'landing-pages/Chair.html' },
                 { title: 'بوكس عثمان — المصحف المظلل', cat: 'هدايا إسلامية مخصصة', thumb: 'images/landing-previews/othman-box.jpg', url: 'landing-pages/Othman-Box.html' },
                 { title: 'Parishia Star Gel — جل سم النحل', cat: 'صحة وعناية بالمفاصل', thumb: 'images/landing-previews/parishia-star-gel.jpg', url: 'landing-pages/Parishia-Star-Gel.html' },
                 { title: 'محراب الصلاة الذهبي', cat: 'ديكور منزلي إسلامي', thumb: 'images/landing-previews/golden-mihrab.jpg', url: 'landing-pages/Golden-Mihrab.html' },
@@ -2301,6 +2353,7 @@
             ];
 
             const row2Items = [
+                { title: 'عروسة كوتي بوتي — بوكس هدايا', cat: 'هدايا وعرائس', thumb: 'images/landing-previews/doll-landing.jpg', url: 'landing-pages/doll-landing.html' },
                 { title: 'Arc Shoes — أحذية رجالي كاجوال', cat: 'أحذية وموضة رجالي', thumb: 'images/landing-previews/arc-shoes.jpg', url: 'landing-pages/Arc%20Shose.html' },
                 { title: 'طقم مفارش مكرمية هاند ميد', cat: 'ديكور منزلي بوهو', thumb: 'images/landing-previews/macrame.jpg', url: 'landing-pages/macrame.html' },
                 { title: 'خزنة المفاتيح الجدارية برقم سري', cat: 'أمان وأدوات منزلية', thumb: 'images/landing-previews/key-lock-box.jpg', url: 'landing-pages/Key-Lock-Box.html' },

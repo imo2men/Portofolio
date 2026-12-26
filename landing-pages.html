@@ -170,72 +170,191 @@
             color: var(--text-secondary);
         }
 
-        /* Header */
+        /* Header — Floating Pill Navbar */
         .topbar {
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(6, 13, 10, 0.86);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border-bottom: 1px solid var(--border);
+            padding: 16px 1.25rem 0;
+            background: transparent;
+            pointer-events: none;
+            transition: padding 0.38s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        :root[data-theme="light"] .topbar {
-            background: rgba(250, 247, 242, 0.90);
+        .topbar.scrolled {
+            padding-top: 10px;
         }
 
         .topbar-inner {
+            pointer-events: auto;
+            width: 100%;
+            max-width: 1060px;
+            margin: 0 auto;
+            height: 62px;
+            padding: 0 11px 0 10px;
+            border-radius: 999px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            height: 70px;
-            gap: 1rem;
+            gap: 0.65rem;
+            background: rgba(11, 26, 18, 0.82);
+            backdrop-filter: blur(20px) saturate(140%);
+            -webkit-backdrop-filter: blur(20px) saturate(140%);
+            border: 1px solid rgba(74, 222, 128, 0.34);
+            box-shadow:
+                0 14px 38px rgba(0, 0, 0, 0.48),
+                0 0 24px rgba(34, 197, 94, 0.10),
+                inset 0 1px 0 rgba(255, 255, 255, 0.10);
+            transition:
+                max-width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                height 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                padding 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                background 0.35s ease,
+                border-color 0.35s ease,
+                box-shadow 0.35s ease;
         }
 
-        .brand {
+        .topbar.scrolled .topbar-inner {
+            max-width: 900px;
+            height: 54px;
+            gap: 0.45rem;
+            padding: 0 9px 0 8px;
+            background: rgba(8, 20, 14, 0.93);
+            border-color: rgba(34, 197, 94, 0.48);
+            box-shadow:
+                0 16px 46px rgba(0, 0, 0, 0.65),
+                0 0 32px rgba(34, 197, 94, 0.16),
+                inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        :root[data-theme="light"] .topbar-inner {
+            background: rgba(255, 255, 255, 0.88);
+            border-color: rgba(20, 25, 22, 0.14);
+            box-shadow: 0 10px 30px rgba(18, 23, 20, 0.10);
+        }
+
+        :root[data-theme="light"] .topbar.scrolled .topbar-inner {
+            background: rgba(255, 255, 255, 0.96);
+            border-color: rgba(22, 163, 74, 0.38);
+            box-shadow: 0 14px 38px rgba(18, 23, 20, 0.14);
+        }
+
+        .brand.logo {
             display: inline-flex;
             align-items: center;
-            gap: 0.65rem;
-            font-family: 'Inter', 'Cairo', sans-serif;
-            font-weight: 700;
-            font-size: 1.05rem;
+            gap: 0.32rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 800;
+            font-size: 1.12rem;
             direction: ltr;
+            unicode-bidi: isolate;
+            flex-direction: row;
             flex-shrink: 0;
+            text-decoration: none;
+            transition: transform 0.3s ease;
         }
 
-        .brand-avatar {
-            width: 38px;
-            height: 38px;
+        .brand.logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-circle {
+            color: #4ADE80;
+            background: radial-gradient(circle at 30% 25%, rgba(74, 222, 128, 0.24), rgba(10, 30, 19, 0.95) 72%);
+            border: 1.5px solid rgba(74, 222, 128, 0.62);
+            box-shadow:
+                0 0 18px rgba(34, 197, 94, 0.26),
+                inset 0 1px 0 rgba(255, 255, 255, 0.16);
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             border-radius: 50%;
-            object-fit: cover;
-            border: 1.5px solid var(--border-strong);
+            font-size: 0.92rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            line-height: 1;
+            flex-shrink: 0;
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, width 0.35s ease, height 0.35s ease, font-size 0.35s ease;
         }
 
-        .brand-sub {
-            font-family: 'Cairo', sans-serif;
-            font-size: 0.76rem;
-            font-weight: 600;
-            color: var(--text-secondary);
-            display: block;
-            line-height: 1.1;
+        .brand.logo:hover .logo-circle {
+            border-color: #4ADE80;
+            box-shadow:
+                0 0 24px rgba(34, 197, 94, 0.42),
+                inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        }
+
+        :root[data-theme="light"] .logo-circle {
+            background: linear-gradient(135deg, rgba(22, 163, 74, 0.14) 0%, rgba(22, 163, 74, 0.06) 100%);
+            color: #15803D;
+            border-color: rgba(22, 163, 74, 0.52);
+            box-shadow:
+                0 4px 14px rgba(22, 163, 74, 0.14),
+                inset 0 1px 0 rgba(255, 255, 255, 0.72);
+        }
+
+        .logo-text {
+            color: var(--text-primary);
+            font-size: 1.12rem;
+            font-weight: 800;
+            max-width: 120px;
+            opacity: 1;
+            overflow: hidden;
+            display: inline-block;
+            white-space: nowrap;
+            transition: color 0.3s ease, max-width 0.4s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease, margin-left 0.4s ease;
+        }
+
+        .topbar.scrolled .logo-circle {
+            width: 36px;
+            height: 36px;
+            font-size: 0.86rem;
+        }
+
+        .topbar.scrolled .logo-text {
+            max-width: 0;
+            opacity: 0;
+            margin-left: -0.32rem;
         }
 
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 0.35rem;
+            gap: 0.18rem;
             list-style: none;
+            min-width: 0;
         }
 
         .nav-links a {
-            font-size: 0.88rem;
+            font-size: 0.85rem;
             font-weight: 700;
             color: var(--text-secondary);
-            padding: 0.42rem 0.78rem;
-            border-radius: 9px;
-            transition: color 0.2s, background 0.2s;
+            padding: 0.38rem 0.68rem;
+            border-radius: 999px;
+            transition: color 0.2s, background 0.2s, padding 0.3s ease, font-size 0.3s ease;
             white-space: nowrap;
+        }
+
+        .topbar.scrolled .nav-links {
+            gap: 0.12rem;
+        }
+
+        .topbar.scrolled .nav-links a {
+            font-size: 0.82rem;
+            padding: 0.34rem 0.6rem;
+        }
+
+        .topbar.scrolled .icon-btn {
+            width: 36px;
+            height: 36px;
+            font-size: 1.08rem;
+        }
+
+        .topbar.scrolled .btn-primary.btn-sm {
+            font-size: 0.83rem;
+            padding: 0.38rem 0.94rem;
         }
 
         .nav-links a:hover,
@@ -251,9 +370,10 @@
 
         /* Scroll Progress Bar */
         .scroll-progress {
-            position: absolute;
-            bottom: 0;
+            position: fixed;
+            top: 0;
             right: 0;
+            z-index: 120;
             height: 2.5px;
             width: 0%;
             background: linear-gradient(270deg, #4ADE80 0%, #22C55E 60%, #FACC15 100%);
@@ -458,16 +578,16 @@
         }
 
         .icon-btn {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
             border: 1px solid var(--border);
             background: var(--glass-bg);
             color: var(--text-primary);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             cursor: pointer;
             transition: border-color 0.2s, transform 0.2s;
         }
@@ -483,14 +603,20 @@
 
         .mobile-nav {
             display: none;
-            border-top: 1px solid var(--border);
-            background: rgba(6, 13, 10, 0.96);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            pointer-events: auto;
+            max-width: 1020px;
+            margin: 8px auto 0;
+            border-radius: 22px;
+            border: 1px solid var(--border-strong);
+            background: rgba(8, 20, 14, 0.96);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.58);
         }
 
         :root[data-theme="light"] .mobile-nav {
-            background: rgba(250, 247, 242, 0.98);
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 18px 42px rgba(18, 23, 20, 0.14);
         }
 
         .mobile-nav.open {
@@ -553,10 +679,42 @@
         }
 
         .btn-primary.btn-sm {
-            font-size: 0.88rem;
-            padding: 0.56rem 1.1rem;
-            border-radius: 10px;
-            box-shadow: none;
+            font-size: 0.86rem;
+            padding: 0.46rem 1.06rem;
+            border-radius: 999px;
+            background: radial-gradient(circle at 30% 25%, rgba(74, 222, 128, 0.24), rgba(10, 30, 19, 0.95) 72%);
+            color: #4ADE80;
+            border: 1.5px solid rgba(74, 222, 128, 0.62);
+            box-shadow:
+                0 0 18px rgba(34, 197, 94, 0.26),
+                inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        }
+
+        .btn-primary.btn-sm:hover {
+            background: radial-gradient(circle at 30% 25%, rgba(74, 222, 128, 0.36), rgba(12, 38, 24, 0.97) 72%);
+            border-color: #4ADE80;
+            color: #86EFAC;
+            box-shadow:
+                0 0 26px rgba(34, 197, 94, 0.42),
+                inset 0 1px 0 rgba(255, 255, 255, 0.24);
+            transform: translateY(-1px);
+            filter: none;
+        }
+
+        :root[data-theme="light"] .btn-primary.btn-sm {
+            background: linear-gradient(135deg, rgba(22, 163, 74, 0.14) 0%, rgba(22, 163, 74, 0.06) 100%);
+            color: #15803D;
+            border-color: rgba(22, 163, 74, 0.52);
+            box-shadow:
+                0 4px 14px rgba(22, 163, 74, 0.14),
+                inset 0 1px 0 rgba(255, 255, 255, 0.72);
+        }
+
+        :root[data-theme="light"] .btn-primary.btn-sm:hover {
+            background: linear-gradient(135deg, rgba(22, 163, 74, 0.22) 0%, rgba(22, 163, 74, 0.11) 100%);
+            color: #14532D;
+            border-color: #16A34A;
+            box-shadow: 0 6px 18px rgba(22, 163, 74, 0.22);
         }
 
         .btn-secondary {
@@ -1804,14 +1962,19 @@
         }
 
         @media (max-width: 600px) {
-            .topbar-inner { height: 64px; gap: 0.5rem; }
-            .brand { gap: 0.5rem; font-size: clamp(0.86rem, 3.8vw, 1rem); min-width: 0; }
-            .brand-avatar { width: 34px; height: 34px; }
-            .brand-sub { font-size: 0.72rem; }
-            .topbar-actions { gap: 0.42rem; }
-            .icon-btn { width: 38px; height: 38px; font-size: 1.15rem; }
+            .topbar { padding: 10px 0.75rem 0; }
+            .topbar.scrolled { padding-top: 8px; }
+            .topbar-inner { height: 56px; padding: 0 9px 0 8px; gap: 0.45rem; }
+            .topbar.scrolled .topbar-inner { height: 52px; padding: 0 8px 0 8px; }
+            .brand.logo { gap: 0.28rem; font-size: 1.04rem; }
+            .logo-circle { width: 38px; height: 38px; font-size: 0.88rem; }
+            .logo-text { font-size: 1.04rem; }
+            .topbar.scrolled .logo-circle { width: 34px; height: 34px; font-size: 0.82rem; }
+            .topbar.scrolled .logo-text { margin-left: -0.28rem; }
+            .topbar-actions { gap: 0.4rem; }
+            .icon-btn { width: 36px; height: 36px; font-size: 1.12rem; }
             .btn-primary.btn-sm span { display: none; }
-            .btn-primary.btn-sm { padding: 0.5rem 0.7rem; font-size: 1.15rem; }
+            .btn-primary.btn-sm { padding: 0; width: 36px; height: 36px; border-radius: 50%; font-size: 1.15rem; }
             .mq__item { width: 286px; flex: 0 0 286px; }
             .device-switch { display: none; }
             .floating-wa { width: 52px; height: 52px; font-size: 1.65rem; bottom: 16px; left: 16px; }
@@ -1834,12 +1997,8 @@
     <header class="topbar">
         <div class="scroll-progress" id="scrollProgress"></div>
         <div class="container topbar-inner">
-            <a href="#top" class="brand">
-                <img src="images/profile.webp" alt="Mo'men Mohamed" class="brand-avatar">
-                <div>
-                    Mo'men Mohamed
-                    <span class="brand-sub">صفحات هبوط EasyOrders</span>
-                </div>
+            <a href="#top" class="brand logo" aria-label="Mo'men">
+                <span class="logo-circle">Mo'</span><span class="logo-text">men</span>
             </a>
 
             <ul class="nav-links">
@@ -2707,12 +2866,17 @@
             }
 
             // Continuous Scroll-Linked Effects (Progress Bar + Parallax Orbs + 3-Step Line + Nav Spy)
+            const topbarEl = document.querySelector('.topbar');
             let scrollTicking = false;
             function onScrollFrame() {
                 scrollTicking = false;
                 const scrollY = window.scrollY || window.pageYOffset || 0;
                 const docHeight = document.documentElement.scrollHeight - window.innerHeight;
                 const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollY / docHeight) * 100)) : 0;
+
+                if (topbarEl) {
+                    topbarEl.classList.toggle('scrolled', scrollY > 40);
+                }
 
                 if (progressBar) {
                     progressBar.style.width = pct.toFixed(2) + '%';

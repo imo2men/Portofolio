@@ -356,9 +356,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (themeToggle) {
-        themeToggle.addEventListener('click', () => {
-            const currentTheme = html.getAttribute('data-theme');
-            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        let activeThemeTransition = null;
+        let themeCleanupTimer = null;
+
+        const applyThemeChange = (newTheme) => {
             html.setAttribute('data-theme', newTheme);
             try {
                 localStorage.setItem('theme', newTheme);
@@ -367,6 +368,102 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             refreshThemeIcon(newTheme);
             refreshFavicon(newTheme);
+
+            themeToggle.classList.remove('is-switching');
+            void themeToggle.offsetWidth;
+            themeToggle.classList.add('is-switching');
+        };
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme') || 'dark';
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            if (prefersReduced) {
+                applyThemeChange(newTheme);
+                return;
+            }
+
+            const rect = themeToggle.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+            const endRadius = Math.hypot(
+                Math.max(x, window.innerWidth - x),
+                Math.max(y, window.innerHeight - y)
+            );
+
+            // Native View Transitions API: crisp circular reveal expanding from the button
+            if (typeof document.startViewTransition === 'function') {
+                if (activeThemeTransition && typeof activeThemeTransition.skipTransition === 'function') {
+                    try { activeThemeTransition.skipTransition(); } catch (e) { }
+                }
+                if (themeCleanupTimer) {
+                    clearTimeout(themeCleanupTimer);
+                    themeCleanupTimer = null;
+                }
+
+                html.classList.add('theme-transitioning');
+
+                const transition = document.startViewTransition(() => {
+                    applyThemeChange(newTheme);
+                });
+                activeThemeTransition = transition;
+
+                transition.ready.then(() => {
+                    document.documentElement.animate(
+                        {
+                            clipPath: [
+                                `circle(0px at ${x}px ${y}px)`,
+                                `circle(${endRadius}px at ${x}px ${y}px)`
+                            ]
+                        },
+                        {
+                            duration: 620,
+                            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                            pseudoElement: '::view-transition-new(root)'
+                        }
+                    );
+                }).catch(() => { });
+
+                const cleanup = () => {
+                    html.classList.remove('theme-transitioning');
+                    if (activeThemeTransition === transition) {
+                        activeThemeTransition = null;
+                    }
+                    if (themeCleanupTimer) {
+                        clearTimeout(themeCleanupTimer);
+                        themeCleanupTimer = null;
+                    }
+                };
+
+                transition.finished.finally(cleanup);
+                themeCleanupTimer = setTimeout(cleanup, 900);
+                return;
+            }
+
+            // Smooth circular ripple fallback for browsers without View Transitions API
+            const ripple = document.createElement('span');
+            ripple.className = 'theme-ripple-fallback';
+            const diameter = endRadius * 2;
+            ripple.style.width = `${diameter}px`;
+            ripple.style.height = `${diameter}px`;
+            ripple.style.left = `${x}px`;
+            ripple.style.top = `${y}px`;
+            ripple.style.background = newTheme === 'light' ? '#F5F2EE' : '#0B0C0C';
+            document.body.appendChild(ripple);
+
+            requestAnimationFrame(() => {
+                ripple.classList.add('is-expanding');
+            });
+
+            setTimeout(() => {
+                applyThemeChange(newTheme);
+                ripple.classList.add('is-fading');
+            }, 240);
+
+            setTimeout(() => {
+                ripple.remove();
+            }, 560);
         });
     }
 
@@ -1120,6 +1217,12 @@ document.addEventListener('DOMContentLoaded', () => {
                         checkAndLoadVisibleLandingIframes();
                     }
                 }
+                if (typeof updateCachedPositions === 'function') {
+                    setTimeout(() => {
+                        updateCachedPositions();
+                        if (typeof onScrollTick === 'function') onScrollTick();
+                    }, 120);
+                }
             });
         });
     }
@@ -1329,10 +1432,405 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Initialize Projects Filtering, Staggered Lazy Loading, Scroll Guard & Clickable Clients
+    // ==========================================
+    // Interactive Landing Page Showcase Player (7ussam.net-Inspired Auto-Scroll)
+    // ==========================================
+    function initLandingShowcasePlayer() {
+        const cards = Array.from(document.querySelectorAll('.landing-page-card'));
+        if (!cards.length) return;
+
+        let activeController = null;
+        const controllers = [];
+
+        function getScrollMetrics(iframe) {
+            try {
+                const win = iframe.contentWindow;
+                const doc = iframe.contentDocument || (win && win.document);
+                if (!win || !doc) return null;
+                const scrollEl = doc.scrollingElement || doc.documentElement || doc.body;
+                const fullH = Math.max(
+                    doc.documentElement ? doc.documentElement.scrollHeight : 0,
+                    doc.body ? doc.body.scrollHeight : 0
+                );
+                const viewH = win.innerHeight || (doc.documentElement ? doc.documentElement.clientHeight : 400);
+                const maxScroll = Math.max(0, fullH - viewH);
+                const currentY = win.scrollY || (scrollEl ? scrollEl.scrollTop : 0) || 0;
+                return { win, doc, scrollEl, maxScroll, currentY };
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function setIframeScroll(metrics, y) {
+            if (!metrics) return;
+            try {
+                metrics.win.scrollTo({ top: y, behavior: 'instant' });
+            } catch (e) {
+                try {
+                    metrics.win.scrollTo(0, y);
+                } catch (err) { }
+            }
+        }
+
+        cards.forEach(card => {
+            const viewport = card.querySelector('.landing-preview-viewport');
+            const iframe = card.querySelector('.landing-card-iframe');
+            const actions = card.querySelector('.landing-card-actions');
+            if (!viewport || !iframe) return;
+
+            // Inject cinema fades, centered Play overlay, bottom-right Pause/Reset dock, and progress bar
+            const fadeTop = document.createElement('div');
+            fadeTop.className = 'lp-fade-top';
+            fadeTop.setAttribute('aria-hidden', 'true');
+
+            const fadeBottom = document.createElement('div');
+            fadeBottom.className = 'lp-fade-bottom';
+            fadeBottom.setAttribute('aria-hidden', 'true');
+
+            const playOverlay = document.createElement('div');
+            playOverlay.className = 'lp-play-overlay';
+            playOverlay.innerHTML = `
+                <button type="button" class="lp-play-btn" aria-label="Auto-scroll landing page preview">
+                    <i class='bx bx-play'></i>
+                </button>
+                <span class="lp-play-hint">Auto Scroll</span>
+            `;
+
+            const miniControls = document.createElement('div');
+            miniControls.className = 'lp-mini-controls';
+            miniControls.innerHTML = `
+                <button type="button" class="lp-mini-btn lp-reset-btn" aria-label="Back to top" title="Back to top">
+                    <i class='bx bx-rotate-left'></i>
+                </button>
+                <button type="button" class="lp-mini-btn lp-toggle-btn" aria-label="Pause auto-scroll" title="Pause">
+                    <i class='bx bx-pause'></i>
+                </button>
+            `;
+
+            const progressTrack = document.createElement('div');
+            progressTrack.className = 'lp-progress-track';
+            progressTrack.setAttribute('aria-hidden', 'true');
+            progressTrack.innerHTML = '<div class="lp-progress-fill"></div>';
+
+            viewport.appendChild(fadeTop);
+            viewport.appendChild(fadeBottom);
+            viewport.appendChild(playOverlay);
+            viewport.appendChild(miniControls);
+            viewport.appendChild(progressTrack);
+
+            // Inject synced Tour toggle button in card actions bar
+            let actionTourBtn = null;
+            if (actions) {
+                actionTourBtn = document.createElement('button');
+                actionTourBtn.type = 'button';
+                actionTourBtn.className = 'btn-landing-tour';
+                actionTourBtn.innerHTML = `<i class='bx bx-play'></i><span>Tour</span>`;
+                actions.insertBefore(actionTourBtn, actions.firstChild);
+            }
+
+            const playBtn = playOverlay.querySelector('.lp-play-btn');
+            const playHint = playOverlay.querySelector('.lp-play-hint');
+            const miniToggleBtn = miniControls.querySelector('.lp-toggle-btn');
+            const miniResetBtn = miniControls.querySelector('.lp-reset-btn');
+            const progressFill = progressTrack.querySelector('.lp-progress-fill');
+
+            let isPlaying = false;
+            let rafId = null;
+            let lastTime = 0;
+            let phase = 'down'; // 'down' | 'hold-bottom' | 'up' | 'hold-top'
+            let holdTimer = 0;
+            let virtualY = 0;
+            let returnStartY = 0;
+            let returnElapsed = 0;
+            let pendingAutoStart = false;
+            let iframeBound = false;
+            let isProgrammaticScroll = false;
+
+            const CRUISE_SPEED = 145; // px per second
+            const HOLD_BOTTOM_MS = 1200;
+            const RETURN_DURATION_MS = 900;
+            const HOLD_TOP_MS = 650;
+
+            function updateProgressUI(currentY, maxScroll) {
+                const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, currentY / maxScroll)) : 0;
+                progressFill.style.width = (ratio * 100).toFixed(2) + '%';
+                viewport.classList.toggle('has-progress', ratio > 0.015);
+                if (!isPlaying) {
+                    playHint.textContent = ratio > 0.02 && ratio < 0.98 ? 'Resume Tour' : 'Auto Scroll';
+                }
+            }
+
+            function syncButtonsUI() {
+                viewport.classList.toggle('is-playing', isPlaying);
+                card.classList.toggle('is-touring', isPlaying);
+
+                if (miniToggleBtn) {
+                    miniToggleBtn.innerHTML = isPlaying ? "<i class='bx bx-pause'></i>" : "<i class='bx bx-play'></i>";
+                    miniToggleBtn.setAttribute('aria-label', isPlaying ? 'Pause auto-scroll' : 'Play auto-scroll');
+                    miniToggleBtn.setAttribute('title', isPlaying ? 'Pause' : 'Play');
+                }
+                if (actionTourBtn) {
+                    actionTourBtn.classList.toggle('is-active', isPlaying);
+                    actionTourBtn.innerHTML = isPlaying
+                        ? `<i class='bx bx-pause'></i><span>Pause</span>`
+                        : `<i class='bx bx-play'></i><span>Tour</span>`;
+                }
+            }
+
+            function injectCleanPreviewStyles(doc) {
+                if (!doc || !doc.head || doc.getElementById('portfolio-preview-scrollbar-hide')) return;
+                try {
+                    const style = doc.createElement('style');
+                    style.id = 'portfolio-preview-scrollbar-hide';
+                    style.textContent = `
+                        html, body {
+                            scrollbar-width: none !important;
+                            -ms-overflow-style: none !important;
+                            overflow-x: hidden !important;
+                        }
+                        html::-webkit-scrollbar,
+                        body::-webkit-scrollbar {
+                            display: none !important;
+                            width: 0 !important;
+                            height: 0 !important;
+                        }
+                    `;
+                    doc.head.appendChild(style);
+                } catch (e) { }
+            }
+
+            function bindIframeEvents() {
+                if (iframeBound) return;
+                const m = getScrollMetrics(iframe);
+                if (!m) return;
+                iframeBound = true;
+
+                injectCleanPreviewStyles(m.doc);
+
+                m.win.addEventListener('scroll', () => {
+                    const live = getScrollMetrics(iframe);
+                    if (!live) return;
+                    updateProgressUI(live.currentY, live.maxScroll);
+                }, { passive: true });
+
+                const stopOnUserInput = () => {
+                    if (isPlaying) controller.pause();
+                };
+                m.win.addEventListener('wheel', stopOnUserInput, { passive: true });
+                m.win.addEventListener('touchstart', stopOnUserInput, { passive: true });
+                m.win.addEventListener('pointerdown', stopOnUserInput, { passive: true });
+                m.win.addEventListener('keydown', (e) => {
+                    if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Space', ' '].includes(e.key)) {
+                        stopOnUserInput();
+                    }
+                }, { passive: true });
+            }
+
+            iframe.addEventListener('load', () => {
+                iframeBound = false;
+                bindIframeEvents();
+                if (pendingAutoStart) {
+                    pendingAutoStart = false;
+                    setTimeout(() => controller.play(), 120);
+                }
+            });
+
+            function step(now) {
+                if (!isPlaying) return;
+                if (!lastTime) lastTime = now;
+                const dt = Math.min(50, now - lastTime);
+                lastTime = now;
+
+                const m = getScrollMetrics(iframe);
+                if (!m) {
+                    controller.pause();
+                    return;
+                }
+
+                if (m.maxScroll <= 10) {
+                    // Page fits completely without scrolling
+                    updateProgressUI(0, 0);
+                    controller.pause();
+                    return;
+                }
+
+                if (phase === 'down') {
+                    virtualY = Math.min(m.maxScroll, virtualY + (CRUISE_SPEED * dt) / 1000);
+                    isProgrammaticScroll = true;
+                    setIframeScroll(m, virtualY);
+                    isProgrammaticScroll = false;
+                    updateProgressUI(virtualY, m.maxScroll);
+
+                    if (virtualY >= m.maxScroll - 1) {
+                        phase = 'hold-bottom';
+                        holdTimer = 0;
+                    }
+                } else if (phase === 'hold-bottom') {
+                    holdTimer += dt;
+                    if (holdTimer >= HOLD_BOTTOM_MS) {
+                        phase = 'up';
+                        returnStartY = m.currentY;
+                        returnElapsed = 0;
+                    }
+                } else if (phase === 'up') {
+                    returnElapsed += dt;
+                    const t = Math.min(1, returnElapsed / RETURN_DURATION_MS);
+                    // Cubic ease-in-out return to top
+                    const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+                    virtualY = returnStartY * (1 - eased);
+                    isProgrammaticScroll = true;
+                    setIframeScroll(m, virtualY);
+                    isProgrammaticScroll = false;
+                    updateProgressUI(virtualY, m.maxScroll);
+
+                    if (t >= 1) {
+                        phase = 'hold-top';
+                        holdTimer = 0;
+                    }
+                } else if (phase === 'hold-top') {
+                    holdTimer += dt;
+                    if (holdTimer >= HOLD_TOP_MS) {
+                        phase = 'down';
+                    }
+                }
+
+                rafId = requestAnimationFrame(step);
+            }
+
+            const controller = {
+                card,
+                isPlaying: () => isPlaying,
+                play() {
+                    // Load lazy iframe immediately if user clicked Play before scroll observer triggered
+                    if (!iframe.src) {
+                        pendingAutoStart = true;
+                        playHint.textContent = 'Loading...';
+                        loadSingleLandingIframe(iframe);
+                        return;
+                    }
+
+                    const m = getScrollMetrics(iframe);
+                    if (!m) {
+                        pendingAutoStart = true;
+                        return;
+                    }
+
+                    bindIframeEvents();
+
+                    // Pause any other playing card so only one tours at a time
+                    if (activeController && activeController !== controller) {
+                        activeController.pause();
+                    }
+
+                    activeController = controller;
+                    isPlaying = true;
+                    phase = 'down';
+                    virtualY = m.currentY >= m.maxScroll - 4 ? 0 : m.currentY;
+                    if (virtualY === 0 && m.currentY > 0) {
+                        isProgrammaticScroll = true;
+                        setIframeScroll(m, 0);
+                        isProgrammaticScroll = false;
+                    }
+                    lastTime = 0;
+                    syncButtonsUI();
+                    rafId = requestAnimationFrame(step);
+                },
+                pause() {
+                    pendingAutoStart = false;
+                    isPlaying = false;
+                    if (rafId) {
+                        cancelAnimationFrame(rafId);
+                        rafId = null;
+                    }
+                    if (activeController === controller) {
+                        activeController = null;
+                    }
+                    syncButtonsUI();
+                    const m = getScrollMetrics(iframe);
+                    if (m) updateProgressUI(m.currentY, m.maxScroll);
+                },
+                reset() {
+                    controller.pause();
+                    const m = getScrollMetrics(iframe);
+                    if (m) {
+                        isProgrammaticScroll = true;
+                        setIframeScroll(m, 0);
+                        isProgrammaticScroll = false;
+                        virtualY = 0;
+                        updateProgressUI(0, m.maxScroll);
+                    }
+                },
+                toggle() {
+                    if (isPlaying) controller.pause();
+                    else controller.play();
+                }
+            };
+
+            playBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                controller.play();
+            });
+
+            playHint.addEventListener('click', (e) => {
+                e.stopPropagation();
+                controller.play();
+            });
+
+            miniToggleBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                controller.toggle();
+            });
+
+            miniResetBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                controller.reset();
+            });
+
+            if (actionTourBtn) {
+                actionTourBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    controller.toggle();
+                });
+            }
+
+            controllers.push(controller);
+        });
+
+        // Auto-pause cards when scrolled out of viewport
+        if ('IntersectionObserver' in window) {
+            const visibilityObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) {
+                        const ctrl = controllers.find(c => c.card === entry.target);
+                        if (ctrl && ctrl.isPlaying()) ctrl.pause();
+                    }
+                });
+            }, { threshold: 0.08 });
+
+            cards.forEach(c => visibilityObserver.observe(c));
+        }
+
+        // Pause active tour if Landing Pages accordion collapses
+        const landingAccordion = document.querySelector('.industry-accordion-item[data-category="landing-pages"]');
+        if (landingAccordion) {
+            const header = landingAccordion.querySelector('.industry-accordion-header');
+            if (header) {
+                header.addEventListener('click', () => {
+                    setTimeout(() => {
+                        if (!landingAccordion.classList.contains('active') && activeController) {
+                            activeController.pause();
+                        }
+                    }, 50);
+                });
+            }
+        }
+    }
+
+    // Initialize Projects Filtering, Staggered Lazy Loading, Scroll Guard, Showcase Player & Clickable Clients
     initProjectFilters();
     initLandingPageLazyLoading();
     initMobileScrollGuard();
+    initLandingShowcasePlayer();
     initClickableClients();
 
     // ==========================================

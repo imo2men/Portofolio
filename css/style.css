@@ -7443,3 +7443,412 @@ html.theme-transitioning *::after {
         pointer-events: none;
     }
 }
+
+
+/* ==========================================================================
+   About Section Interactive Floating Collage (Abdelmohsen-Inspired)
+   ========================================================================== */
+#about .about-container {
+    grid-template-columns: 0.95fr 1.15fr;
+    gap: 3rem;
+}
+
+#about .about-right.about-image {
+    justify-content: center;
+    overflow: visible;
+}
+
+.about-visual-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 620px;
+    min-height: 580px;
+    margin: 0 auto;
+    --mx: 0;
+    --my: 0;
+}
+
+.about-ambient-glow {
+    position: absolute;
+    width: 440px;
+    height: 440px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(193, 59, 42, 0.28) 0%, rgba(193, 59, 42, 0.08) 44%, transparent 72%);
+    filter: blur(28px);
+    transform: translate(calc(var(--mx) * 14px), calc(var(--my) * 14px));
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+    z-index: 0;
+}
+
+#about .about-avatar-container {
+    width: 340px;
+    height: 550px;
+    transform: translate(calc(var(--mx) * 12px), calc(var(--my) * 10px));
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 2;
+}
+
+#about .avatar-circle-bg {
+    bottom: 0;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: #171818;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    box-shadow: none;
+    overflow: visible;
+    mask-image: none;
+    -webkit-mask-image: none;
+}
+
+:root[data-theme="light"] #about .avatar-circle-bg {
+    background: #E7E2DA;
+    border-color: rgba(26, 25, 22, 0.12);
+}
+
+#about .avatar-circle-bg::before,
+#about .avatar-circle-bg::after {
+    content: none;
+    display: none;
+}
+
+#about .avatar-image-mask {
+    width: 340px;
+    height: 550px;
+    border-bottom-left-radius: 170px;
+    border-bottom-right-radius: 170px;
+    mask-image: none;
+    -webkit-mask-image: none;
+}
+
+.about-floating-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.about-parallax-slot {
+    position: absolute;
+    transform: translate(calc(var(--mx) * var(--dx, 28px)), calc(var(--my) * var(--dy, 22px)));
+    transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Stat Cards */
+.about-float-stat {
+    pointer-events: auto;
+    padding: 0.72rem 0.98rem;
+    border-radius: 15px;
+    background: rgba(18, 20, 21, 0.86);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.54);
+    min-width: 112px;
+    animation: aboutGentleFloat 5.3s ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+:root[data-theme="light"] .about-float-stat {
+    background: rgba(255, 255, 255, 0.92);
+    border-color: rgba(26, 25, 22, 0.12);
+    box-shadow: 0 16px 40px rgba(26, 25, 22, 0.12);
+}
+
+.about-float-stat:hover {
+    border-color: rgba(224, 90, 71, 0.65);
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.54), 0 0 24px rgba(193, 59, 42, 0.24);
+}
+
+.about-stat-num {
+    font-size: 1.48rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: #E05A47;
+    letter-spacing: -0.02em;
+}
+
+:root[data-theme="light"] .about-stat-num {
+    color: #C13B2A;
+}
+
+.about-stat-label {
+    margin-top: 0.18rem;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+/* Frameless Transparent Floating Logos */
+.about-float-logo {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    padding: 0;
+    animation: aboutGentleFloat 5.6s ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+.about-float-logo img {
+    display: block;
+    object-fit: contain;
+}
+
+.about-float-logo.meta img {
+    width: 68px;
+    height: auto;
+    filter: drop-shadow(0 8px 20px rgba(0, 129, 251, 0.38));
+    transition: filter 0.28s ease;
+}
+
+.about-float-logo.meta:hover img {
+    filter: drop-shadow(0 10px 28px rgba(0, 129, 251, 0.62));
+}
+
+.about-float-logo.easy img {
+    width: 58px;
+    height: auto;
+    filter: drop-shadow(0 8px 20px rgba(34, 197, 94, 0.34));
+    transition: filter 0.28s ease;
+}
+
+.about-float-logo.easy:hover img {
+    filter: drop-shadow(0 10px 28px rgba(34, 197, 94, 0.56));
+}
+
+.about-float-logo.ai svg {
+    width: 58px;
+    height: 58px;
+    display: block;
+    filter: drop-shadow(0 8px 22px rgba(245, 158, 11, 0.42));
+    transition: filter 0.28s ease;
+}
+
+.about-float-logo.ai:hover svg {
+    filter: drop-shadow(0 10px 30px rgba(245, 158, 11, 0.66));
+}
+
+/* Tilted 9:16 Phone Mockups (clean screens, no captions) */
+.about-float-phone {
+    pointer-events: auto;
+    display: block;
+    width: 128px;
+    aspect-ratio: 9 / 16;
+    border-radius: 20px;
+    padding: 5px;
+    background: linear-gradient(155deg, #27282A 0%, #111213 100%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.62), 0 0 24px rgba(193, 59, 42, 0.14);
+    cursor: pointer;
+    animation: aboutGentleFloat 5.8s ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+    transition: border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.about-float-phone:hover {
+    border-color: rgba(224, 90, 71, 0.78);
+    box-shadow: 0 26px 56px rgba(0, 0, 0, 0.68), 0 0 32px rgba(193, 59, 42, 0.34);
+}
+
+.about-phone-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    overflow: hidden;
+    background: #0d0e0f;
+}
+
+.about-phone-screen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-float-phone:hover .about-phone-screen img {
+    transform: scale(1.06);
+}
+
+.about-phone-notch {
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 38px;
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(8, 8, 9, 0.86);
+    z-index: 3;
+}
+
+.about-phone-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    transition: background-color 0.25s ease;
+}
+
+.about-float-phone:hover .about-phone-overlay {
+    background: rgba(0, 0, 0, 0.08);
+}
+
+.about-phone-play {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #C13B2A, #E05A47);
+    color: #fff;
+    font-size: 1.25rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 20px rgba(193, 59, 42, 0.55);
+    transition: transform 0.25s ease;
+}
+
+.about-float-phone:hover .about-phone-play {
+    transform: scale(1.12);
+}
+
+/* Balanced Positions Around Portrait */
+.about-pos-brands { top: 44px; left: 16px; }
+.about-pos-brands .about-float-stat { --rot: -4deg; --delay: -0.4s; }
+
+.about-pos-meta { top: 152px; left: 26px; }
+.about-pos-meta .about-float-logo { --rot: -8deg; --delay: -1.8s; }
+
+.about-pos-reel { bottom: 26px; left: 8px; }
+.about-pos-reel .about-float-phone { --rot: -6deg; --delay: -2.6s; }
+
+.about-pos-ai { top: 14px; right: 156px; }
+.about-pos-ai .about-float-logo { --rot: 8deg; --delay: -1.1s; }
+
+.about-pos-lp { top: 68px; right: 0px; }
+.about-pos-lp .about-float-phone { --rot: 6deg; --delay: -0.8s; }
+
+.about-pos-easy { bottom: 138px; right: 26px; }
+.about-pos-easy .about-float-logo { --rot: 6deg; --delay: -3.2s; }
+
+.about-pos-roas { bottom: 28px; right: 14px; }
+.about-pos-roas .about-float-stat { --rot: 4deg; --delay: -2.1s; }
+
+@keyframes aboutGentleFloat {
+    0%, 100% { transform: rotate(var(--rot, 0deg)) translateY(0px); }
+    50% { transform: rotate(var(--rot, 0deg)) translateY(-9px); }
+}
+
+@media screen and (max-width: 1080px) {
+    #about .about-container {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .about-visual-stage {
+        min-height: 520px;
+        max-width: 540px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .about-visual-stage {
+        min-height: 410px;
+        max-width: 360px;
+    }
+
+    .about-ambient-glow {
+        width: 280px;
+        height: 280px;
+    }
+
+    #about .about-avatar-container {
+        width: 230px;
+        height: 360px;
+    }
+
+    #about .avatar-circle-bg {
+        width: 230px;
+        height: 230px;
+    }
+
+    #about .avatar-image-mask {
+        width: 230px;
+        height: 360px;
+        border-bottom-left-radius: 115px;
+        border-bottom-right-radius: 115px;
+    }
+
+    .about-float-phone {
+        width: 80px;
+        border-radius: 13px;
+        padding: 3px;
+    }
+
+    .about-phone-notch {
+        width: 24px;
+        height: 6px;
+        top: 3px;
+    }
+
+    .about-phone-screen {
+        border-radius: 10px;
+    }
+
+    .about-phone-play {
+        width: 26px;
+        height: 26px;
+        font-size: 0.9rem;
+    }
+
+    .about-float-logo.meta img { width: 44px; }
+    .about-float-logo.easy img { width: 38px; }
+    .about-float-logo.ai svg { width: 38px; height: 38px; }
+
+    .about-float-stat {
+        min-width: 80px;
+        padding: 0.42rem 0.6rem;
+        border-radius: 12px;
+    }
+
+    .about-stat-num { font-size: 1.06rem; }
+    .about-stat-label { font-size: 0.6rem; }
+
+    .about-pos-brands { top: 18px; left: 0px; }
+    .about-pos-meta { top: 92px; left: 12px; }
+    .about-pos-reel { bottom: 14px; left: 0px; }
+    .about-pos-ai { top: 2px; right: 92px; }
+    .about-pos-lp { top: 44px; right: 0px; }
+    .about-pos-easy { bottom: 92px; right: 12px; }
+    .about-pos-roas { bottom: 14px; right: 0px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about-float-stat,
+    .about-float-logo,
+    .about-float-phone {
+        animation: none !important;
+        transform: rotate(var(--rot, 0deg));
+    }
+
+    .about-parallax-slot,
+    .about-ambient-glow,
+    #about .about-avatar-container {
+        transition: none !important;
+        transform: none !important;
+    }
+}

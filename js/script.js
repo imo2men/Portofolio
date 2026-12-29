@@ -41,9 +41,9 @@ document.addEventListener('DOMContentLoaded', () => {
             navThemeAttr: "Toggle Theme",
             switcherText: "العربية",
             aboutTitle: "About Me",
-            aboutP1: "I'm a results-driven Performance Marketer and Media Buyer with a strong focus on understanding user behavior and translating data into clear, actionable decisions.",
-            aboutP2: "My main advantage is connecting ad strategies with creative testing and the full buyer journey in a way that actually converts.",
-            aboutP3: "I bring solid experience in tracking KPIs and optimizing spend from hands-on roles at DHPS Agency, HQ Brands, and Clever Marketing ensuring marketing budgets are deployed efficiently to get the best return on investment.",
+            aboutP1: "I'm a Junior Media Buyer focused on Meta Ads sales campaigns for e-commerce brands.",
+            aboutP2: "Beyond running and optimizing ads, I customize Easy Orders landing pages and edit short-form video creatives — so the ad, the creative, and the page all work together toward real orders.",
+            aboutP3: "Currently at La Vie for Manufacturing & Trade, with hands-on experience from DHPS Agency, HQ Brands, and Clever Marketing tracking KPIs, testing angles, and improving ad spend efficiency.",
             aboutBtnTouch: "Get In Touch",
             aboutBtnCv: "Download CV",
             skillsSubtitle: "My Expertise",
@@ -154,9 +154,9 @@ document.addEventListener('DOMContentLoaded', () => {
             navThemeAttr: "تغيير المظهر",
             switcherText: "EN",
             aboutTitle: "من أنا",
-            aboutP1: "أنا Performance Marketer و Media Buyer بركز أساساً على فهم سلوك اليوزر وبحوّل الداتا لقرارات واضحة وعملية.",
-            aboutP2: "نقطة قوتي الحقيقية هي ربط استراتيجيات الإعلانات بالـ Creative Testing ورحلة العميل الكبيرة بشكل يجيب تحويلات حقيقية.",
-            aboutP3: "عندي خبرة عملية في متابعة الـ KPIs وتحسين الصرف الإعلاني من شغلي في DHPS Agency و HQ Brands و Clever Marketing، وبضمن إن ميزانية التسويق تتوجه صح عشان تحقق أعلى ROI ممكن.",
+            aboutP1: "أنا Junior Media Buyer بركّز على حملات مبيعات Meta Ads لبراندات التجارة الإلكترونية.",
+            aboutP2: "وبجانب إدارة وتحسين الإعلانات، بصمّم وأخصّص صفحات هبوط على Easy Orders وبعمل مونتاج لفيديوهات إعلانية قصيرة — عشان الإعلان والكرييتيف وصفحة المنتج يشتغلوا مع بعض ناحية أوردرات حقيقية.",
+            aboutP3: "حالياً شغال في La Vie for Manufacturing & Trade، وعندي خبرة عملية من DHPS Agency وHQ Brands وClever Marketing في متابعة الـ KPIs، اختبار زوايا الإعلان، وتحسين كفاءة الصرف الإعلاني.",
             aboutBtnTouch: "تواصل معايا",
             aboutBtnCv: "نزل السيرة الذاتية",
             skillsSubtitle: "خبراتي وإمكانياتي",
@@ -1826,7 +1826,65 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // =========================================================================
+    // About Section Interactive Mouse Parallax & Jump Link
+    // =========================================================================
+    function initAboutInteractiveStage() {
+        const aboutSection = document.getElementById('about');
+        const visualStage = document.getElementById('aboutVisualStage');
+        if (!aboutSection || !visualStage) return;
+
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduceMotion) {
+            aboutSection.addEventListener('mousemove', (e) => {
+                const rect = aboutSection.getBoundingClientRect();
+                if (!rect.width || !rect.height) return;
+                const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+                const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+                visualStage.style.setProperty('--mx', nx.toFixed(3));
+                visualStage.style.setProperty('--my', ny.toFixed(3));
+            }, { passive: true });
+
+            aboutSection.addEventListener('mouseleave', () => {
+                visualStage.style.setProperty('--mx', '0');
+                visualStage.style.setProperty('--my', '0');
+            });
+        }
+
+        // Allow floating phone reel mockup to open and scroll directly to #project-elyumn
+        visualStage.querySelectorAll('[data-about-jump]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('data-about-jump');
+                const targetEl = targetId ? document.getElementById(targetId) : null;
+                if (!targetEl) return;
+
+                const industryItem = targetEl.closest('.industry-accordion-item');
+                if (industryItem && !industryItem.classList.contains('active')) {
+                    industryItem.classList.add('active');
+                    const indHeader = industryItem.querySelector('.industry-accordion-header');
+                    if (indHeader) indHeader.setAttribute('aria-expanded', 'true');
+                }
+                if (!targetEl.classList.contains('active')) {
+                    targetEl.classList.add('active');
+                    const campHeader = targetEl.querySelector('.campaign-accordion-header');
+                    if (campHeader) campHeader.setAttribute('aria-expanded', 'true');
+                    if (typeof detectCampaignOrientations === 'function') detectCampaignOrientations();
+                    if (typeof observeCampaignMetrics === 'function') observeCampaignMetrics(targetEl);
+                }
+
+                setTimeout(() => {
+                    const header = document.querySelector('.header');
+                    const navHeight = header ? header.offsetHeight : 80;
+                    const top = Math.max(0, targetEl.getBoundingClientRect().top + window.pageYOffset - navHeight - 16);
+                    window.scrollTo({ top, behavior: 'smooth' });
+                }, 60);
+            });
+        });
+    }
+
     // Initialize Projects Filtering, Staggered Lazy Loading, Scroll Guard, Showcase Player & Clickable Clients
+    initAboutInteractiveStage();
     initProjectFilters();
     initLandingPageLazyLoading();
     initMobileScrollGuard();

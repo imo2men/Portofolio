@@ -288,9 +288,9 @@ html, body, body *:not(i):not(.fa):not(.fas):not(.far):not(.fab):not([class*="fa
 <button type="button" class="kz-faq-q" onclick="konozToggleFaq(this)" aria-expanded="false">💳 إيه طرق الدفع المتاحة؟</button>
 <div class="kz-faq-a">
 <p style="margin:0 0 10px;">متاح <strong>الدفع عند الاستلام</strong> بعد المعاينة المجانية، ومتاح كمان الدفع بالتحويل عبر <strong>فودافون كاش أو إنستا باي</strong> لطلب <strong>بوكس كنوز رمضان</strong> قبل التجهيز والشحن.</p>
-<div class="kz-instapay-box"><div class="kz-instapay-title">📱 فودافون كاش | ⚡ إنستا باي</div><div dir="ltr" class="kz-instapay-num">01024202273</div><button type="button" class="kz-copy-btn" onclick="konozCopyInstapay()">📋 نسخ رقم التحويل</button><p id="kz-copy-status" class="kz-copy-status" role="status" aria-live="polite"></p></div>
+<div class="kz-instapay-box"><div class="kz-instapay-title">📱 فودافون كاش | ⚡ إنستا باي</div><div dir="ltr" class="kz-instapay-num">010XXXXXXXX</div><button type="button" class="kz-copy-btn" onclick="konozCopyInstapay()">📋 نسخ رقم التحويل</button><p id="kz-copy-status" class="kz-copy-status" role="status" aria-live="polite"></p></div>
 <p style="margin:0 0 8px;">📸 بعد التحويل، ابعتي صورة إيصال الدفع على واتساب على نفس الرقم علشان نراجع التحويل ونأكد طلب <strong>بوكس كنوز رمضان</strong>:</p>
-<a class="kz-wa-btn" href="https://wa.me/201024202273?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%A8%D8%B9%D8%AA%20%D8%A5%D9%8A%D8%B5%D8%A7%D9%84%20%D8%A7%D9%84%D8%AA%D8%AD%D9%88%D9%8A%D9%84%20%D9%84%D8%B7%D9%84%D8%A8%20%D8%A8%D9%88%D9%83%D8%B3%20%D9%83%D9%86%D9%88%D8%B2%20%D8%B1%D9%85%D8%B6%D8%A7%D9%86" target="_blank" rel="noopener noreferrer">📲 إرسال إيصال التحويل على واتساب</a>
+<a class="kz-wa-btn" href="#" target="_blank" rel="noopener noreferrer">📲 إرسال إيصال التحويل على واتساب</a>
 </div>
 </div>
 </div>
@@ -364,7 +364,7 @@ if($('kz-pill-pink'))$('kz-pill-pink').textContent=col==='pink'?'✓ النسخ�
 if($('kz-pill-blue'))$('kz-pill-blue').textContent=col==='blue'?'✓ النسخة المختارة (للأولاد)':'اختاري نسخة الأولاد';
 };
 W.konozCopyInstapay=function(){
-var n='01024202273';
+var n='010XXXXXXXX';
 if(navigator.clipboard&&W.isSecureContext)navigator.clipboard.writeText(n).then(function(){if($('kz-copy-status'))$('kz-copy-status').textContent='تم نسخ رقم التحويل بنجاح ✅'}).catch(function(){prompt('انسخي رقم التحويل (فودافون كاش / إنستا باي):',n)});
 else prompt('انسخي رقم التحويل (فودافون كاش / إنستا باي):',n);
 };

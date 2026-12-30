@@ -2721,40 +2721,48 @@ document.addEventListener('DOMContentLoaded', () => {
             }, { passive: false });
         }
 
-        // Scroll-entrance fan-in reveal (plays once when Elyumn accordion is open and stage enters viewport)
+        // Scroll-entrance fan-out reveal (plays cleanly when reels are actually centered in view)
         let hasRevealed = prefersReducedMotion;
+        let enteringTimer = null;
         if (!prefersReducedMotion) {
             stage.classList.add('is-armed');
         } else {
             stage.classList.add('is-revealed');
         }
 
-        function triggerEntranceReveal() {
-            if (hasRevealed || !isContainerOpen()) return;
+        function triggerEntranceReveal(forceReplay = false) {
+            if (prefersReducedMotion || !isContainerOpen()) return;
+            if (hasRevealed && !forceReplay) return;
             hasRevealed = true;
-            stage.classList.remove('is-armed');
+            if (enteringTimer) clearTimeout(enteringTimer);
+            stage.classList.remove('is-armed', 'is-entering');
             void stage.offsetWidth;
             stage.classList.add('is-revealed', 'is-entering');
-            setTimeout(() => {
+            enteringTimer = setTimeout(() => {
                 stage.classList.remove('is-entering');
-            }, 1750);
+            }, 1900);
         }
 
-        // Only auto-advance while carousel is visible in viewport AND accordion is open
+        // Wait until ~45% of the stage is genuinely in view so the fan-out never finishes off-screen
         if ('IntersectionObserver' in window) {
             const stageObserver = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     isStageVisible = entry.isIntersecting;
-                    if (entry.isIntersecting && isContainerOpen()) {
-                        triggerEntranceReveal();
+                    if (entry.isIntersecting && entry.intersectionRatio >= 0.35 && isContainerOpen()) {
+                        triggerEntranceReveal(false);
+                    } else if (!entry.isIntersecting && entry.intersectionRatio === 0 && !isVideoPlaying) {
+                        // Re-arm when scrolled completely out of view so it fans out again on return
+                        hasRevealed = false;
+                        stage.classList.remove('is-entering');
+                        stage.classList.add('is-armed');
                     }
                     updateAutoState();
                 });
-            }, { threshold: 0.18 });
+            }, { threshold: [0, 0.35] });
             stageObserver.observe(stage);
         } else {
             isStageVisible = true;
-            triggerEntranceReveal();
+            triggerEntranceReveal(false);
         }
 
         // Re-check auto state & entrance reveal when parent accordions expand/collapse
@@ -2781,10 +2789,11 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // Expose refresh hook so standalone Reels block & filter tabs immediately fan in cleanly
+        // Expose refresh hook so clicking the Reels pill replays the fan-out spread cleanly
         window.refreshElyumnStandalone = () => {
             isStageVisible = true;
-            triggerEntranceReveal();
+            hasRevealed = false;
+            triggerEntranceReveal(true);
             updateAutoState();
             if (!isVideoPlaying) restartDotProgress();
         };

@@ -62,14 +62,16 @@ document.addEventListener('DOMContentLoaded', () => {
             skillsToolAiStudio: "Google AI Studio",
             servSubtitle: "What I Do",
             servTitle: "My Services",
-            serv1Title: "Paid Ad Execution Support",
-            serv1Desc: "Assisting in the setup, launching, and daily monitoring of paid advertising campaigns across Meta platforms, ensuring accurate ad delivery according to structured media buying guidelines.",
-            serv2Title: "Marketing Data Entry & Basic Reporting",
-            serv2Desc: "Gathering and organizing campaign metrics into clear data reports to track performance, help scale effective ad sets, and monitor target acquisition costs.",
+            serv1Title: "Meta Ads Execution & Testing",
+            serv1Desc: "Setting up, launching, and daily monitoring of Meta Ads sales campaigns for e-commerce products — testing creatives, audiences, and angles to improve performance and drive real orders.",
+            servLpTitle: "Easy Orders Landing Page Design & Customization",
+            servLpDesc: "Building and customizing fast, mobile-first product landing pages on Easy Orders using AI-assisted HTML & CSS edits — structured clearly to match the ad angle and turn clicks into direct orders.",
+            serv2Title: "Marketing Data Entry & KPI Reporting",
+            serv2Desc: "Gathering and organizing campaign metrics (ROAS, Cost per Purchase, spend, and conversion value) into clear data reports to track performance, help scale effective ad sets, and monitor acquisition costs.",
             serv3Title: "Marketing Budget Tracking & Support",
-            serv3Desc: "Regular tracking of daily and lifetime marketing ad spends to prevent overbudgeting, minimize waste, and ensure maximum budget efficiency.",
-            serv4Title: "Organic Growth & Retention Support",
-            serv4Desc: "Assisting in organic growth strategies and tracking audience retention metrics to help scale community pages, focus on engagement, and improve viewer consistency.",
+            serv3Desc: "Regular tracking of daily and lifetime marketing ad spends to prevent overbudgeting, cut wasted spend early, and ensure maximum budget efficiency across active campaigns.",
+            serv4Title: "Video Creative Editing & Retention Support",
+            serv4Desc: "Editing short-form ad video creatives when needed to support campaigns, alongside assisting in organic growth strategies and tracking audience retention metrics to improve viewer consistency.",
             expSubtitle: "Career Path",
             expTitle: "Experience",
             exp0Title: "Junior Media Buyer",
@@ -175,14 +177,16 @@ document.addEventListener('DOMContentLoaded', () => {
             skillsToolAiStudio: "Google AI Studio",
             servSubtitle: "إيه اللي بقدر أقدمه",
             servTitle: "خدماتي",
-            serv1Title: "إدارة وتنفيذ الإعلانات المدفوعة",
-            serv1Desc: "بشتغل على تجهيز وإطلاق ومتابعة الحملات الإعلانية المدفوعة على منصات Meta يومياً، مع ضمان وصول الإعلانات للجمهور الصح حسب قواعد الـ Media Buying المضبوطة.",
-            serv2Title: "إدخال داتا التسويق والتقارير الأساسية",
-            serv2Desc: "بجمع وبنظم أرقام ومؤشرات الحملات في تقارير داتا واضحة عشان نتابع الأداء، ونكبر المجموعات الإعلانية الشغالة، ونتحكم في تكلفة الاستحواذ target CPA.",
+            serv1Title: "إدارة واختبار إعلانات Meta Ads",
+            serv1Desc: "تجهيز وإطلاق ومتابعة حملات مبيعات Meta Ads لمنتجات التجارة الإلكترونية يومياً، مع اختبار الكرييتيفز والجمهور والزوايا لتحسين الأداء وتحقيق أوردرات حقيقية.",
+            servLpTitle: "تصميم وتخصيص صفحات هبوط Easy Orders",
+            servLpDesc: "بناء وتخصيص صفحات هبوط سريعة ومهيأة للموبايل على Easy Orders بتعديلات HTML وCSS بمساعدة الذكاء الاصطناعي — مصممة لربط زاوية الإعلان بتحويل الزائر لأوردر مباشر.",
+            serv2Title: "إدخال الداتا وتقارير الأداء (KPI Reporting)",
+            serv2Desc: "تجميع وتنظيم مؤشرات الحملات (ROAS، تكلفة الشراء، الصرف، وقيمة المبيعات) في تقارير واضحة لمتابعة الأداء وتكبير المجموعات الناجحة.",
             serv3Title: "متابعة ميزانيات التسويق والدعم الإداري",
-            serv3Desc: "بتابع صرف الإعلانات اليومي والإجمالي بشكل دوري عشان نمنع أي تعدي للميزانية، ونقلل الهدر، ونضمن كفاءة كل جنيه بيتصرف.",
-            serv4Title: "دعم النمو العضوي والاحتفاظ بالجمهور",
-            serv4Desc: "بساعد في حط استراتيجيات النمو العضوي ومتابعة مقاييس الـ Retention عشان نكَبّر صفحات البراند، ونزود التفاعل والاستمرارية للمشاهدين.",
+            serv3Desc: "متابعة الصرف الإعلاني اليومي والإجمالي باستمرار لمنع تخطي الميزانية وتقليل الهدر وضمان أعلى كفاءة لكل جنيه بيتصرف.",
+            serv4Title: "مونتاج فيديوهات الإعلانات ودعم النمو",
+            serv4Desc: "مونتاج فيديوهات إعلانية قصيرة عند الحاجة لدعم الحملات، بجانب المساعدة في النمو العضوي ومتابعة معدلات الاحتفاظ بالجمهور.",
             expSubtitle: "المسار المهني",
             expTitle: "الخبرة العملية",
             exp0Title: "Junior Media Buyer",
@@ -1166,15 +1170,18 @@ document.addEventListener('DOMContentLoaded', () => {
         // Dynamic count verification & update based on actual unique projects
         const countAds = adsCards.length;
         const countLanding = landingCards.length;
-        const countAll = countAds + countLanding;
+        const countReels = document.querySelectorAll('#elyumn-reel-stage .elyumn-reel-slide').length;
+        const countAll = countAds + countLanding + countReels;
 
         const btnAllCount = filterBar.querySelector('[data-filter="all"] .filter-count');
         const btnAdsCount = filterBar.querySelector('[data-filter="ads"] .filter-count');
         const btnLpCount = filterBar.querySelector('[data-filter="landing-pages"] .filter-count');
+        const btnReelsCount = filterBar.querySelector('[data-filter="reels"] .filter-count');
 
         if (btnAllCount) btnAllCount.textContent = countAll;
         if (btnAdsCount) btnAdsCount.textContent = countAds;
         if (btnLpCount) btnLpCount.textContent = countLanding;
+        if (btnReelsCount) btnReelsCount.textContent = countReels;
 
         filterBtns.forEach(btn => {
             btn.addEventListener('click', () => {
@@ -1401,12 +1408,18 @@ document.addEventListener('DOMContentLoaded', () => {
             }, 60);
         }
 
+        window.openPortfolioProject = navigateToProject;
+
         clientCards.forEach(card => {
             card.addEventListener('click', (e) => {
                 e.preventDefault();
                 const targetId = card.getAttribute('data-project-id') || 
                                 (card.getAttribute('href') || '').replace(/^#/, '');
-                navigateToProject(targetId);
+                if (typeof window.openPortfolioProject === 'function') {
+                    window.openPortfolioProject(targetId);
+                } else {
+                    navigateToProject(targetId);
+                }
             });
 
             // Keyboard accessibility for spacebar
@@ -1883,13 +1896,458 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // =========================================================================
+    // My Services Interlocking Folder Flaps Smooth Jump
+    // =========================================================================
+    function initServicesFolderFlaps() {
+        const deck = document.getElementById('servicesFolderDeck');
+        if (!deck) return;
+        const folders = Array.from(deck.querySelectorAll(':scope > .service-folder'));
+        folders.forEach((folder, idx) => {
+            const ear = folder.querySelector('.sf-flap-ear');
+            if (!ear) return;
+            ear.addEventListener('click', () => {
+                const style = window.getComputedStyle(deck);
+                const gap = parseFloat(style.rowGap || style.gap) || 40;
+                const deckTop = deck.getBoundingClientRect().top + window.pageYOffset;
+                let offset = 0;
+                for (let i = 0; i < idx; i++) {
+                    offset += folders[i].offsetHeight + gap;
+                }
+                const stickyTop = parseFloat(window.getComputedStyle(folder).top) || 145;
+                window.scrollTo({ top: Math.max(0, deckTop + offset - stickyTop), behavior: 'smooth' });
+            });
+        });
+    }
+
+    // =========================================================================
+    // Tools & Platforms — Real Continuous macOS Dock Spring Magnification
+    // =========================================================================
+    function initToolsDock() {
+        const dock = document.getElementById('toolsDock');
+        if (!dock) return;
+        const items = Array.from(dock.querySelectorAll('.tools-dock-item'));
+        const catEl = document.getElementById('toolsDockCat');
+        const nameEl = document.getElementById('toolsDockName');
+        const descEl = document.getElementById('toolsDockDesc');
+
+        const BASE_SIZE = 60;
+        const MAX_SIZE = 90;
+        const RADIUS = 148;
+        const currentSizes = items.map(() => BASE_SIZE);
+        let targetSizes = items.map(() => BASE_SIZE);
+        let rafId = null;
+
+        function activateItem(item) {
+            items.forEach(btn => {
+                const active = btn === item;
+                btn.classList.toggle('is-active', active);
+                btn.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            if (catEl) catEl.textContent = item.dataset.toolCat || '';
+            if (nameEl) nameEl.textContent = item.dataset.toolName || '';
+            if (descEl) descEl.textContent = item.dataset.toolDesc || '';
+        }
+
+        function animateDock() {
+            let needsMore = false;
+            items.forEach((btn, i) => {
+                const diff = targetSizes[i] - currentSizes[i];
+                if (Math.abs(diff) > 0.15) {
+                    currentSizes[i] += diff * 0.26;
+                    needsMore = true;
+                } else {
+                    currentSizes[i] = targetSizes[i];
+                }
+                const sz = currentSizes[i];
+                btn.style.width = `${sz.toFixed(2)}px`;
+                btn.style.height = `${sz.toFixed(2)}px`;
+                btn.style.borderRadius = `${(16 + (sz - BASE_SIZE) * 0.14).toFixed(1)}px`;
+            });
+            if (needsMore) {
+                rafId = window.requestAnimationFrame(animateDock);
+            } else {
+                rafId = null;
+            }
+        }
+
+        function scheduleAnimate() {
+            if (!rafId) rafId = window.requestAnimationFrame(animateDock);
+        }
+
+        const isDesktopHover = () => window.innerWidth > 720 && window.matchMedia('(hover: hover)').matches;
+
+        dock.addEventListener('mousemove', (e) => {
+            if (!isDesktopHover()) return;
+            const mouseX = e.clientX;
+            let closestIdx = 0;
+            let closestDist = Infinity;
+
+            targetSizes = items.map((btn, i) => {
+                const r = btn.getBoundingClientRect();
+                const centerX = r.left + r.width / 2;
+                const dist = Math.abs(mouseX - centerX);
+                if (dist < closestDist) {
+                    closestDist = dist;
+                    closestIdx = i;
+                }
+                if (dist >= RADIUS) return BASE_SIZE;
+                // Smooth cosine curve identical in feel to macOS Dock
+                const weight = (Math.cos((dist / RADIUS) * Math.PI) + 1) / 2;
+                return BASE_SIZE + (MAX_SIZE - BASE_SIZE) * weight;
+            });
+
+            if (closestDist < 52) activateItem(items[closestIdx]);
+            scheduleAnimate();
+        });
+
+        dock.addEventListener('mouseleave', () => {
+            targetSizes = items.map(() => BASE_SIZE);
+            scheduleAnimate();
+        });
+
+        items.forEach((item) => {
+            item.addEventListener('focus', () => activateItem(item));
+            item.addEventListener('click', () => activateItem(item));
+        });
+    }
+
+    // =========================================================================
+    // Experience & Education — Scroll-Filling Glowing Timeline
+    // =========================================================================
+    function initExpScrollTimeline() {
+        const timeline = document.getElementById('expScrollTimeline');
+        const fill = document.getElementById('expTimelineFill');
+        if (!timeline || !fill) return;
+        const items = Array.from(timeline.querySelectorAll('.timeline-item'));
+
+        let ticking = false;
+        function update() {
+            ticking = false;
+            const rect = timeline.getBoundingClientRect();
+            const vh = window.innerHeight || document.documentElement.clientHeight;
+            const triggerY = vh * 0.65;
+            const progress = Math.max(0, Math.min(1, (triggerY - rect.top) / Math.max(1, rect.height)));
+            fill.style.height = `${(progress * 100).toFixed(2)}%`;
+
+            items.forEach((item, idx) => {
+                if (idx === 0) {
+                    item.classList.add('is-lit');
+                    return;
+                }
+                const ir = item.getBoundingClientRect();
+                item.classList.toggle('is-lit', ir.top <= triggerY + 18);
+            });
+        }
+
+        function requestUpdate() {
+            if (!ticking) {
+                ticking = true;
+                window.requestAnimationFrame(update);
+            }
+        }
+
+        window.addEventListener('scroll', requestUpdate, { passive: true });
+        window.addEventListener('resize', requestUpdate);
+        update();
+    }
+
+    // =========================================================================
+    // Selected Work — Horizontal Showcase Rails (Campaigns + Landing Pages)
+    // =========================================================================
+    function initSelectedWorkShowcase() {
+        const campTrack = document.getElementById('swCampTrack');
+        const lpTrack = document.getElementById('swLpTrack');
+        const campBlock = document.getElementById('swCampBlock');
+        const lpBlock = document.getElementById('swLpBlock');
+        if (!campTrack || !lpTrack) return;
+
+        const SHOWCASE_BRANDS = [
+            { id: 'project-seha-app', name: 'Seha App', cat: 'Healthcare App', logo: 'images/clients/Seha App.webp', num: '16.25x', label: 'Purchase ROAS · 154 Orders', tone: '' },
+            { id: 'project-lavie-gift-shop', name: 'La Vie Gift Shop', cat: 'Gifts & Gift Items', logo: 'images/clients/Lavie Gift Shop.webp', num: '13.79x', label: 'Purchase ROAS · 89 Orders', tone: '' },
+            { id: 'project-mushaf-muzalal', name: 'Mushaf Muzalal', cat: 'Islamic E-commerce', logo: 'images/clients/mushaf_muzalal.webp', num: '10.82x', label: 'Purchase ROAS · 89 Orders', tone: '' },
+            { id: 'project-fashion-souq', name: 'Fashion-Souq', cat: 'Fashion & Apparel', logo: 'images/clients/Fashion-Souq.webp', num: '10.81x', label: 'Purchase ROAS · 32 Orders', tone: '' },
+            { id: 'project-24k-market', name: '24K Market', cat: 'E-commerce', logo: 'images/clients/24k.webp', num: '10.76x', label: 'Purchase ROAS · 77 Orders', tone: '' },
+            { id: 'project-maxi-ashwagandha', name: 'Maxi Ashwagandha', cat: 'Health Supplements', logo: 'images/clients/Maxi Ashwagandha.webp', num: '10.33x', label: 'Purchase ROAS', tone: '' },
+            { id: 'project-elyumn', name: 'Elyumn', cat: 'Herbal Wellness', logo: 'images/clients/Elyumn.webp', num: '7.15x', label: 'Purchase ROAS · 36 Orders', tone: '' },
+            { id: 'project-tree-house', name: 'Tree House', cat: 'Home Decor', logo: 'images/clients/Tree House.webp', num: '1.37M+', label: 'Organic Facebook Views', tone: 'tone-amber' },
+            { id: 'project-applied-club', name: 'Applied Club', cat: 'Wedding & Events', logo: 'images/clients/Applied Club.webp', num: '989', label: 'Messaging Conversations', tone: 'tone-green' },
+            { id: 'project-lavie-wedding-shop', name: 'La Vie Wedding Shop', cat: 'Wedding & Decor', logo: 'images/clients/la_vie_wedding_shop_logo.webp', num: '861', label: 'Messaging Conversations', tone: 'tone-green' },
+            { id: 'project-mocha-bay', name: 'Mocha Bay', cat: 'Cafe & Marshmallow', logo: 'images/clients/Mocha Bay.webp', num: '540', label: 'Messaging Conversations', tone: 'tone-green' },
+            { id: 'project-check', name: 'Check', cat: 'Car Maintenance', logo: 'images/clients/Check Maintenance.webp', num: '269', label: 'Messaging Conversations', tone: 'tone-green' },
+            { id: 'project-elshorouk', name: 'Elshorouk', cat: 'Charcoal Mfg.', logo: 'images/clients/alshoroukeg.webp', num: '256', label: 'Messaging Conversations', tone: 'tone-green' },
+            { id: 'project-sea-walk', name: 'Sea Walk', cat: 'Restaurant & Dining', logo: 'images/clients/Sea Walk.webp', num: '212', label: 'Messaging Conversations', tone: 'tone-green' },
+            { id: 'project-dr-tarek-badr', name: 'Dr. Tarek Badr', cat: 'Plastic Surgery', logo: 'images/clients/Dr. Tarek Badr.webp', num: '132', label: 'Messaging Conversations', tone: 'tone-green' },
+            { id: 'project-smile-cafe', name: 'Smile Cafe', cat: 'Cafe & Restaurant', logo: 'images/clients/Smile Cafe.webp', num: '39.4K', label: 'Post Engagements', tone: 'tone-amber' },
+            { id: 'project-alsaeidy-icecream', name: 'AlSaeidy Ice Cream', cat: 'Ice Cream & Desserts', logo: 'images/clients/AlSaeidy IceCream.webp', num: '4,102', label: 'Page Likes / Follows', tone: 'tone-amber' },
+        ];
+
+        const SHOWCASE_LANDINGS = [
+            ['Yumn Cream', 'images/landing-previews/yumn-cream.jpg', 'landing-pages/Yumn-Cream.html'],
+            ['Arc Shoes', 'images/landing-previews/arc-shoes.jpg', 'landing-pages/Arc%20Shose.html'],
+            ['Key Lock Box', 'images/landing-previews/key-lock-box.jpg', 'landing-pages/Key-Lock-Box.html'],
+            ['Macrame', 'images/landing-previews/macrame.jpg', 'landing-pages/macrame.html'],
+            ['Mirumi', 'images/landing-previews/mirumi.jpg', 'landing-pages/Mirumi.html'],
+            ['Monkey', 'images/landing-previews/monkey.jpg', 'landing-pages/Monkey.html'],
+            ['Sedr Powder', 'images/landing-previews/sedr-powder.jpg', 'landing-pages/Sedr%20Powder.html'],
+            ['Smart Panda', 'images/landing-previews/smart-panda.jpg', 'landing-pages/Smart-Panda.html'],
+            ['Parishia Star Gel', 'images/landing-previews/parishia-star-gel.jpg', 'landing-pages/Parishia-Star-Gel.html'],
+            ['Noor El Eman Box', 'images/landing-previews/noor-el-eman-box.jpg', 'landing-pages/Noor-El-Eman-Box.html'],
+            ['Golden Mihrab', 'images/landing-previews/golden-mihrab.jpg', 'landing-pages/Golden-Mihrab.html'],
+            ['Konouz Kids Box', 'images/landing-previews/konouz-kids-box.jpg', 'landing-pages/Konouz-Kids-Box.html'],
+            ['Mama Noel Doll', 'images/landing-previews/mama-noel-doll.jpg', 'landing-pages/Mama-Noel-Doll.html'],
+            ['Othman Box', 'images/landing-previews/othman-box.jpg', 'landing-pages/Othman-Box.html'],
+            ['Foldable Prayer Chair', 'images/landing-previews/chair.jpg', 'landing-pages/Chair.html'],
+            ['Cutie Pie Doll', 'images/landing-previews/doll-landing.jpg', 'landing-pages/doll-landing.html'],
+        ];
+
+        SHOWCASE_BRANDS.forEach((b, i) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `sw-camp-card ${b.tone}`;
+            btn.innerHTML = `
+                <div class="sw-card-top">
+                    <img src="${b.logo}" alt="${b.name}" class="sw-brand-logo" loading="lazy">
+                    <span class="sw-card-idx">${String(i + 1).padStart(2, '0')} / ${SHOWCASE_BRANDS.length}</span>
+                </div>
+                <div class="sw-card-metric-wrap">
+                    <div class="sw-card-num">${b.num}</div>
+                    <div class="sw-card-label">${b.label}</div>
+                </div>
+                <div class="sw-card-foot">
+                    <div>
+                        <div class="sw-card-name">${b.name}</div>
+                        <div class="sw-card-cat">${b.cat}</div>
+                    </div>
+                    <span class="sw-card-cta">View Case <i class='bx bx-right-arrow-alt'></i></span>
+                </div>
+            `;
+            btn.addEventListener('click', () => {
+                openProjectCaseModal(b);
+            });
+            campTrack.appendChild(btn);
+        });
+
+        // Case Study Popup Modal — teleports the real campaign body (preserves ALL screenshots, tabs, zoom lightbox & Elyumn 7 reels!)
+        const modal = document.getElementById('projectCaseModal');
+        const modalBody = document.getElementById('swModalBody');
+        const modalClose = document.getElementById('swModalClose');
+        const modalLogo = document.getElementById('swModalLogo');
+        const modalTitle = document.getElementById('swModalTitle');
+        const modalCat = document.getElementById('swModalCat');
+        const modalMetric = document.getElementById('swModalMetric');
+
+        let activeTeleport = null; // { node, parent, nextSibling }
+
+        function restoreTeleportedBody() {
+            if (!activeTeleport) return;
+            const { node, parent, nextSibling } = activeTeleport;
+            if (parent) {
+                if (nextSibling && nextSibling.parentNode === parent) {
+                    parent.insertBefore(node, nextSibling);
+                } else {
+                    parent.appendChild(node);
+                }
+            }
+            activeTeleport = null;
+        }
+
+        function closeProjectCaseModal() {
+            if (!modal || !modal.classList.contains('is-open')) return;
+            modal.classList.remove('is-open');
+            modal.setAttribute('aria-hidden', 'true');
+            // Pause any playing video inside modal before restoring
+            modalBody.querySelectorAll('video').forEach(v => { try { v.pause(); } catch (_) {} });
+            restoreTeleportedBody();
+            document.body.style.overflow = '';
+        }
+
+        function openProjectCaseModal(brand) {
+            if (!modal || !modalBody) return;
+            const sourceEl = document.getElementById(brand.id);
+            const realBody = sourceEl ? sourceEl.querySelector('.campaign-accordion-body') : null;
+            if (!realBody) return;
+
+            // Restore any previously open project first
+            restoreTeleportedBody();
+
+            activeTeleport = {
+                node: realBody,
+                parent: realBody.parentNode,
+                nextSibling: realBody.nextSibling
+            };
+
+            if (modalLogo) { modalLogo.src = brand.logo; modalLogo.alt = brand.name; }
+            if (modalTitle) modalTitle.textContent = brand.name;
+            if (modalCat) modalCat.textContent = brand.cat;
+            if (modalMetric) {
+                let badgeText = brand.num;
+                if (brand.num.includes('x')) badgeText = brand.num + ' ROAS';
+                else if (brand.label.includes('Views')) badgeText = brand.num + ' Views';
+                else if (brand.label.includes('Conversations')) badgeText = brand.num + ' Chats';
+                else if (brand.label.includes('Engagements')) badgeText = brand.num + ' Eng.';
+                else if (brand.label.includes('Likes')) badgeText = brand.num + ' Likes';
+                modalMetric.textContent = badgeText;
+                modalMetric.className = 'sw-modal-pill ' + (brand.tone || '');
+            }
+
+            modalBody.innerHTML = '';
+            modalBody.appendChild(realBody);
+            const resetModalTop = () => {
+                modalBody.scrollTop = 0;
+                const dlg = modal.querySelector('.sw-modal-dialog');
+                if (dlg) dlg.scrollTop = 0;
+            };
+            resetModalTop();
+
+            modal.classList.add('is-open');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+
+            requestAnimationFrame(resetModalTop);
+            setTimeout(resetModalTop, 60);
+            setTimeout(resetModalTop, 180);
+
+            if (typeof detectCampaignOrientations === 'function') {
+                setTimeout(detectCampaignOrientations, 40);
+            }
+            if (typeof resetCampaignMetrics === 'function') {
+                resetCampaignMetrics(realBody);
+            }
+            if (typeof runMetricsGridAnimation === 'function') {
+                setTimeout(() => {
+                    realBody.querySelectorAll('.metrics-grid').forEach(grid => {
+                        delete grid.dataset.metricsAnimated;
+                        runMetricsGridAnimation(grid);
+                    });
+                }, 90);
+            }
+            if (typeof window.refreshElyumnReelModal === 'function') {
+                setTimeout(() => window.refreshElyumnReelModal(), 120);
+            }
+        }
+
+        if (modalClose) modalClose.addEventListener('click', closeProjectCaseModal);
+        if (modal) {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeProjectCaseModal();
+            });
+        }
+
+        // Route top #clients marquee logo clicks straight into the same clean Popup Modal
+        window.openPortfolioProject = (projectId) => {
+            const match = SHOWCASE_BRANDS.find(b => b.id === projectId);
+            if (match) openProjectCaseModal(match);
+        };
+
+        // Landing Page Live Preview Modal (Mobile / Desktop Toggle)
+        const lpModal = document.getElementById('landingPreviewModal');
+        const lpModalTitle = document.getElementById('lpModalTitle');
+        const lpModalIframe = document.getElementById('lpModalIframe');
+        const lpModalExt = document.getElementById('lpModalExternal');
+        const lpModalClose = document.getElementById('lpModalClose');
+        const lpModalStage = document.getElementById('lpModalStage');
+        const lpDeviceBtns = lpModal ? Array.from(lpModal.querySelectorAll('.lp-device-btn')) : [];
+
+        function setLpDevice(mode) {
+            if (!lpModalStage) return;
+            const isDesktop = mode === 'desktop';
+            lpModalStage.classList.toggle('is-desktop', isDesktop);
+            lpModalStage.classList.toggle('is-mobile', !isDesktop);
+            lpDeviceBtns.forEach(btn => {
+                const active = btn.dataset.device === mode;
+                btn.classList.toggle('is-active', active);
+                btn.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+        }
+
+        function openLpModal(title, href) {
+            if (!lpModal || !lpModalIframe) return;
+            if (lpModalTitle) lpModalTitle.textContent = title;
+            if (lpModalExt) lpModalExt.href = href;
+            setLpDevice('mobile');
+            lpModalIframe.src = href;
+            lpModal.classList.add('is-open');
+            lpModal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLpModal() {
+            if (!lpModal || !lpModal.classList.contains('is-open')) return;
+            lpModal.classList.remove('is-open');
+            lpModal.setAttribute('aria-hidden', 'true');
+            if (lpModalIframe) lpModalIframe.src = 'about:blank';
+            document.body.style.overflow = '';
+        }
+
+        lpDeviceBtns.forEach(btn => {
+            btn.addEventListener('click', () => setLpDevice(btn.dataset.device));
+        });
+        if (lpModalClose) lpModalClose.addEventListener('click', closeLpModal);
+        if (lpModal) {
+            lpModal.addEventListener('click', (e) => {
+                if (e.target === lpModal) closeLpModal();
+            });
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape') return;
+            const lb = document.getElementById('campaign-lightbox');
+            if (lb && lb.classList.contains('active')) return;
+            closeLpModal();
+            closeProjectCaseModal();
+        });
+
+        SHOWCASE_LANDINGS.forEach(([title, img, href]) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'sw-lp-card';
+            btn.innerHTML = `
+                <img src="${img}" alt="${title} Landing Page" loading="lazy">
+                <div class="sw-lp-foot">
+                    <span>${title}</span>
+                    <i class='bx bx-mobile-alt'></i>
+                </div>
+            `;
+            btn.addEventListener('click', () => openLpModal(title, href));
+            lpTrack.appendChild(btn);
+        });
+
+        const wireArrows = (prevId, nextId, track, step) => {
+            const prev = document.getElementById(prevId);
+            const next = document.getElementById(nextId);
+            if (prev) prev.addEventListener('click', () => track.scrollBy({ left: -step, behavior: 'smooth' }));
+            if (next) next.addEventListener('click', () => track.scrollBy({ left: step, behavior: 'smooth' }));
+        };
+        wireArrows('swCampPrev', 'swCampNext', campTrack, 360);
+        wireArrows('swLpPrev', 'swLpNext', lpTrack, 300);
+
+        // Keep rails synced with All Work / Ads / Landing Pages / Reels filter tabs
+        const reelsBlock = document.getElementById('swReelsBlock');
+        document.querySelectorAll('.project-filter-btn').forEach(tab => {
+            tab.addEventListener('click', () => {
+                const f = tab.dataset.filter;
+                if (campBlock) campBlock.classList.toggle('is-hidden', f !== 'all' && f !== 'ads');
+                if (lpBlock) lpBlock.classList.toggle('is-hidden', f !== 'all' && f !== 'landing-pages');
+                if (reelsBlock) reelsBlock.classList.toggle('is-hidden', f !== 'all' && f !== 'reels');
+                if ((f === 'all' || f === 'reels') && typeof window.refreshElyumnStandalone === 'function') {
+                    setTimeout(() => window.refreshElyumnStandalone(), 60);
+                }
+            });
+        });
+    }
+
     // Initialize Projects Filtering, Staggered Lazy Loading, Scroll Guard, Showcase Player & Clickable Clients
     initAboutInteractiveStage();
+    initToolsDock();
+    initExpScrollTimeline();
+    initServicesFolderFlaps();
     initProjectFilters();
     initLandingPageLazyLoading();
     initMobileScrollGuard();
     initLandingShowcasePlayer();
     initClickableClients();
+    initSelectedWorkShowcase();
 
     // ==========================================
     // Contact Section Rocket Animation
@@ -2030,6 +2488,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         function isContainerOpen() {
+            if (stage.closest('#projectCaseModal.is-open')) return true;
             const campOpen = !parentAccordion || parentAccordion.classList.contains('active');
             const indOpen = !industryAccordion || industryAccordion.classList.contains('active');
             return campOpen && indOpen;
@@ -2321,6 +2780,24 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             }
         });
+
+        // Expose refresh hook so standalone Reels block & filter tabs immediately fan in cleanly
+        window.refreshElyumnStandalone = () => {
+            isStageVisible = true;
+            triggerEntranceReveal();
+            updateAutoState();
+            if (!isVideoPlaying) restartDotProgress();
+        };
+
+        // Hook for #projectCaseModal so the 3D reel carousel fans in & runs immediately inside the popup
+        window.refreshElyumnReelModal = () => {
+            if (!stage.closest('#projectCaseModal.is-open')) return;
+            isStageVisible = true;
+            hasRevealed = false;
+            triggerEntranceReveal();
+            updateAutoState();
+            if (!isVideoPlaying) restartDotProgress();
+        };
 
         // Initial placement (keep initial ambient poster matching index 0 without double fade)
         render(0, { force: false });

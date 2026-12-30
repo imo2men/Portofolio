@@ -60,13 +60,13 @@
 
     <!-- Custom CSS -->
 
-    <link rel="stylesheet" href="css/style.css?v=74">
+    <link rel="stylesheet" href="css/style.css?v=86">
 
     <link rel="stylesheet" href="css/rtl.css?v=2">
 
     <!-- Custom JS -->
 
-    <script src="js/script.js?v=69" defer></script>
+    <script src="js/script.js?v=79" defer></script>
 
 </head>
 
@@ -390,30 +390,37 @@
                     <span class="section-subtitle" data-i18n="skillsSubtitle">My Expertise</span>
                     <h2 class="section-title" data-i18n="skillsTitle">Tools &amp; Platforms</h2>
                 </div>
-                <div class="skills-wrapper animate-on-scroll">
-                    <div class="skill-category">
-                        <h3><i class='bx bx-trending-up'></i> <span data-i18n="skillsCat1">Advertising &amp; E-commerce</span></h3>
-                        <ul class="skill-list">
-                            <li><span data-i18n="skillsToolMeta">Meta Ads Manager</span></li>
-                            <li><span data-i18n="skillsToolEasyOrders">Easy Orders</span></li>
-                            <li><span data-i18n="skillsToolAiLp">AI-Assisted Landing Page Customization</span></li>
-                        </ul>
+                <div class="tools-dock-stage animate-on-scroll">
+                    <div class="tools-dock-bar" id="toolsDock" role="tablist" aria-label="Tools and Platforms">
+                        <button type="button" class="tools-dock-item is-active" data-tool-cat="Advertising" data-tool-name="Meta Ads Manager" data-tool-desc="Launching and monitoring Sales &amp; Messaging campaigns, testing creatives and audiences, and tracking ROAS &amp; CPP daily." role="tab" aria-selected="true" aria-label="Meta Ads Manager">
+                            <img src="images/meta-logo.svg" alt="Meta Ads Manager" class="dock-logo-meta">
+                        </button>
+                        <button type="button" class="tools-dock-item" data-tool-cat="E-commerce" data-tool-name="Easy Orders" data-tool-desc="Creating and customizing mobile-first product landing pages structured to turn ad clicks into direct orders." role="tab" aria-selected="false" aria-label="Easy Orders">
+                            <img src="images/easy-orders-logo.png" alt="Easy Orders">
+                        </button>
+                        <button type="button" class="tools-dock-item is-fullbleed" data-tool-cat="Creative Tool" data-tool-name="Canva" data-tool-desc="Designing quick static ad visuals, product showcases, and clean landing page graphics." role="tab" aria-selected="false" aria-label="Canva">
+                            <img src="images/tools/canva-icon.webp?v=2" alt="Canva">
+                        </button>
+                        <button type="button" class="tools-dock-item is-fullbleed" data-tool-cat="Creative Tool" data-tool-name="Adobe Premiere Pro" data-tool-desc="Editing short-form vertical ad videos, pacing hooks, and trimming reels when campaigns need fresh video." role="tab" aria-selected="false" aria-label="Adobe Premiere Pro">
+                            <img src="images/tools/premiere-logo.svg" alt="Adobe Premiere Pro">
+                        </button>
+                        <button type="button" class="tools-dock-item is-chatgpt" data-tool-cat="AI Tool" data-tool-name="ChatGPT" data-tool-desc="Brainstorming ad angles, hooks, primary text variations, and landing page copy drafts." role="tab" aria-selected="false" aria-label="ChatGPT">
+                            <img src="images/tools/chatgpt-logo.svg?v=2" alt="ChatGPT">
+                        </button>
+                        <button type="button" class="tools-dock-item" data-tool-cat="AI Tool" data-tool-name="Gemini" data-tool-desc="Researching product angles, reviewing page layouts, and assisting with HTML &amp; CSS customizations." role="tab" aria-selected="false" aria-label="Gemini">
+                            <img src="images/tools/gemini-logo.svg" alt="Gemini">
+                        </button>
+                        <button type="button" class="tools-dock-item" data-tool-cat="AI Workflow" data-tool-name="Antigravity" data-tool-desc="AI-assisted coding workflow for customizing Easy Orders landing pages and updating web pages faster." role="tab" aria-selected="false" aria-label="Antigravity">
+                            <img src="images/tools/antigravity-logo.svg" alt="Antigravity">
+                        </button>
+                        <button type="button" class="tools-dock-item" data-tool-cat="AI Tool" data-tool-name="Google AI Studio" data-tool-desc="Testing prompts, comparing outputs, and quickly prototyping layout and creative ideas." role="tab" aria-selected="false" aria-label="Google AI Studio">
+                            <img src="images/tools/google-ai-studio-logo.svg" alt="Google AI Studio">
+                        </button>
                     </div>
-                    <div class="skill-category">
-                        <h3><i class='bx bx-palette'></i> <span data-i18n="skillsCat2">Creative Tools</span></h3>
-                        <ul class="skill-list">
-                            <li><span data-i18n="skillsToolCanva">Canva</span></li>
-                            <li><span data-i18n="skillsToolPremiere">Adobe Premiere Pro</span></li>
-                        </ul>
-                    </div>
-                    <div class="skill-category">
-                        <h3><i class='bx bx-bot'></i> <span data-i18n="skillsCat3">AI Tools</span></h3>
-                        <ul class="skill-list">
-                            <li><span data-i18n="skillsToolChatgpt">ChatGPT</span></li>
-                            <li><span data-i18n="skillsToolGemini">Gemini</span></li>
-                            <li><span data-i18n="skillsToolAntigravity">Antigravity</span></li>
-                            <li><span data-i18n="skillsToolAiStudio">Google AI Studio</span></li>
-                        </ul>
+                    <div class="tools-dock-readout" aria-live="polite">
+                        <span class="tools-dock-cat" id="toolsDockCat">Advertising</span>
+                        <h3 class="tools-dock-name" id="toolsDockName">Meta Ads Manager</h3>
+                        <p class="tools-dock-desc" id="toolsDockDesc">Launching and monitoring Sales &amp; Messaging campaigns, testing creatives and audiences, and tracking ROAS &amp; CPP daily.</p>
                     </div>
                 </div>
             </div>
@@ -433,59 +440,146 @@
 
                 </div>
 
-                <div class="services-grid">
+                <div class="services-folder-deck" id="servicesFolderDeck">
 
-                    <div class="service-card glass animate-on-scroll">
+                    <!-- 01: Meta Ads Execution & Testing -->
+                    <article class="service-folder sf-0" style="--sf-i: 0;">
+                        <div class="sf-flap-row">
+                            <button type="button" class="sf-flap-ear" aria-label="Jump to service 01 Paid Ads">
+                                <svg class="sf-flap-svg" viewBox="0 0 280 52" preserveAspectRatio="none" aria-hidden="true">
+                                    <path d="M0,52 L0,20 Q0,0 20,0 L234,0 Q248,0 254,18 L262,36 Q268,52 280,52 Z" fill="var(--sf-fill)"/>
+                                </svg>
+                                <span class="sf-flap-num">01</span><span class="sf-flap-label">Paid Ads</span>
+                            </button>
+                        </div>
+                        <div class="sf-sheet">
+                            <span class="sf-watermark-num" aria-hidden="true">01</span>
+                            <div class="sf-top">
+                                <div class="sf-icon-box" aria-hidden="true">
+                                    <span class="sf-brand-mask sf-mask-meta"></span>
+                                </div>
+                            </div>
+                            <div class="sf-copy">
+                                <h3 class="sf-title" data-i18n="serv1Title">Meta Ads Execution &amp; Testing</h3>
+                                <p class="sf-desc" data-i18n="serv1Desc">Setting up, launching, and daily monitoring of Meta Ads sales campaigns for e-commerce products — testing creatives, audiences, and angles to improve performance and drive real orders.</p>
+                            </div>
+                            <div class="sf-tags">
+                                <span class="sf-tag"><i class='bx bx-check'></i> Campaign Setup</span>
+                                <span class="sf-tag"><i class='bx bx-check'></i> Creative &amp; Angle Testing</span>
+                                <span class="sf-tag"><i class='bx bx-check'></i> Daily Optimization</span>
+                            </div>
+                        </div>
+                    </article>
 
-                        <div class="service-icon"><i class='bx bx-bar-chart-alt-2'></i></div>
+                    <!-- 02: Easy Orders Landing Pages -->
+                    <article class="service-folder sf-1" style="--sf-i: 1;">
+                        <div class="sf-flap-row">
+                            <button type="button" class="sf-flap-ear" aria-label="Jump to service 02 Landing Pages">
+                                <svg class="sf-flap-svg" viewBox="0 0 280 52" preserveAspectRatio="none" aria-hidden="true">
+                                    <path d="M0,52 Q12,52 18,36 L26,18 Q32,0 46,0 L234,0 Q248,0 254,18 L262,36 Q268,52 280,52 Z" fill="var(--sf-fill)"/>
+                                </svg>
+                                <span class="sf-flap-num">02</span><span class="sf-flap-label">Landing Pages</span>
+                            </button>
+                        </div>
+                        <div class="sf-sheet">
+                            <span class="sf-watermark-num" aria-hidden="true">02</span>
+                            <div class="sf-top">
+                                <div class="sf-icon-box" aria-hidden="true">
+                                    <span class="sf-brand-mask sf-mask-easy"></span>
+                                </div>
+                            </div>
+                            <div class="sf-copy">
+                                <h3 class="sf-title" data-i18n="servLpTitle">Easy Orders Landing Page Design &amp; Customization</h3>
+                                <p class="sf-desc" data-i18n="servLpDesc">Building and customizing fast, mobile-first product landing pages on Easy Orders using AI-assisted HTML &amp; CSS edits — structured clearly to match the ad angle and turn clicks into direct orders.</p>
+                            </div>
+                            <div class="sf-tags">
+                                <span class="sf-tag"><i class='bx bx-check'></i> Easy Orders Ready</span>
+                                <span class="sf-tag"><i class='bx bx-check'></i> Mobile-First Layout</span>
+                                <span class="sf-tag"><i class='bx bx-check'></i> Custom HTML &amp; CSS</span>
+                            </div>
+                        </div>
+                    </article>
 
-                        <h3 data-i18n="serv1Title">Paid Ad Execution Support</h3>
+                    <!-- 03: Marketing Data Entry & KPI Reporting -->
+                    <article class="service-folder sf-2" style="--sf-i: 2;">
+                        <div class="sf-flap-row">
+                            <button type="button" class="sf-flap-ear" aria-label="Jump to service 03 Reporting">
+                                <svg class="sf-flap-svg" viewBox="0 0 280 52" preserveAspectRatio="none" aria-hidden="true">
+                                    <path d="M0,52 Q12,52 18,36 L26,18 Q32,0 46,0 L234,0 Q248,0 254,18 L262,36 Q268,52 280,52 Z" fill="var(--sf-fill)"/>
+                                </svg>
+                                <span class="sf-flap-num">03</span><span class="sf-flap-label">Reporting</span>
+                            </button>
+                        </div>
+                        <div class="sf-sheet">
+                            <span class="sf-watermark-num" aria-hidden="true">03</span>
+                            <div class="sf-top">
+                                <div class="sf-icon-box" aria-hidden="true"><i class='bx bx-line-chart'></i></div>
+                            </div>
+                            <div class="sf-copy">
+                                <h3 class="sf-title" data-i18n="serv2Title">Marketing Data Entry &amp; KPI Reporting</h3>
+                                <p class="sf-desc" data-i18n="serv2Desc">Gathering and organizing campaign metrics (ROAS, Cost per Purchase, spend, and conversion value) into clear data reports to track performance, help scale effective ad sets, and monitor acquisition costs.</p>
+                            </div>
+                            <div class="sf-tags">
+                                <span class="sf-tag"><i class='bx bx-check'></i> ROAS &amp; CPP Tracking</span>
+                                <span class="sf-tag"><i class='bx bx-check'></i> Clear Performance Sheets</span>
+                                <span class="sf-tag"><i class='bx bx-check'></i> Scaling Insights</span>
+                            </div>
+                        </div>
+                    </article>
 
-                        <p data-i18n="serv1Desc">Assisting in the setup, launching, and daily monitoring of paid
+                    <!-- 04: Marketing Budget Tracking & Support -->
+                    <article class="service-folder sf-3" style="--sf-i: 3;">
+                        <div class="sf-flap-row">
+                            <button type="button" class="sf-flap-ear" aria-label="Jump to service 04 Budgets">
+                                <svg class="sf-flap-svg" viewBox="0 0 280 52" preserveAspectRatio="none" aria-hidden="true">
+                                    <path d="M0,52 Q12,52 18,36 L26,18 Q32,0 46,0 L234,0 Q248,0 254,18 L262,36 Q268,52 280,52 Z" fill="var(--sf-fill)"/>
+                                </svg>
+                                <span class="sf-flap-num">04</span><span class="sf-flap-label">Budgets</span>
+                            </button>
+                        </div>
+                        <div class="sf-sheet">
+                            <span class="sf-watermark-num" aria-hidden="true">04</span>
+                            <div class="sf-top">
+                                <div class="sf-icon-box" aria-hidden="true"><i class='bx bx-wallet'></i></div>
+                            </div>
+                            <div class="sf-copy">
+                                <h3 class="sf-title" data-i18n="serv3Title">Marketing Budget Tracking &amp; Support</h3>
+                                <p class="sf-desc" data-i18n="serv3Desc">Regular tracking of daily and lifetime marketing ad spends to prevent overbudgeting, cut wasted spend early, and ensure maximum budget efficiency across active campaigns.</p>
+                            </div>
+                            <div class="sf-tags">
+                                <span class="sf-tag"><i class='bx bx-check'></i> Daily Spend Pacing</span>
+                                <span class="sf-tag"><i class='bx bx-check'></i> Waste Prevention</span>
+                                <span class="sf-tag"><i class='bx bx-check'></i> Budget Efficiency</span>
+                            </div>
+                        </div>
+                    </article>
 
-                            advertising campaigns across Meta platforms, ensuring accurate ad delivery according to
-
-                            structured media buying guidelines.</p>
-
-                    </div>
-
-                    <div class="service-card glass animate-on-scroll delay-1">
-
-                        <div class="service-icon"><i class='bx bx-line-chart'></i></div>
-
-                        <h3 data-i18n="serv2Title">Marketing Data Entry &amp; Basic Reporting</h3>
-
-                        <p data-i18n="serv2Desc">Gathering and organizing campaign metrics into clear data reports to
-
-                            track performance, help scale effective ad sets, and monitor target acquisition costs.</p>
-
-                    </div>
-
-                    <div class="service-card glass animate-on-scroll delay-2">
-
-                        <div class="service-icon"><i class='bx bx-wallet'></i></div>
-
-                        <h3 data-i18n="serv3Title">Marketing Budget Tracking &amp; Support</h3>
-
-                        <p data-i18n="serv3Desc">Regular tracking of daily and lifetime marketing ad spends to prevent
-
-                            overbudgeting, minimize waste, and ensure maximum budget efficiency.</p>
-
-                    </div>
-
-                    <div class="service-card glass animate-on-scroll delay-3">
-
-                        <div class="service-icon"><i class='bx bx-trending-up'></i></div>
-
-                        <h3 data-i18n="serv4Title">Organic Growth &amp; Retention Support</h3>
-
-                        <p data-i18n="serv4Desc">Assisting in organic growth strategies and tracking audience retention
-
-                            metrics to help scale community pages, focus on engagement, and improve viewer consistency.
-
-                        </p>
-
-                    </div>
+                    <!-- 05: Video Creative Editing & Retention Support -->
+                    <article class="service-folder sf-4" style="--sf-i: 4;">
+                        <div class="sf-flap-row">
+                            <button type="button" class="sf-flap-ear" aria-label="Jump to service 05 Growth and Video">
+                                <svg class="sf-flap-svg" viewBox="0 0 280 52" preserveAspectRatio="none" aria-hidden="true">
+                                    <path d="M0,52 Q12,52 18,36 L26,18 Q32,0 46,0 L260,0 Q280,0 280,20 L280,52 Z" fill="var(--sf-fill)"/>
+                                </svg>
+                                <span class="sf-flap-num">05</span><span class="sf-flap-label">Growth &amp; Video</span>
+                            </button>
+                        </div>
+                        <div class="sf-sheet">
+                            <span class="sf-watermark-num" aria-hidden="true">05</span>
+                            <div class="sf-top">
+                                <div class="sf-icon-box" aria-hidden="true"><i class='bx bx-trending-up'></i></div>
+                            </div>
+                            <div class="sf-copy">
+                                <h3 class="sf-title" data-i18n="serv4Title">Video Creative Editing &amp; Retention Support</h3>
+                                <p class="sf-desc" data-i18n="serv4Desc">Editing short-form ad video creatives when needed to support campaigns, alongside assisting in organic growth strategies and tracking audience retention metrics to improve viewer consistency.</p>
+                            </div>
+                            <div class="sf-tags">
+                                <span class="sf-tag"><i class='bx bx-check'></i> Short-Form Ad Reels</span>
+                                <span class="sf-tag"><i class='bx bx-check'></i> Audience Retention</span>
+                                <span class="sf-tag"><i class='bx bx-check'></i> Organic Growth Support</span>
+                            </div>
+                        </div>
+                    </article>
 
                 </div>
 
@@ -513,15 +607,19 @@
 
                         </div>
 
-                        <div class="timeline">
+                        <div class="timeline" id="expScrollTimeline">
+                            <div class="timeline-progress-fill" id="expTimelineFill" aria-hidden="true"></div>
 
-                            <div class="timeline-item">
+                            <div class="timeline-item is-lit is-current">
 
                                 <div class="timeline-dot timeline-dot--current"></div>
 
                                 <div class="timeline-content glass">
 
-                                    <span class="timeline-date">Jul 2026 – Present</span>
+                                    <div class="timeline-meta-row">
+                                        <span class="timeline-date">Jul 2026 – Present</span>
+                                        <span class="exp-current-pill">● Current Role</span>
+                                    </div>
 
                                     <h3 data-i18n="exp0Title">Junior Media Buyer</h3>
 
@@ -1054,13 +1152,176 @@
                         <button type="button" class="project-filter-btn" data-filter="landing-pages" role="tab" aria-selected="false">
                             <i class='bx bx-layout'></i>
                             <span data-i18n="filterLandingPages">Landing Pages</span>
-                            <span class="filter-count">14</span>
+                            <span class="filter-count">16</span>
+                        </button>
+                        <button type="button" class="project-filter-btn" data-filter="reels" role="tab" aria-selected="false">
+                            <i class='bx bx-video'></i>
+                            <span>Reels</span>
+                            <span class="filter-count">7</span>
                         </button>
                     </div>
 
                 </div>
 
-                <div class="campaign-accordion-container">
+                <!-- Horizontal Showcase Rails (Client Campaigns + Landing Pages) -->
+                <div class="sw-showcase animate-on-scroll" id="workShowcaseRails">
+                    <div class="sw-rail-block" id="swCampBlock" data-filter-group="ads">
+                        <div class="sw-rail-head">
+                            <div>
+                                <h3 class="sw-rail-title">Client Campaigns</h3>
+                                <p class="sw-rail-sub">17 Brands · Scroll sideways or click any card for full screenshots</p>
+                            </div>
+                            <div class="sw-rail-controls">
+                                <button type="button" class="sw-nav-btn" id="swCampPrev" aria-label="Previous campaigns"><i class='bx bx-chevron-left'></i></button>
+                                <button type="button" class="sw-nav-btn" id="swCampNext" aria-label="Next campaigns"><i class='bx bx-chevron-right'></i></button>
+                            </div>
+                        </div>
+                        <div class="sw-track" id="swCampTrack" role="region" aria-label="Client Campaigns Showcase"></div>
+                    </div>
+
+                    <div class="sw-rail-block" id="swLpBlock" data-filter-group="landing-pages">
+                        <div class="sw-rail-head">
+                            <div>
+                                <h3 class="sw-rail-title">Landing Pages Showcase</h3>
+                                <p class="sw-rail-sub">16 Live Easy Orders Pages · Click any page to preview live</p>
+                            </div>
+                            <div class="sw-rail-controls">
+                                <button type="button" class="sw-nav-btn" id="swLpPrev" aria-label="Previous landing pages"><i class='bx bx-chevron-left'></i></button>
+                                <button type="button" class="sw-nav-btn" id="swLpNext" aria-label="Next landing pages"><i class='bx bx-chevron-right'></i></button>
+                            </div>
+                        </div>
+                        <div class="sw-track" id="swLpTrack" role="region" aria-label="Landing Pages Showcase"></div>
+                    </div>
+
+                    <div class="sw-rail-block" id="swReelsBlock" data-filter-group="reels">
+                        <div class="sw-rail-head">
+                            <div>
+                                <h3 class="sw-rail-title">Ad Video Reels</h3>
+                                <p class="sw-rail-sub">7 Short-Form Vertical Reels · Swipe or use arrows to browse</p>
+                            </div>
+                        </div>
+                        <div class="creative-production-section">
+                            <div class="elyumn-reel-stage" id="elyumn-reel-stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Elyumn Video Reels Showcase">
+                                <div class="elyumn-reel-ambient" aria-hidden="true">
+                                    <div class="elyumn-ambient-layer is-active" style="background-image: url('images/Elyumn/elyumn_video_01_poster.webp');"></div>
+                                    <div class="elyumn-ambient-layer"></div>
+                                </div>
+
+                                <div class="elyumn-reel-head">
+                                    <div class="elyumn-reel-title-group">
+                                        <h4 class="creative-production-title">
+                                            <i class='bx bx-video'></i> Elyumn — Creative Content &amp; Video Production
+                                        </h4>
+                                        <span class="elyumn-reel-rule" aria-hidden="true">
+                                            <i style="--ri: 0"></i><i style="--ri: 1"></i><i style="--ri: 2"></i>
+                                        </span>
+                                    </div>
+                                    <div class="elyumn-reel-counter" aria-live="polite">
+                                        <span class="elyumn-counter-current">01</span>
+                                        <span class="elyumn-counter-sep">/</span>
+                                        <span class="elyumn-counter-total">07</span>
+                                    </div>
+                                </div>
+
+                                <div class="elyumn-reel-viewport">
+                                    <div class="elyumn-reel-track">
+                                        <div class="elyumn-reel-slide" role="group" aria-roledescription="slide" aria-label="1 of 7" data-index="0" data-offset="0" data-poster="images/Elyumn/elyumn_video_01_poster.webp">
+                                            <div class="video-card glass">
+                                                <div class="video-wrapper">
+                                                    <video class="portfolio-video" preload="none" poster="images/Elyumn/elyumn_video_01_poster.webp" data-src="images/Elyumn/elyumn_video_01.mp4" controls playsinline aria-label="Elyumn Video 01"></video>
+                                                    <button class="video-play-btn" aria-label="Play Video 01" type="button"><i class='bx bx-play'></i></button>
+                                                </div>
+                                            </div>
+                                            <button class="elyumn-peek-btn" type="button" aria-label="Show Reel 01"></button>
+                                        </div>
+
+                                        <div class="elyumn-reel-slide" role="group" aria-roledescription="slide" aria-label="2 of 7" data-index="1" data-offset="1" data-poster="images/Elyumn/elyumn_video_02_poster.webp">
+                                            <div class="video-card glass">
+                                                <div class="video-wrapper">
+                                                    <video class="portfolio-video" preload="none" poster="images/Elyumn/elyumn_video_02_poster.webp" data-src="images/Elyumn/elyumn_video_02.mp4" controls playsinline aria-label="Elyumn Video 02"></video>
+                                                    <button class="video-play-btn" aria-label="Play Video 02" type="button"><i class='bx bx-play'></i></button>
+                                                </div>
+                                            </div>
+                                            <button class="elyumn-peek-btn" type="button" aria-label="Show Reel 02"></button>
+                                        </div>
+
+                                        <div class="elyumn-reel-slide" role="group" aria-roledescription="slide" aria-label="3 of 7" data-index="2" data-offset="2" data-poster="images/Elyumn/elyumn_video_03_poster.webp">
+                                            <div class="video-card glass">
+                                                <div class="video-wrapper">
+                                                    <video class="portfolio-video" preload="none" poster="images/Elyumn/elyumn_video_03_poster.webp" data-src="images/Elyumn/elyumn_video_03.mp4" controls playsinline aria-label="Elyumn Video 03"></video>
+                                                    <button class="video-play-btn" aria-label="Play Video 03" type="button"><i class='bx bx-play'></i></button>
+                                                </div>
+                                            </div>
+                                            <button class="elyumn-peek-btn" type="button" aria-label="Show Reel 03"></button>
+                                        </div>
+
+                                        <div class="elyumn-reel-slide" role="group" aria-roledescription="slide" aria-label="4 of 7" data-index="3" data-offset="far" data-poster="images/Elyumn/elyumn_video_04_poster.webp">
+                                            <div class="video-card glass">
+                                                <div class="video-wrapper">
+                                                    <video class="portfolio-video" preload="none" poster="images/Elyumn/elyumn_video_04_poster.webp" data-src="images/Elyumn/elyumn_video_04.mp4" controls playsinline aria-label="Elyumn Video 04"></video>
+                                                    <button class="video-play-btn" aria-label="Play Video 04" type="button"><i class='bx bx-play'></i></button>
+                                                </div>
+                                            </div>
+                                            <button class="elyumn-peek-btn" type="button" aria-label="Show Reel 04"></button>
+                                        </div>
+
+                                        <div class="elyumn-reel-slide" role="group" aria-roledescription="slide" aria-label="5 of 7" data-index="4" data-offset="far" data-poster="images/Elyumn/elyumn_video_05_poster.webp">
+                                            <div class="video-card glass">
+                                                <div class="video-wrapper">
+                                                    <video class="portfolio-video" preload="none" poster="images/Elyumn/elyumn_video_05_poster.webp" data-src="images/Elyumn/elyumn_video_05.mp4" controls playsinline aria-label="Elyumn Video 05"></video>
+                                                    <button class="video-play-btn" aria-label="Play Video 05" type="button"><i class='bx bx-play'></i></button>
+                                                </div>
+                                            </div>
+                                            <button class="elyumn-peek-btn" type="button" aria-label="Show Reel 05"></button>
+                                        </div>
+
+                                        <div class="elyumn-reel-slide" role="group" aria-roledescription="slide" aria-label="6 of 7" data-index="5" data-offset="-2" data-poster="images/Elyumn/elyumn_video_06_poster.webp">
+                                            <div class="video-card glass">
+                                                <div class="video-wrapper">
+                                                    <video class="portfolio-video" preload="none" poster="images/Elyumn/elyumn_video_06_poster.webp" data-src="images/Elyumn/elyumn_video_06.mp4" controls playsinline aria-label="Elyumn Video 06"></video>
+                                                    <button class="video-play-btn" aria-label="Play Video 06" type="button"><i class='bx bx-play'></i></button>
+                                                </div>
+                                            </div>
+                                            <button class="elyumn-peek-btn" type="button" aria-label="Show Reel 06"></button>
+                                        </div>
+
+                                        <div class="elyumn-reel-slide" role="group" aria-roledescription="slide" aria-label="7 of 7" data-index="6" data-offset="-1" data-poster="images/Elyumn/elyumn_video_07_poster.webp">
+                                            <div class="video-card glass">
+                                                <div class="video-wrapper">
+                                                    <video class="portfolio-video" preload="none" poster="images/Elyumn/elyumn_video_07_poster.webp" data-src="images/Elyumn/elyumn_video_07.mp4" controls playsinline aria-label="Elyumn Video 07"></video>
+                                                    <button class="video-play-btn" aria-label="Play Video 07" type="button"><i class='bx bx-play'></i></button>
+                                                </div>
+                                            </div>
+                                            <button class="elyumn-peek-btn" type="button" aria-label="Show Reel 07"></button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="elyumn-reel-foot">
+                                    <button type="button" class="elyumn-reel-arrow elyumn-reel-prev" aria-label="Previous Reel">
+                                        <i class='bx bx-chevron-left'></i>
+                                    </button>
+
+                                    <div class="elyumn-reel-dots" role="tablist" aria-label="Select Reel">
+                                        <button type="button" class="elyumn-reel-dot is-active" aria-current="true" aria-label="Reel 01"><span class="elyumn-reel-dot-fill"></span></button>
+                                        <button type="button" class="elyumn-reel-dot" aria-current="false" aria-label="Reel 02"><span class="elyumn-reel-dot-fill"></span></button>
+                                        <button type="button" class="elyumn-reel-dot" aria-current="false" aria-label="Reel 03"><span class="elyumn-reel-dot-fill"></span></button>
+                                        <button type="button" class="elyumn-reel-dot" aria-current="false" aria-label="Reel 04"><span class="elyumn-reel-dot-fill"></span></button>
+                                        <button type="button" class="elyumn-reel-dot" aria-current="false" aria-label="Reel 05"><span class="elyumn-reel-dot-fill"></span></button>
+                                        <button type="button" class="elyumn-reel-dot" aria-current="false" aria-label="Reel 06"><span class="elyumn-reel-dot-fill"></span></button>
+                                        <button type="button" class="elyumn-reel-dot" aria-current="false" aria-label="Reel 07"><span class="elyumn-reel-dot-fill"></span></button>
+                                    </div>
+
+                                    <button type="button" class="elyumn-reel-arrow elyumn-reel-next" aria-label="Next Reel">
+                                        <i class='bx bx-chevron-right'></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="campaign-accordion-container is-modal-source" aria-hidden="true">
 
                     <!-- INDUSTRY: Health & Wellness -->
 
@@ -1069,8 +1330,7 @@
                         <button class="industry-accordion-header" aria-expanded="false">
 
                             <span class="industry-accordion-title"><i class='bx bx-plus-medical industry-icon'></i> Health &amp; Wellness <span class="category-count-badge">4</span></span>
-
-                            <span class="industry-accordion-icon"><i class='bx bx-chevron-down'></i></span>
+                            <span class="brand-header-right"><span class="brand-peak-pill">Peak 16.25x ROAS</span><span class="industry-accordion-icon"><i class='bx bx-chevron-down'></i></span></span>
 
                         </button>
 
@@ -1083,8 +1343,7 @@
                                 <button class="campaign-accordion-header" aria-expanded="false">
 
                                     <span class="campaign-accordion-title"><img src="images/clients/Seha App.webp" alt="Seha App" class="brand-logo-pill"> <span class="brand-title-name">Seha App</span> <span class="brand-title-sep">—</span> <span class="brand-title-category">Healthcare App</span></span>
-
-                                    <span class="campaign-accordion-icon"><i class='bx bx-chevron-down'></i></span>
+                                    <span class="brand-header-right"><span class="brand-peak-pill">16.25x ROAS</span><span class="campaign-accordion-icon"><i class='bx bx-chevron-down'></i></span></span>
 
                                 </button>
 
@@ -1412,8 +1671,7 @@
                                 <button class="campaign-accordion-header" aria-expanded="false">
 
                                     <span class="campaign-accordion-title"><img src="images/clients/Dr. Tarek Badr.webp" alt="Dr. Tarek Badr" class="brand-logo-pill"> <span class="brand-title-name">Dr. Tarek Badr</span> <span class="brand-title-sep">—</span> <span class="brand-title-category">Plastic Surgery</span></span>
-
-                                    <span class="campaign-accordion-icon"><i class='bx bx-chevron-down'></i></span>
+                                    <span class="brand-header-right"><span class="brand-peak-pill is-green">132 Chats</span><span class="campaign-accordion-icon"><i class='bx bx-chevron-down'></i></span></span>
 
                                 </button>
 
@@ -1501,8 +1759,7 @@
                                 <button class="campaign-accordion-header" aria-expanded="false">
 
                                     <span class="campaign-accordion-title"><img src="images/clients/Maxi Ashwagandha.webp" alt="Maxi Ashwagandha" class="brand-logo-pill"> <span class="brand-title-name">Maxi Ashwagandha</span> <span class="brand-title-sep">—</span> <span class="brand-title-category">Health &amp; Wellness Supplements</span></span>
-
-                                    <span class="campaign-accordion-icon"><i class='bx bx-chevron-down'></i></span>
+                                    <span class="brand-header-right"><span class="brand-peak-pill">10.33x ROAS</span><span class="campaign-accordion-icon"><i class='bx bx-chevron-down'></i></span></span>
 
                                 </button>
 
@@ -1718,8 +1975,7 @@
                                 <button class="campaign-accordion-header" aria-expanded="false">
 
                                     <span class="campaign-accordion-title"><img src="images/clients/Elyumn.webp" alt="Elyumn" class="brand-logo-pill"> <span class="brand-title-name">Elyumn</span> <span class="brand-title-sep">—</span> <span class="brand-title-category">Herbal &amp; Alternative Wellness</span></span>
-
-                                    <span class="campaign-accordion-icon"><i class='bx bx-chevron-down'></i></span>
+                                    <span class="brand-header-right"><span class="brand-peak-pill">7.15x ROAS · 7 Reels</span><span class="campaign-accordion-icon"><i class='bx bx-chevron-down'></i></span></span>
 
                                 </button>
 
@@ -1819,127 +2075,6 @@
                                         </div>
 
                                     </div>
-                                    <hr class="campaign-divider">
-
-                                    <!-- Creative Content & Video Production (3D Reel Showcase) -->
-                                    <div class="creative-production-section">
-                                        <div class="elyumn-reel-stage" id="elyumn-reel-stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Elyumn Video Reels Showcase">
-                                            <div class="elyumn-reel-ambient" aria-hidden="true">
-                                                <div class="elyumn-ambient-layer is-active" style="background-image: url('images/Elyumn/elyumn_video_01_poster.webp');"></div>
-                                                <div class="elyumn-ambient-layer"></div>
-                                            </div>
-
-                                            <div class="elyumn-reel-head">
-                                                <div class="elyumn-reel-title-group">
-                                                    <h4 class="creative-production-title">
-                                                        <i class='bx bx-video'></i> Creative Content &amp; Video Production
-                                                    </h4>
-                                                    <span class="elyumn-reel-rule" aria-hidden="true">
-                                                        <i style="--ri: 0"></i><i style="--ri: 1"></i><i style="--ri: 2"></i>
-                                                    </span>
-                                                </div>
-                                                <div class="elyumn-reel-counter" aria-live="polite">
-                                                    <span class="elyumn-counter-current">01</span>
-                                                    <span class="elyumn-counter-sep">/</span>
-                                                    <span class="elyumn-counter-total">07</span>
-                                                </div>
-                                            </div>
-
-                                            <div class="elyumn-reel-viewport">
-                                                <div class="elyumn-reel-track">
-                                                    <div class="elyumn-reel-slide" role="group" aria-roledescription="slide" aria-label="1 of 7" data-index="0" data-offset="0" data-poster="images/Elyumn/elyumn_video_01_poster.webp">
-                                                        <div class="video-card glass">
-                                                            <div class="video-wrapper">
-                                                                <video class="portfolio-video" preload="none" poster="images/Elyumn/elyumn_video_01_poster.webp" data-src="images/Elyumn/elyumn_video_01.mp4" controls playsinline aria-label="Elyumn Video 01"></video>
-                                                                <button class="video-play-btn" aria-label="Play Video 01" type="button"><i class='bx bx-play'></i></button>
-                                                            </div>
-                                                        </div>
-                                                        <button class="elyumn-peek-btn" type="button" aria-label="Show Reel 01"></button>
-                                                    </div>
-
-                                                    <div class="elyumn-reel-slide" role="group" aria-roledescription="slide" aria-label="2 of 7" data-index="1" data-offset="1" data-poster="images/Elyumn/elyumn_video_02_poster.webp">
-                                                        <div class="video-card glass">
-                                                            <div class="video-wrapper">
-                                                                <video class="portfolio-video" preload="none" poster="images/Elyumn/elyumn_video_02_poster.webp" data-src="images/Elyumn/elyumn_video_02.mp4" controls playsinline aria-label="Elyumn Video 02"></video>
-                                                                <button class="video-play-btn" aria-label="Play Video 02" type="button"><i class='bx bx-play'></i></button>
-                                                            </div>
-                                                        </div>
-                                                        <button class="elyumn-peek-btn" type="button" aria-label="Show Reel 02"></button>
-                                                    </div>
-
-                                                    <div class="elyumn-reel-slide" role="group" aria-roledescription="slide" aria-label="3 of 7" data-index="2" data-offset="2" data-poster="images/Elyumn/elyumn_video_03_poster.webp">
-                                                        <div class="video-card glass">
-                                                            <div class="video-wrapper">
-                                                                <video class="portfolio-video" preload="none" poster="images/Elyumn/elyumn_video_03_poster.webp" data-src="images/Elyumn/elyumn_video_03.mp4" controls playsinline aria-label="Elyumn Video 03"></video>
-                                                                <button class="video-play-btn" aria-label="Play Video 03" type="button"><i class='bx bx-play'></i></button>
-                                                            </div>
-                                                        </div>
-                                                        <button class="elyumn-peek-btn" type="button" aria-label="Show Reel 03"></button>
-                                                    </div>
-
-                                                    <div class="elyumn-reel-slide" role="group" aria-roledescription="slide" aria-label="4 of 7" data-index="3" data-offset="far" data-poster="images/Elyumn/elyumn_video_04_poster.webp">
-                                                        <div class="video-card glass">
-                                                            <div class="video-wrapper">
-                                                                <video class="portfolio-video" preload="none" poster="images/Elyumn/elyumn_video_04_poster.webp" data-src="images/Elyumn/elyumn_video_04.mp4" controls playsinline aria-label="Elyumn Video 04"></video>
-                                                                <button class="video-play-btn" aria-label="Play Video 04" type="button"><i class='bx bx-play'></i></button>
-                                                            </div>
-                                                        </div>
-                                                        <button class="elyumn-peek-btn" type="button" aria-label="Show Reel 04"></button>
-                                                    </div>
-
-                                                    <div class="elyumn-reel-slide" role="group" aria-roledescription="slide" aria-label="5 of 7" data-index="4" data-offset="far" data-poster="images/Elyumn/elyumn_video_05_poster.webp">
-                                                        <div class="video-card glass">
-                                                            <div class="video-wrapper">
-                                                                <video class="portfolio-video" preload="none" poster="images/Elyumn/elyumn_video_05_poster.webp" data-src="images/Elyumn/elyumn_video_05.mp4" controls playsinline aria-label="Elyumn Video 05"></video>
-                                                                <button class="video-play-btn" aria-label="Play Video 05" type="button"><i class='bx bx-play'></i></button>
-                                                            </div>
-                                                        </div>
-                                                        <button class="elyumn-peek-btn" type="button" aria-label="Show Reel 05"></button>
-                                                    </div>
-
-                                                    <div class="elyumn-reel-slide" role="group" aria-roledescription="slide" aria-label="6 of 7" data-index="5" data-offset="-2" data-poster="images/Elyumn/elyumn_video_06_poster.webp">
-                                                        <div class="video-card glass">
-                                                            <div class="video-wrapper">
-                                                                <video class="portfolio-video" preload="none" poster="images/Elyumn/elyumn_video_06_poster.webp" data-src="images/Elyumn/elyumn_video_06.mp4" controls playsinline aria-label="Elyumn Video 06"></video>
-                                                                <button class="video-play-btn" aria-label="Play Video 06" type="button"><i class='bx bx-play'></i></button>
-                                                            </div>
-                                                        </div>
-                                                        <button class="elyumn-peek-btn" type="button" aria-label="Show Reel 06"></button>
-                                                    </div>
-
-                                                    <div class="elyumn-reel-slide" role="group" aria-roledescription="slide" aria-label="7 of 7" data-index="6" data-offset="-1" data-poster="images/Elyumn/elyumn_video_07_poster.webp">
-                                                        <div class="video-card glass">
-                                                            <div class="video-wrapper">
-                                                                <video class="portfolio-video" preload="none" poster="images/Elyumn/elyumn_video_07_poster.webp" data-src="images/Elyumn/elyumn_video_07.mp4" controls playsinline aria-label="Elyumn Video 07"></video>
-                                                                <button class="video-play-btn" aria-label="Play Video 07" type="button"><i class='bx bx-play'></i></button>
-                                                            </div>
-                                                        </div>
-                                                        <button class="elyumn-peek-btn" type="button" aria-label="Show Reel 07"></button>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div class="elyumn-reel-foot">
-                                                <button type="button" class="elyumn-reel-arrow elyumn-reel-prev" aria-label="Previous Reel">
-                                                    <i class='bx bx-chevron-left'></i>
-                                                </button>
-
-                                                <div class="elyumn-reel-dots" role="tablist" aria-label="Select Reel">
-                                                    <button type="button" class="elyumn-reel-dot is-active" aria-current="true" aria-label="Reel 01"><span class="elyumn-reel-dot-fill"></span></button>
-                                                    <button type="button" class="elyumn-reel-dot" aria-current="false" aria-label="Reel 02"><span class="elyumn-reel-dot-fill"></span></button>
-                                                    <button type="button" class="elyumn-reel-dot" aria-current="false" aria-label="Reel 03"><span class="elyumn-reel-dot-fill"></span></button>
-                                                    <button type="button" class="elyumn-reel-dot" aria-current="false" aria-label="Reel 04"><span class="elyumn-reel-dot-fill"></span></button>
-                                                    <button type="button" class="elyumn-reel-dot" aria-current="false" aria-label="Reel 05"><span class="elyumn-reel-dot-fill"></span></button>
-                                                    <button type="button" class="elyumn-reel-dot" aria-current="false" aria-label="Reel 06"><span class="elyumn-reel-dot-fill"></span></button>
-                                                    <button type="button" class="elyumn-reel-dot" aria-current="false" aria-label="Reel 07"><span class="elyumn-reel-dot-fill"></span></button>
-                                                </div>
-
-                                                <button type="button" class="elyumn-reel-arrow elyumn-reel-next" aria-label="Next Reel">
-                                                    <i class='bx bx-chevron-right'></i>
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
 
 
                                 </div>
@@ -1955,8 +2090,7 @@
                         <button class="industry-accordion-header" aria-expanded="false">
 
                             <span class="industry-accordion-title"><i class='bx bx-restaurant industry-icon'></i> Food, Beverage &amp; Cafes <span class="category-count-badge">4</span></span>
-
-                            <span class="industry-accordion-icon"><i class='bx bx-chevron-down'></i></span>
+                            <span class="brand-header-right"><span class="brand-peak-pill is-green">540 Chats · 39.4K Eng.</span><span class="industry-accordion-icon"><i class='bx bx-chevron-down'></i></span></span>
 
                         </button>
 
@@ -1967,8 +2101,7 @@
                                 <button class="campaign-accordion-header" aria-expanded="false">
 
                                     <span class="campaign-accordion-title"><img src="images/clients/Smile Cafe.webp" alt="Smile Cafe" class="brand-logo-pill"> <span class="brand-title-name">Smile Cafe</span> <span class="brand-title-sep">—</span> <span class="brand-title-category">Cafe &amp; Restaurant</span></span>
-
-                                    <span class="campaign-accordion-icon"><i class='bx bx-chevron-down'></i></span>
+                                    <span class="brand-header-right"><span class="brand-peak-pill is-amber">39.4K Engagements</span><span class="campaign-accordion-icon"><i class='bx bx-chevron-down'></i></span></span>
 
                                 </button>
 
@@ -2030,8 +2163,7 @@
                                 <button class="campaign-accordion-header" aria-expanded="false">
 
                                     <span class="campaign-accordion-title"><img src="images/clients/Mocha Bay.webp" alt="Mocha Bay" class="brand-logo-pill"> <span class="brand-title-name">Mocha Bay</span> <span class="brand-title-sep">—</span> <span class="brand-title-category">Cafe &amp; Marshmallow</span></span>
-
-                                    <span class="campaign-accordion-icon"><i class='bx bx-chevron-down'></i></span>
+                                    <span class="brand-header-right"><span class="brand-peak-pill is-green">540 Chats</span><span class="campaign-accordion-icon"><i class='bx bx-chevron-down'></i></span></span>
 
                                 </button>
 
@@ -2129,8 +2261,7 @@
                                 <button class="campaign-accordion-header" aria-expanded="false">
 
                                     <span class="campaign-accordion-title"><img src="images/clients/Sea Walk.webp" alt="Sea Walk" class="brand-logo-pill"> <span class="brand-title-name">Sea Walk</span> <span class="brand-title-sep">—</span> <span class="brand-title-category">Restaurant &amp; Dining</span></span>
-
-                                    <span class="campaign-accordion-icon"><i class='bx bx-chevron-down'></i></span>
+                                    <span class="brand-header-right"><span class="brand-peak-pill is-green">212 Chats</span><span class="campaign-accordion-icon"><i class='bx bx-chevron-down'></i></span></span>
 
                                 </button>
 
@@ -2188,8 +2319,7 @@
                                 <button class="campaign-accordion-header" aria-expanded="false">
 
                                     <span class="campaign-accordion-title"><img src="images/clients/AlSaeidy IceCream.webp" alt="AlSaeidy Ice Cream" class="brand-logo-pill"> <span class="brand-title-name">AlSaeidy Ice Cream</span> <span class="brand-title-sep">—</span> <span class="brand-title-category">Ice Cream &amp; Desserts</span></span>
-
-                                    <span class="campaign-accordion-icon"><i class='bx bx-chevron-down'></i></span>
+                                    <span class="brand-header-right"><span class="brand-peak-pill is-amber">4,102 Likes</span><span class="campaign-accordion-icon"><i class='bx bx-chevron-down'></i></span></span>
 
                                 </button>
 
@@ -2280,8 +2410,7 @@
                         <button class="industry-accordion-header" aria-expanded="false">
 
                             <span class="industry-accordion-title"><i class='bx bx-shopping-bag industry-icon'></i> Fashion &amp; E-commerce <span class="category-count-badge">6</span></span>
-
-                            <span class="industry-accordion-icon"><i class='bx bx-chevron-down'></i></span>
+                            <span class="brand-header-right"><span class="brand-peak-pill">Peak 13.79x ROAS · 1.37M+ Views</span><span class="industry-accordion-icon"><i class='bx bx-chevron-down'></i></span></span>
 
                         </button>
 
@@ -2293,8 +2422,7 @@
                                 <button class="campaign-accordion-header" aria-expanded="false">
 
                                     <span class="campaign-accordion-title"><img src="images/clients/Fashion-Souq.webp" alt="Fashion-Souq" class="brand-logo-pill"> <span class="brand-title-name">Fashion-Souq</span> <span class="brand-title-sep">—</span> <span class="brand-title-category">Fashion &amp; Apparel</span></span>
-
-                                    <span class="campaign-accordion-icon"><i class='bx bx-chevron-down'></i></span>
+                                    <span class="brand-header-right"><span class="brand-peak-pill">10.81x ROAS</span><span class="campaign-accordion-icon"><i class='bx bx-chevron-down'></i></span></span>
 
                                 </button>
 
@@ -2426,7 +2554,7 @@
                             <div id="project-24k-market" class="campaign-accordion-item glass" data-category="ads">
                                 <button class="campaign-accordion-header" aria-expanded="false">
                                     <span class="campaign-accordion-title"><img src="images/clients/24k.webp" alt="24K Market" class="brand-logo-pill"> <span class="brand-title-name">24K Market</span> <span class="brand-title-sep">—</span> <span class="brand-title-category">E-commerce</span></span>
-                                    <span class="campaign-accordion-icon"><i class='bx bx-chevron-down'></i></span>
+                                    <span class="brand-header-right"><span class="brand-peak-pill">10.76x ROAS</span><span class="campaign-accordion-icon"><i class='bx bx-chevron-down'></i></span></span>
                                 </button>
                                 <div class="campaign-accordion-body">
                                     <!-- Brand Brief: Appears once directly below brand header -->
@@ -2514,7 +2642,7 @@
                             <div id="project-lavie-gift-shop" class="campaign-accordion-item glass" data-category="ads">
                                 <button class="campaign-accordion-header" aria-expanded="false">
                                     <span class="campaign-accordion-title"><img src="images/clients/Lavie Gift Shop.webp" alt="La Vie Gift Shop" class="brand-logo-pill"> <span class="brand-title-name">La Vie Gift Shop</span> <span class="brand-title-sep">—</span> <span class="brand-title-category">Gifts &amp; Gift Items</span></span>
-                                    <span class="campaign-accordion-icon"><i class='bx bx-chevron-down'></i></span>
+                                    <span class="brand-header-right"><span class="brand-peak-pill">13.79x ROAS</span><span class="campaign-accordion-icon"><i class='bx bx-chevron-down'></i></span></span>
                                 </button>
                                 <div class="campaign-accordion-body">
                                     <!-- Brand Brief: Appears once directly below brand header -->
@@ -2637,8 +2765,7 @@
                                 <button class="campaign-accordion-header" aria-expanded="false">
 
                                     <span class="campaign-accordion-title"><img src="images/clients/la_vie_wedding_shop_logo.webp" alt="La Vie Wedding Shop" class="brand-logo-pill"> <span class="brand-title-name">La Vie Wedding Shop</span> <span class="brand-title-sep">—</span> <span class="brand-title-category">Wedding Supplies, Gifts &amp; Event Decor</span></span>
-
-                                    <span class="campaign-accordion-icon"><i class='bx bx-chevron-down'></i></span>
+                                    <span class="brand-header-right"><span class="brand-peak-pill is-green">861 Chats</span><span class="campaign-accordion-icon"><i class='bx bx-chevron-down'></i></span></span>
 
                                 </button>
 
@@ -2693,8 +2820,7 @@
                                 <button class="campaign-accordion-header" aria-expanded="false">
 
                                     <span class="campaign-accordion-title"><img src="images/clients/Tree House.webp" alt="Tree House" class="brand-logo-pill"> <span class="brand-title-name">Tree House</span> <span class="brand-title-sep">—</span> <span class="brand-title-category">Home Decor &amp; Accessories</span></span>
-
-                                    <span class="campaign-accordion-icon"><i class='bx bx-chevron-down'></i></span>
+                                    <span class="brand-header-right"><span class="brand-peak-pill is-amber">1.37M+ Views</span><span class="campaign-accordion-icon"><i class='bx bx-chevron-down'></i></span></span>
 
                                 </button>
 
@@ -2800,8 +2926,7 @@
                                 <button class="campaign-accordion-header" aria-expanded="false">
 
                                     <span class="campaign-accordion-title"><img src="images/clients/mushaf_muzalal.webp" alt="Mushaf Muzalal" class="brand-logo-pill"> <span class="brand-title-name">Mushaf Muzalal</span> <span class="brand-title-sep">—</span> <span class="brand-title-category">Islamic E-commerce &amp; Gifts</span></span>
-
-                                    <span class="campaign-accordion-icon"><i class='bx bx-chevron-down'></i></span>
+                                    <span class="brand-header-right"><span class="brand-peak-pill">10.82x ROAS</span><span class="campaign-accordion-icon"><i class='bx bx-chevron-down'></i></span></span>
 
                                 </button>
 
@@ -2868,8 +2993,7 @@
                         <button class="industry-accordion-header" aria-expanded="false">
 
                             <span class="industry-accordion-title"><i class='bx bx-buildings industry-icon'></i> Other Services <span class="category-count-badge">3</span></span>
-
-                            <span class="industry-accordion-icon"><i class='bx bx-chevron-down'></i></span>
+                            <span class="brand-header-right"><span class="brand-peak-pill is-green">Peak 989 Chats</span><span class="industry-accordion-icon"><i class='bx bx-chevron-down'></i></span></span>
 
                         </button>
 
@@ -2880,8 +3004,7 @@
                                 <button class="campaign-accordion-header" aria-expanded="false">
 
                                     <span class="campaign-accordion-title"><img src="images/clients/alshoroukeg.webp" alt="Elshorouk" class="brand-logo-pill"> <span class="brand-title-name">Elshorouk</span> <span class="brand-title-sep">—</span> <span class="brand-title-category">Vegetable Charcoal Manufacturing</span></span>
-
-                                    <span class="campaign-accordion-icon"><i class='bx bx-chevron-down'></i></span>
+                                    <span class="brand-header-right"><span class="brand-peak-pill is-green">256 Chats</span><span class="campaign-accordion-icon"><i class='bx bx-chevron-down'></i></span></span>
 
                                 </button>
 
@@ -2934,8 +3057,7 @@
                                 <button class="campaign-accordion-header" aria-expanded="false">
 
                                     <span class="campaign-accordion-title"><img src="images/clients/Check Maintenance.webp" alt="Check" class="brand-logo-pill"> <span class="brand-title-name">Check</span> <span class="brand-title-sep">—</span> <span class="brand-title-category">Car Maintenance &amp; Diagnostics</span></span>
-
-                                    <span class="campaign-accordion-icon"><i class='bx bx-chevron-down'></i></span>
+                                    <span class="brand-header-right"><span class="brand-peak-pill is-green">269 Chats</span><span class="campaign-accordion-icon"><i class='bx bx-chevron-down'></i></span></span>
 
                                 </button>
 
@@ -3033,8 +3155,7 @@
                                 <button class="campaign-accordion-header" aria-expanded="false">
 
                                     <span class="campaign-accordion-title"><img src="images/clients/Applied Club.webp" alt="Applied Club" class="brand-logo-pill"> <span class="brand-title-name">Applied Club</span> <span class="brand-title-sep">—</span> <span class="brand-title-category">Wedding &amp; Conference Venue</span></span>
-
-                                    <span class="campaign-accordion-icon"><i class='bx bx-chevron-down'></i></span>
+                                    <span class="brand-header-right"><span class="brand-peak-pill is-green">989 Chats</span><span class="campaign-accordion-icon"><i class='bx bx-chevron-down'></i></span></span>
 
                                 </button>
 
@@ -3136,7 +3257,7 @@
                     <div class="industry-accordion-item glass animate-on-scroll" data-category="landing-pages">
                         <button class="industry-accordion-header" aria-expanded="false">
                             <span class="industry-accordion-title"><i class='bx bx-layout industry-icon'></i> Landing Pages <span class="category-count-badge">16</span></span>
-                            <span class="industry-accordion-icon"><i class='bx bx-chevron-down'></i></span>
+                            <span class="brand-header-right"><span class="brand-peak-pill is-amber">16 Live Pages</span><span class="industry-accordion-icon"><i class='bx bx-chevron-down'></i></span></span>
                         </button>
                         <div class="industry-accordion-body">
                             <div class="landing-cards-grid">
@@ -4043,7 +4164,64 @@
 
         </div>
 
-<!-- Landing Page Preview Modal -->
+<!-- Project Case Study Popup Modal (opens directly from horizontal showcase cards) -->
+<div id="projectCaseModal" class="sw-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="swModalTitle" aria-hidden="true">
+    <div class="sw-modal-dialog" role="document">
+        <div class="sw-modal-header">
+            <div class="sw-modal-brand">
+                <img id="swModalLogo" src="" alt="" class="sw-modal-logo">
+                <div>
+                    <h3 id="swModalTitle" class="sw-modal-title"></h3>
+                    <p id="swModalCat" class="sw-modal-cat"></p>
+                </div>
+            </div>
+            <div class="sw-modal-header-right">
+                <span id="swModalMetric" class="sw-modal-pill"></span>
+                <button type="button" id="swModalClose" class="sw-modal-close" aria-label="Close project details">
+                    <i class='bx bx-x'></i>
+                </button>
+            </div>
+        </div>
+        <div id="swModalBody" class="sw-modal-body"></div>
+    </div>
+</div>
+
+<!-- Landing Page Preview Modal (Live Mobile / Desktop Toggle) -->
+<div id="landingPreviewModal" class="sw-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lpModalTitle" aria-hidden="true">
+    <div class="sw-modal-dialog lp-modal-dialog" role="document">
+        <div class="sw-modal-header lp-modal-header">
+            <div class="sw-modal-brand">
+                <span class="lp-modal-icon" aria-hidden="true"><i class='bx bx-layout'></i></span>
+                <div>
+                    <h3 id="lpModalTitle" class="sw-modal-title">Landing Page</h3>
+                    <p class="sw-modal-cat">Easy Orders · Live Interactive Preview</p>
+                </div>
+            </div>
+            <div class="sw-modal-header-right lp-modal-controls">
+                <div class="lp-device-switch" role="tablist" aria-label="Preview Device">
+                    <button type="button" class="lp-device-btn is-active" data-device="mobile" role="tab" aria-selected="true">
+                        <i class='bx bx-mobile-alt'></i><span>Mobile</span>
+                    </button>
+                    <button type="button" class="lp-device-btn" data-device="desktop" role="tab" aria-selected="false">
+                        <i class='bx bx-desktop'></i><span>Desktop</span>
+                    </button>
+                </div>
+                <a id="lpModalExternal" href="#" target="_blank" rel="noopener noreferrer" class="lp-ext-btn" title="Open Full Page">
+                    <i class='bx bx-link-external'></i><span>Open</span>
+                </a>
+                <button type="button" id="lpModalClose" class="sw-modal-close" aria-label="Close landing page preview">
+                    <i class='bx bx-x'></i>
+                </button>
+            </div>
+        </div>
+        <div class="lp-modal-stage is-mobile" id="lpModalStage">
+            <div class="lp-device-frame" id="lpDeviceFrame">
+                <div class="lp-phone-notch" aria-hidden="true"></div>
+                <iframe id="lpModalIframe" title="Live Landing Page Preview" loading="lazy"></iframe>
+            </div>
+        </div>
+    </div>
+</div>
 </body>
 
 </html>

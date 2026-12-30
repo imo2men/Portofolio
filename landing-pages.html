@@ -899,6 +899,13 @@
             transition: transform 0.22s ease-out;
             animation: logoFloat 5.6s ease-in-out infinite;
             filter: drop-shadow(0 28px 46px rgba(0, 0, 0, 0.58));
+            cursor: pointer;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .logo-tilt:focus:not(:focus-visible) {
+            outline: none;
         }
 
         :root[data-theme="light"] .logo-tilt {
@@ -946,11 +953,11 @@
             to { filter: brightness(1.08); }
         }
 
-        .neon-green-tube {
+        .logo-tilt.is-neon-flickering .neon-green-tube {
             animation: eoNeonBootGreen 1.25s linear forwards;
         }
 
-        .neon-gold-tube {
+        .logo-tilt.is-neon-flickering .neon-gold-tube {
             animation: eoNeonBootGold 1.45s linear 0.16s both;
         }
 
@@ -2641,7 +2648,7 @@
                 <span class="orbit-chip gold chip-cart" data-depth="24" aria-hidden="true"><i class="bx bx-cart-alt"></i></span>
                 <span class="orbit-chip emerald chip-speed" data-depth="16" aria-hidden="true"><i class="bx bxs-zap"></i></span>
 
-                <div class="logo-tilt neon-steady-pulse" id="logoTilt">
+                <div class="logo-tilt neon-steady-pulse is-neon-flickering" id="logoTilt" role="button" tabindex="0" aria-label="اضغط لإعادة تشغيل إضاءة شعار EasyOrders النيون">
                     <svg class="eo-neon-svg" viewBox="-20 -20 376 368" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="شعار EasyOrders نيون LED">
                         <defs>
                             <path id="eoArrow" d="M 298.5,1.5 Q 299.0,1.0 304.5,1.0 Q 310.0,1.0 316.5,4.0 Q 323.0,7.0 327.5,13.0 Q 332.0,19.0 333.0,27.0 Q 334.0,35.0 300.5,171.5 Q 267.0,308.0 265.0,311.5 Q 263.0,315.0 257.5,319.5 Q 252.0,324.0 245.0,325.0 Q 238.0,326.0 234.0,325.0 Q 230.0,324.0 226.0,321.5 Q 222.0,319.0 218.0,313.5 Q 214.0,308.0 205.0,239.5 Q 196.0,171.0 193.0,163.0 Q 190.0,155.0 184.5,148.5 Q 179.0,142.0 171.5,137.5 Q 164.0,133.0 158.0,131.5 Q 152.0,130.0 85.5,121.5 Q 19.0,113.0 15.0,110.5 Q 11.0,108.0 8.0,104.5 Q 5.0,101.0 3.0,95.5 Q 1.0,90.0 1.0,85.5 Q 1.0,81.0 4.5,74.0 Q 8.0,67.0 14.5,63.0 Q 21.0,59.0 159.5,30.5 Q 298.0,2.0 298.5,1.5 Z"/>
@@ -3597,6 +3604,33 @@
                     chips.forEach(function (chip) {
                         chip.style.transform = 'translate3d(0, 0, 0) rotate(0deg)';
                     });
+                });
+
+                // Repeat Neon LED power-on flicker every 5s and on click/tap
+                let flickerTimer = null;
+                function replayNeonFlicker() {
+                    tilt.classList.remove('is-neon-flickering');
+                    void tilt.offsetWidth;
+                    tilt.classList.add('is-neon-flickering');
+                }
+                function resetFlickerInterval() {
+                    if (flickerTimer) clearInterval(flickerTimer);
+                    flickerTimer = setInterval(function () {
+                        if (!document.hidden) replayNeonFlicker();
+                    }, 5000);
+                }
+                resetFlickerInterval();
+
+                tilt.addEventListener('click', function () {
+                    replayNeonFlicker();
+                    resetFlickerInterval();
+                });
+                tilt.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        replayNeonFlicker();
+                        resetFlickerInterval();
+                    }
                 });
             })();
 
